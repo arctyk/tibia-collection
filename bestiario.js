@@ -107,7 +107,7 @@
     var charm = '<img class="pixel ico-inline" src="' + ICO_CHARM + '" alt="">';
     return '<div class="Box"><div class="Corner-tl"></div><div class="Corner-tr"></div><div class="Border_1"></div>' +
       '<div class="BorderTitleText InfoTitle"><div class="InfoBar stats-bestiario">' +
-      "<span>Bestiário: <b>" + feitas.length + "</b>/" + CRIATURAS.length + " · <b>" + milhar(ptsFeitos) + "</b>/" + milhar(ptsTotal) + " " + charm + " (" + pct(ptsFeitos, ptsTotal) + ")</span>" +
+      "<span>Bestiary: <b>" + feitas.length + "</b>/" + CRIATURAS.length + " · <b>" + milhar(ptsFeitos) + "</b>/" + milhar(ptsTotal) + " " + charm + " (" + pct(ptsFeitos, ptsTotal) + ")</span>" +
       '<span><img class="pixel ico-inline" src="' + ICO_WARDEN + '" alt=""> Echo Wardens: <b>' + wFeitos.length + "</b>/" + CRIATURAS.length +
         " · <b>" + milhar(wPts) + "</b>/" + milhar(wTotal) + " " + charm + "</span>" +
       '<span><img class="pixel ico-inline" src="' + ICO_ANIMUS + '" alt=""> Soul Cores: <b>' + coresFeitos + "</b>/" + comCore.length + "</span>" +

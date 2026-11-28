@@ -75,8 +75,29 @@ def _get(url):
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
             return r.read()
+    except urllib.error.HTTPError as e:
+        # A CDN das imagens às vezes recusa (403) o cliente do Python mas aceita o curl com os mesmos cabeçalhos
+        if e.code != 403:
+            raise
+        dados = _get_curl(url, headers)
+        if dados is None:
+            raise
+        return dados
     finally:
         _ultima[0] = time.time()
+
+
+def _get_curl(url, headers):
+    import shutil
+    import subprocess
+    curl = shutil.which("curl")
+    if not curl:
+        return None
+    cmd = [curl, "-sfL", "--max-time", "30"]
+    for k, v in headers.items():
+        cmd += ["-H", "%s: %s" % (k, v)]
+    r = subprocess.run(cmd + [url], capture_output=True)
+    return r.stdout if r.returncode == 0 and r.stdout else None
 
 
 def api(**params):
@@ -125,6 +146,23 @@ def salvar_bosses(bosses):
         f.write("window.BOSSES = ")
         f.write(json.dumps(saida, ensure_ascii=False, indent=2))
         f.write(";\n")
+    salvar_lista_bosstiary(saida)
+
+
+def salvar_lista_bosstiary(bosses):
+    """bosstiary-lista.js: uma linha por entrada do Bosstiary (chave e categoria), para o quadro de estatísticas
+    das outras páginas não precisar carregar o bosses.js inteiro. Bosses que contam juntos (ex.: os 7 dragões
+    do Dragon Pack) usam o campo "bosstiary" como chave."""
+    vistos, lista = set(), []
+    for b in bosses:
+        k = b.get("bosstiary") or b["nome"]
+        if k in vistos or b.get("tipo") not in ("bane", "archfoe", "nemesis"):
+            continue
+        vistos.add(k)
+        lista.append({"k": k, "t": b["tipo"]})
+    with open(os.path.join(BASE, "bosstiary-lista.js"), "w", encoding="utf-8") as f:
+        f.write("// Gerado por coletar.py a partir de bosses.js: entradas do Bosstiary (k = nome, t = categoria).\n")
+        f.write("window.BOSSTIARY_LISTA = " + json.dumps(lista, ensure_ascii=False) + ";\n")
 
 
 # ---------- wikitext ----------
@@ -215,10 +253,47 @@ def urls_imagens(nomes_arquivo):
     return res
 
 
+def area_desenho(caminho):
+    """Retângulo com desenho do sprite, somando todos os quadros: [x, y, largura, altura, W, H].
+    A tabela usa para mostrar a figura no tamanho original e centrada (sem esticar os sprites de 32px)."""
+    if not caminho:
+        return None
+    try:
+        from PIL import Image, ImageSequence
+    except ImportError:
+        return None
+    im = Image.open(os.path.join(BASE, caminho))
+    bb = None
+    for q in ImageSequence.Iterator(im):
+        b = q.convert("RGBA").getchannel("A").getbbox()
+        if b:
+            bb = b if not bb else (min(bb[0], b[0]), min(bb[1], b[1]), max(bb[2], b[2]), max(bb[3], b[3]))
+    return [bb[0], bb[1], bb[2] - bb[0], bb[3] - bb[1], im.width, im.height] if bb else None
+
+
+def url_fandom(nome_arquivo):
+    """URL do mesmo arquivo na TibiaWiki em inglês (os nomes de arquivo são os mesmos nas duas wikis)."""
+    d = json.loads(_get(API_FANDOM + "?" + urllib.parse.urlencode(
+        {"action": "query", "prop": "imageinfo", "iiprop": "url", "format": "json", "titles": "File:" + nome_arquivo})))
+    for p in d.get("query", {}).get("pages", {}).values():
+        if p.get("imageinfo"):
+            return p["imageinfo"][0]["url"]
+    return None
+
+
 def baixar(url, destino, forcar):
     if os.path.exists(destino) and not forcar:
         return False
-    dados = _get(url)
+    try:
+        dados = _get(url)
+    except urllib.error.HTTPError as e:
+        # desde nov/2026 a tibiawiki.com.br recusa (403) o download de imagens por scripts: tenta a wiki em inglês
+        if e.code != 403 or "tibiawiki.com.br" not in url:
+            raise
+        alt = url_fandom(urllib.parse.unquote(url.rsplit("/", 1)[1]).replace("_", " "))
+        if not alt:
+            raise
+        dados = _get(alt)
     with open(destino, "wb") as f:
         f.write(dados)
     return True
@@ -249,8 +324,13 @@ def resolver_sprites(pedidos, pasta, forcar, baixadas, nomes_locais=None):
                               or slug(re.sub(r"\.(gif|png)$", "", pedidos[chave], flags=re.I)))
                 destino = os.path.join(pasta, base_local + ext)
                 if destino not in baixadas:
-                    if baixar(urls[arq], destino, forcar):
-                        print("  baixado", os.path.relpath(destino, BASE))
+                    try:
+                        if baixar(urls[arq], destino, forcar):
+                            print("  baixado", os.path.relpath(destino, BASE))
+                    except urllib.error.HTTPError as e:
+                        # imagem que nenhuma das wikis entrega: o item fica sem figura, mas a coleta continua
+                        print("  sem imagem (HTTP %d): %s" % (e.code, arq))
+                        continue
                     baixadas.add(destino)
                 res[chave] = os.path.relpath(destino, BASE).replace("\\", "/")
                 break
@@ -392,7 +472,8 @@ def coletar(boss, forcar, baixadas):
     boss["xp"] = num_texto(box.get("exp"))
     if not boss["xp"] or "?" in boss["xp"]:
         pend.append("XP não informada (ou incerta) na wiki: %s" % boss["xp"])
-    boss["tipo"] = (box.get("bosstype") or "").strip().lower() or None
+    # categoria do Bosstiary; sem ela na wiki BR, vale o campo manual "tipoManual" (ex.: da wiki em inglês)
+    boss["tipo"] = (box.get("bosstype") or "").strip().lower() or boss.get("tipoManual") or None
 
     # Level: vem do infobox da quest (lvl = mínimo, lvlreq = recomendado)
     if boss.get("quest"):
@@ -449,9 +530,12 @@ def coletar(boss, forcar, baixadas):
 
     # Sprite do boss
     sprites = resolver_sprites({"boss": titulo}, DIR_BOSSES, forcar, baixadas)
-    boss["sprite"] = sprites.get("boss")
+    # sem arquivo na wiki BR: mantém o sprite já baixado à mão (ex.: da wiki em inglês, com outro nome)
+    antigo = boss.get("sprite")
+    boss["sprite"] = sprites.get("boss") or (antigo if antigo and os.path.exists(os.path.join(BASE, antigo)) else None)
     if not boss["sprite"]:
         pend.append("sprite do boss não encontrado")
+    boss["recorte"] = area_desenho(boss["sprite"])
 
     # Sprites citados na mecânica: [[Nome]] ou [[Nome|texto]]
     mec = boss.get("mecanica") or []
@@ -494,6 +578,11 @@ def main():
     args = sys.argv[1:]
     forcar = "--forcar-img" in args
     filtro = {a.lower() for a in args if not a.startswith("--")}
+    # --lista=arquivo.txt: um nome de boss por linha (para coletar muitos de uma vez)
+    for a in args:
+        if a.startswith("--lista="):
+            with open(a.split("=", 1)[1], encoding="utf-8") as f:
+                filtro |= {l.strip().lower() for l in f if l.strip()}
     for pasta in (DIR_BOSSES, DIR_ITENS, DIR_CRIATURAS, DIR_ICONES, DIR_MAGIAS):
         os.makedirs(pasta, exist_ok=True)
 
@@ -504,6 +593,7 @@ def main():
             print("  AVISO: ícone não encontrado na wiki:", ICONES[k])
 
     bosses = ler_bosses()
+    feitos = 0
     for b in bosses:
         if filtro and b["nome"].lower() not in filtro:
             continue
@@ -512,6 +602,9 @@ def main():
         except Exception as e:  # segue com os outros bosses
             print("  ERRO:", e)
             b["pendencias"] = ["erro na coleta: %s" % e]
+        feitos += 1
+        if feitos % 10 == 0:          # grava aos poucos: uma falha no meio não perde o que já foi coletado
+            salvar_bosses(bosses)
     salvar_bosses(bosses)
 
     print("\nPendências:")

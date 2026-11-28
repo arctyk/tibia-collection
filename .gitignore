@@ -3,3 +3,6 @@ __pycache__/
 
 # originais em alta das imagens geradas no ChatGPT (o site usa as versões leves em tema/)
 novo-tema/
+
+# pesquisa de bosses (só para consulta local, não vai para o site)
+_pesquisa*

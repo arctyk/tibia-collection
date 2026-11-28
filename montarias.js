@@ -84,7 +84,7 @@
     function conta(l) { return l.filter(function (m) { return tenho[m.nome]; }).length; }
     return '<div class="Box"><div class="Corner-tl"></div><div class="Corner-tr"></div><div class="Border_1"></div>' +
       '<div class="BorderTitleText InfoTitle"><div class="InfoBar">' +
-      "<span>Montarias: <b>" + conta(normais) + "</b>/" + normais.length + "</span>" +
+      "<span>Mounts: <b>" + conta(normais) + "</b>/" + normais.length + "</span>" +
       "<span>Store: <b>" + conta(loja) + "</b>/" + loja.length + "</span>" +
       "<span>Total: <b>" + conta(MONTARIAS) + "</b>/" + MONTARIAS.length + "</span>" +
       "<span>Dados: TibiaWiki</span></div></div>" +
@@ -101,7 +101,7 @@
   function render() {
     var y = window.scrollY;
     raiz.innerHTML = barra() +
-      caixa("montarias", "Montarias", controles() + tabelaMontarias()) +
+      caixa("montarias", "Mounts", controles() + tabelaMontarias()) +
       caixa("store", "Store Mounts", tabelaStore());
     window.scrollTo(0, y);
     if (window.TCStats) window.TCStats.atualizar();

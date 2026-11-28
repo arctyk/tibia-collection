@@ -5,12 +5,32 @@
 
   var MENU = [
     {
-      id: "bosses", rotulo: "Bosses", pagina: "index.html", icone: "tema/collection/icone-bosses.png",
+      id: "bosses", rotulo: "Bosstiary", pagina: "index.html", icone: "tema/collection/icone-bosses.png",
       sub: [
         ["Grave Danger", "index.html#g-grave-danger"],
         ["Heart of Destruction", "index.html#g-heart-of-destruction"],
         ["Dream Courts", "index.html#g-dream-courts"],
-        ["Avulsos", "index.html#g-avulsos"]
+        ["Forgotten Knowledge", "index.html#g-forgotten-knowledge"],
+        ["Feaster of Souls", "index.html#g-feaster-of-souls"],
+        ["The Secret Library", "index.html#g-the-secret-library"],
+        ["20 Years a Cook", "index.html#g-20-years-a-cook"],
+        ["The First Dragon", "index.html#g-the-first-dragon"],
+        ["Warzones", "index.html#g-warzones"],
+        ["Mad Mage e Raging Mage", "index.html#g-mad-mage-e-raging-mage"],
+        ["Bosses Team", "index.html#g-bosses-team"],
+        ["Bosses Solo", "index.html#g-bosses-solo"],
+        ["Cooldown Longo", "index.html#g-cooldown-longo"],
+        ["Evento", "index.html#g-evento"],
+        ["Outros bosses do Bosstiary", "index.html#g-outros-bosses-do-bosstiary"]
+      ]
+    },
+    {
+      id: "bestiario", rotulo: "Bestiary", pagina: "bestiario.html", icone: "tema/collection/icone-bestiario.png",
+      sub: [
+        ["Criaturas", "bestiario.html#criaturas"],
+        ["Echo Warden Killed", "bestiario.html#echo-warden"],
+        ["Soul Core Completed", "bestiario.html#soul-core"],
+        ["Bestiary Completed", "bestiario.html#bestiarios-completos"]
       ]
     },
     {
@@ -22,18 +42,9 @@
       ]
     },
     {
-      id: "bestiario", rotulo: "Bestiário", pagina: "bestiario.html", icone: "tema/collection/icone-bestiario.png",
+      id: "montarias", rotulo: "Mounts", pagina: "montarias.html", icone: "tema/collection/icone-montarias.png",
       sub: [
-        ["Criaturas", "bestiario.html#criaturas"],
-        ["Echo Warden Killed", "bestiario.html#echo-warden"],
-        ["Soul Core Completed", "bestiario.html#soul-core"],
-        ["Bestiary Completed", "bestiario.html#bestiarios-completos"]
-      ]
-    },
-    {
-      id: "montarias", rotulo: "Montarias", pagina: "montarias.html", icone: "tema/collection/icone-montarias.png",
-      sub: [
-        ["Montarias", "montarias.html#montarias"],
+        ["Mounts", "montarias.html#montarias"],
         ["Store Mounts", "montarias.html#store"]
       ]
     }

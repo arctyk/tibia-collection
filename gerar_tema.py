@@ -265,6 +265,9 @@ def icones_stats():
         "core": "img/bestiario-icones/animus-mastery.png",
         "g-outfits": "tema/collection/icone-outfits.png", "g-montarias": "tema/collection/icone-montarias.png",
         "g-bestiario": "tema/collection/icone-bestiario.png",
+        "g-bosses": "tema/collection/icone-bosses.png",
+        "prowess": "img/icones/bt-prowess.png", "expertise": "img/icones/bt-expertise.png",
+        "mastery": "img/icones/bt-mastery.png", "slots": "img/icones/bt-slots.gif", "bosstiary": "img/icones/bt-bosstiary.gif",
     }
     pasta = os.path.join(BASE, "img", "icones")
     for nome, arq in fontes.items():

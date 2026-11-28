@@ -2,7 +2,9 @@
   "use strict";
 
   // Ordem das seções. Grupos que não estiverem aqui aparecem no final.
-  var ORDEM_GRUPOS = ["Grave Danger", "Heart of Destruction", "Dream Courts", "Avulsos"];
+  var ORDEM_GRUPOS = ["Grave Danger", "Heart of Destruction", "Dream Courts", "Forgotten Knowledge", "Feaster of Souls",
+    "The Secret Library", "20 Years a Cook", "The First Dragon", "Warzones", "Mad Mage e Raging Mage", "Bosses Team", "Bosses Solo", "Cooldown Longo", "Evento",
+    "Outros bosses do Bosstiary"];
 
 
   // Ícone da manchete de cada subgrupo (ícones de notícia do tibia.com).
@@ -46,6 +48,17 @@
   function slug(s) {
     return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "")
       .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
+  // sprite do boss na tabela: só a área com desenho, no tamanho original e centrada numa caixa de 64px
+  // (os de 32px não são ampliados; os maiores que 64px são reduzidos para caber)
+  function spriteBoss(b) {
+    var r = b.recorte;
+    if (!b.sprite || !r) return sprite(b.sprite, b.nome);
+    var k = Math.min(1, 64 / Math.max(r[2], r[3]));
+    function px(n) { return Math.round(n * k) + "px"; }
+    return '<div class="spr-corte" style="width:' + px(r[2]) + ";height:" + px(r[3]) + '" title="' + esc(b.nome) + '">' +
+      '<img class="sprite" src="' + esc(b.sprite) + '" alt="' + esc(b.nome) + '" style="width:' + px(r[4]) + ";height:" + px(r[5]) +
+      ";margin-left:-" + px(r[0]) + ";margin-top:-" + px(r[1]) + '"></div>';
   }
   function sprite(src, alt) {
     if (!src) return '<span class="sem-img" title="sprite não encontrado">?</span>';
@@ -102,19 +115,35 @@
   }
 
   // Grupos ordenados pelo level recomendado (menor primeiro) em vez do campo "ordem".
-  var ORDENAR_POR_LEVEL = ["Avulsos"];
+  var ORDENAR_POR_LEVEL = ["Bosses Team", "Outros bosses do Bosstiary"];
+  // Nestes grupos as faixas (subgrupos) também seguem o level: a faixa do boss de menor level vem primeiro.
+  var FAIXAS_POR_LEVEL = ["Outros bosses do Bosstiary"];
 
+  // Level recomendado: da quest (wiki BR); senão "levelManual" (TibiaPal / wiki EN, ou estimado pelo HP)
+  function levelRec(b) {
+    return (b.level && b.level.recomendado) || b.levelManual || "";
+  }
   function levelNum(b) {
-    var n = parseInt((b.level && b.level.recomendado) || "", 10);
+    var n = parseInt(levelRec(b), 10);
     return isNaN(n) ? 99999 : n;
   }
 
   function bossesDoGrupo(g) {
     var porLevel = ORDENAR_POR_LEVEL.indexOf(g) !== -1;
-    return bosses
+    var lista = bosses
       .map(function (b, i) { return { b: b, i: i }; })
-      .filter(function (x) { return x.b.grupo === g; })
+      .filter(function (x) { return x.b.grupo === g; });
+    // cada subgrupo fica na posição do seu menor "ordem" (ex.: Diários antes de "A cada 2 horas");
+    // o level só ordena dentro do subgrupo
+    var posSub = {}, faixaLevel = FAIXAS_POR_LEVEL.indexOf(g) !== -1;
+    lista.forEach(function (x) {
+      var s = x.b.subgrupo || "", o = faixaLevel ? levelNum(x.b) * 10000 + (x.b.ordem || 0) : x.b.ordem || 0;
+      if (!(s in posSub) || o < posSub[s]) posSub[s] = o;
+    });
+    return lista
       .sort(function (a, b) {
+        var sa = posSub[a.b.subgrupo || ""], sb = posSub[b.b.subgrupo || ""];
+        if (sa !== sb) return sa - sb;
         if (porLevel && levelNum(a.b) !== levelNum(b.b)) return levelNum(a.b) - levelNum(b.b);
         return (a.b.ordem || 0) - (b.b.ordem || 0);
       });
@@ -138,15 +167,34 @@
   function celulaDano(b) {
     var a = b.ataque || {};
     var sd = { sorcerer: 1, druid: 1, paladin: 1 };       // death de quem usa runa = SD
-    return '<div class="dano-voc">' + VOCACOES.map(function (v) {
+    // knight e paladin só aparecem quando fogem do padrão (knight físico; paladin físico + holy);
+    // o monk não aparece. A regra de cada vocação está em rotacoes.prioridade_relativa.
+    var PADRAO = { knight: "fisico|", paladin: "sagrado,fisico|" };
+    function padrao(v) {
+      var d = a[v] || {};
+      return PADRAO[v] === (d.elementos || []).join(",") + "|" + (d.alternativas || []).join(",");
+    }
+    return '<div class="dano-voc">' + VOCACOES.filter(function (v) { return v[0] !== "monk" && (!(v[0] in PADRAO) || !padrao(v[0])); }).map(function (v) {
       var d = a[v[0]] || {};
       var els = d.elementos || [];
       var alt = (d.alternativas || []).length
         ? '<span class="el-ou">ou</span>' + d.alternativas.map(function (e) { return icoElemento(e); }).join("") : "";
       return '<div class="dv"><span class="dv-voc">' + v[1] + '</span><span class="dv-els">' +
-        (els.length ? els.map(function (e) { return icoElemento(e, sd[v[0]]); }).join('<span class="el-mais">+</span>')
+        // druid alterna as duas ondas (gelo + terra); o sorcerer usa uma postura elemental por vez,
+        // então os dois elementos ficam só lado a lado, sem "+"
+        (els.length ? els.map(function (e) { return icoElemento(e, sd[v[0]]); })
+          .join(v[0] === "sorcerer" ? '<span class="el-lado"></span>' : '<span class="el-mais">+</span>')
           : '<span class="sem-dano">sem dano</span>') + alt + "</span></div>";
     }).join("") + "</div>";
+  }
+
+  // coluna Mecânica: level recomendado em cima (como as linhas do dano por vocação) e o resumo embaixo
+  function celulaMecanica(b, ex) {
+    var lv = levelRec(b), min = b.level && b.level.minimo;
+    var txt = lv ? "<b>" + esc(lv) + "</b>" + (min && min !== lv ? ' <small>(mín. ' + esc(min) + ")</small>" : "") : '<span class="sem-dano">?</span>';
+    if (b.levelEstimado) txt = '<span title="A wiki não informa: estimado pela vida do boss">' + "~" + txt + " <small>(estimado)</small></span>";
+    return '<div class="mec-cel"><div class="dv"><span class="dv-voc">Level</span><span class="mec-lv">' + txt + "</span></div>" +
+      (ex.resumo ? '<div class="dv mec-txt">' + esc(ex.resumo) + "</div>" : "") + "</div>";
   }
 
   function celulaDefesa(b) {
@@ -158,27 +206,62 @@
         icoElemento("fisico") + " EK/EM</div>" : "");
   }
 
+  // ---------- Bosstiary (marcação de Prowess / Expertise / Mastery; regras em bosstiary.js) ----------
+  var BT = window.TCBosstiary;
+  function chaveBt(b) { return b.bosstiary || b.nome; }
+  function caixasBosstiary(b) {
+    if (!BT || !b.tipo || !BT.PONTOS[b.tipo]) return "";
+    var k = chaveBt(b), n = BT.nivel(k), kills = BT.KILLS[b.tipo], pts = BT.PONTOS[b.tipo];
+    return '<div class="tenho bt-niveis">' + [1, 2, 3].map(function (i) {
+      var dica = BT.NIVEIS[i] + ": " + kills[i - 1] + " kill" + (kills[i - 1] > 1 ? "s" : "") + " (+" + pts[i - 1] + " pontos)" +
+        (b.bosstiary ? " · conta como " + b.bosstiary : "");
+      return '<label class="tenho-op" title="' + esc(dica) + '"><input type="checkbox" class="marca-bt" data-k="' + esc(k) +
+        '" data-n="' + i + '"' + (n >= i ? " checked" : "") + "><span>" + BT.NIVEIS[i].charAt(0) + "</span></label>";
+    }).join("") + "</div>";
+  }
+  function listaBosstiary() {
+    if (window.BOSSTIARY_LISTA) return window.BOSSTIARY_LISTA;
+    var vistos = {}, l = [];
+    bosses.forEach(function (b) {
+      var k = chaveBt(b);
+      if (!vistos[k] && BT && BT.PONTOS[b.tipo]) { vistos[k] = 1; l.push({ k: k, t: b.tipo }); }
+    });
+    return l;
+  }
+  function infoBosstiary() {
+    if (!BT) return "";
+    var r = BT.resumo(listaBosstiary());
+    return "<span>Bosstiary: <b>" + r.mastery + "</b>/" + r.total + " Mastery</span>" +
+      "<span>Pontos: <b>" + milhar(r.pontos) + "</b>/" + milhar(r.max) + "</span>" +
+      '<span title="Bônus de loot de equipamento do boss no slot (+25% se ele tiver Mastery). Próximo +1% em ' + r.falta + ' pontos">Bônus de loot: <b>' + r.bonus + "%</b></span>" +
+      '<span title="1º slot no primeiro Prowess; 2º com 1.500 pontos">Slots: <b>' + r.slots + "</b>/2</span>";
+  }
+
   function linhaBoss(b, i, n) {
     var ex = EXTRA[b.nome] || {};
+    var nivelBt = BT ? BT.nivel(chaveBt(b)) : 0;
     var tipo = b.tipo && TIPOS[b.tipo] ? '<div class="boss-tipo">' + icone(b.tipo, TIPOS[b.tipo]) + " " + TIPOS[b.tipo] + "</div>" : "";
-    return '<tr class="boss-linha ' + (n % 2 ? "Even" : "Odd") + '" data-i="' + i + '" data-busca="' +
+    return '<tr class="boss-linha ' + (n % 2 ? "Even" : "Odd") + (nivelBt >= 3 ? " bt-mastery" : "") + '" data-i="' + i +
+        '" data-k="' + esc(chaveBt(b)) + '" data-busca="' +
         esc((b.nome + " " + (b.local || "")).toLowerCase()) + '">' +
-      '<td class="col-boss"><div class="boss-cel"><div class="boss-spr">' + sprite(b.sprite, b.nome) + "</div>" +
+      '<td class="col-bt">' + caixasBosstiary(b) + "</td>" +
+      '<td class="col-boss"><div class="boss-cel"><div class="boss-spr">' + spriteBoss(b) + "</div>" +
         '<div><b class="boss-nome">' + esc(b.nome) + "</b>" + tipo +
         (b.local ? '<div class="boss-local">' + esc(b.local) + "</div>" : "") + "</div></div></td>" +
       '<td class="col-dano">' + celulaDano(b) + "</td>" +
       '<td class="col-def">' + celulaDefesa(b) + "</td>" +
-      '<td class="col-resumo">' + esc(ex.resumo || "") + "</td>" +
+      '<td class="col-resumo">' + celulaMecanica(b, ex) + "</td>" +
       '<td class="col-cd">' + textoCooldown(ex.cooldown) + "</td>" +
       '<td class="col-det"><button type="button" class="botao-sec bt-detalhes" aria-expanded="false" ' +
         'title="Ver detalhes" aria-label="Detalhes de ' + esc(b.nome) + '"><span class="seta-bt aberta"></span></button></td>' +
       "</tr>" +
-      '<tr class="det-linha" hidden><td colspan="6"><div class="det-corpo"></div></td></tr>';
+      '<tr class="det-linha" hidden><td colspan="7"><div class="det-corpo"></div></td></tr>';
   }
 
   function tabelaBosses(lista) {
     return '<div class="TableContainer"><div class="Table1"><div class="InnerTableContainer"><div class="TableContentContainer">' +
       '<table class="TableContent tabela-bosses"><thead><tr>' +
+        '<th class="col-bt" title="Marque o nível do Bosstiary: P = Prowess, E = Expertise, M = Mastery (fica salvo neste navegador)">Bosstiary</th>' +
         "<th>Boss</th><th>Dano por vocação</th><th>Defesa</th><th>Mecânica</th>" +
         '<th class="col-cd" title="Cooldown (tempo de espera para matar de novo)">CD</th><th></th>' +
       "</tr></thead><tbody>" +
@@ -210,7 +293,7 @@
     // Barra vermelha de informações, como a do topo do tibia.com
     var html = '<div class="Box"><div class="Corner-tl"></div><div class="Corner-tr"></div><div class="Border_1"></div>' +
       '<div class="BorderTitleText InfoTitle"><div class="InfoBar"><span><b>' + bosses.length + "</b> bosses</span><span><b>" +
-      gs.length + "</b> grupos</span><span>Dados: TibiaWiki BR</span></div></div>" +
+      gs.length + '</b> grupos</span><span id="info-bosstiary">' + infoBosstiary() + "</span></div></div>" +
       '<div class="Border_1"></div><div class="CornerWrapper-b"><div class="Corner-bl"></div></div>' +
       '<div class="CornerWrapper-b"><div class="Corner-br"></div></div></div>';
 
@@ -228,7 +311,7 @@
           corpo += '<div class="NewsHeadline"><div class="NewsHeadlineBackground"><div>' +
             '<img class="NewsHeadlineIcon" src="' + iconeSubgrupo(s) + '" alt="">' +
             '<div class="NewsHeadlineDate"><span class="contagem">' + doSub.length + "</span>&nbsp;" +
-            (doSub.length === 1 ? "boss" : "bosses") + " -</div></div>" +
+            '<span class="contagem-palavra">' + (doSub.length === 1 ? "boss" : "bosses") + "</span> -</div></div>" +
             '<div class="NewsHeadlineText">' + esc(s) + "</div></div></div>";
         }
         corpo += tabelaBosses(doSub) + "</div>";
@@ -259,6 +342,8 @@
         sub.hidden = vis === 0;
         var cont = sub.querySelector(".contagem");
         if (cont) cont.textContent = vis;
+        var palavra = sub.querySelector(".contagem-palavra");
+        if (palavra) palavra.textContent = vis === 1 ? "boss" : "bosses";
         total += vis;
       });
       sec.hidden = total === 0;
@@ -284,7 +369,8 @@
     var lv = b.level || {};
     var linhas = [
       ["Local", esc(b.local || "?")],
-      ["Level recomendado", lv.recomendado ? "<b>" + esc(lv.recomendado) + "</b>" + (lv.minimo ? " (mínimo " + esc(lv.minimo) + ")" : "") : "?"],
+      ["Level recomendado", levelRec(b) ? (b.levelEstimado ? "~" : "") + "<b>" + esc(levelRec(b)) + "</b>" + (lv.minimo ? " (mínimo " + esc(lv.minimo) + ")" : "") +
+        (b.levelEstimado ? " <small>(estimado pela vida do boss)</small>" : "") : "?"],
       ["Quest", lv.quest ? '<a href="' + esc(lv.link) + '" target="_blank" rel="noopener">' + esc(lv.quest) + "</a>" : "?"],
       ["HP", icone("hp", "HP") + " " + (b.hp ? esc(milhar(b.hp)) : "?")],
       ["XP", icone("xp", "XP") + " " + (b.xp ? esc(milhar(b.xp)) : "?") +
@@ -295,11 +381,12 @@
     return tabela("Informações",
       '<div class="info-boss"><table class="TableContent">' + linhas.map(function (l) {
         return '<tr><td class="LabelV">' + l[0] + ":</td><td>" + l[1] + "</td></tr>";
-      }).join("") + '</table><div class="info-sprite">' + sprite(b.sprite, b.nome) + "</div></div>");
+      }).join("") + "</table></div>");   // o sprite já aparece na linha da tabela
   }
 
   function blocoResistencias(b) {
-    var el = b.elementos;
+    // resistências da wiki BR, corrigidas pelos valores confirmados da wiki EN (rotacaoAjustes.elementos)
+    var el = b.elementos && Object.assign({}, b.elementos, (b.rotacaoAjustes || {}).elementos || {});
     if (!el) return "";
     var cels = ELEMENTOS.map(function (e) {
       var v = el[e[0]], c = classeElemento(v);
@@ -489,6 +576,22 @@
   }
 
   // ---------- eventos ----------
+  // marcar um nível marca os anteriores; desmarcar volta para o nível anterior
+  secoesEl.addEventListener("change", function (e) {
+    var c = e.target.closest(".marca-bt");
+    if (!c || !BT) return;
+    var k = c.getAttribute("data-k"), i = Number(c.getAttribute("data-n"));
+    var novo = c.checked ? i : i - 1;
+    BT.definir(k, novo);
+    secoesEl.querySelectorAll(".boss-linha").forEach(function (tr) {
+      if (tr.getAttribute("data-k") !== k) return;
+      tr.classList.toggle("bt-mastery", novo >= 3);
+      tr.querySelectorAll(".marca-bt").forEach(function (x) { x.checked = novo >= Number(x.getAttribute("data-n")); });
+    });
+    var info = document.getElementById("info-bosstiary");
+    if (info) info.innerHTML = infoBosstiary();
+    if (window.TCStats) window.TCStats.atualizar();
+  });
   secoesEl.addEventListener("click", function (e) {
     var bt = e.target.closest(".bt-detalhes");
     if (bt) alternarDetalhes(bt.closest("tr"));

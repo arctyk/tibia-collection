@@ -334,7 +334,53 @@ def elementos_ataque(boss):
         principal = escolhidas[0]
         alternativas = [e for o in escolhidas[1:] for e in o if e not in principal and e != "morte"]
         res[voc] = {"elementos": list(principal), "alternativas": sorted(set(alternativas), key=lambda e: pref.index(e) if e in pref else 99)}
+        regra = prioridade_relativa(voc, mods_boss, proibidos)
+        if regra is not None:
+            res[voc] = {"elementos": regra, "alternativas": []}
     return res
+
+
+# A regra vale pelo que o boss toma de cada tipo, comparando os tipos entre si (não por um valor fixo):
+#  - mages: a SD (death) é a prioridade se o boss toma tanto death quanto o melhor elemento da vocação;
+#           se algum elemento toma mais que death, ele vira a prioridade;
+#  - knight: troca de arma conforme o boss; se algum elemento toma mais que físico, usa o elemento + físico;
+#  - paladin: sempre físico + holy; só muda se o boss for imune a um dos dois;
+#  - monk: físico (a página não mostra o monk).
+ELEMENTOS_MAGIA = {"sorcerer": ["energia", "fogo"], "druid": ["gelo", "terra"]}
+ELEMENTOS_ARMA = ["fogo", "gelo", "terra", "energia", "morte"]          # armas e munições elementais
+
+
+def prioridade_relativa(voc, mods, proibidos=()):
+    def m(e):
+        return mods.get(e, 100)
+
+    def melhor(lista):
+        return max(lista, key=lambda e: (m(e), -lista.index(e)))
+
+    if voc in ELEMENTOS_MAGIA:
+        magias = [e for e in ELEMENTOS_MAGIA[voc] if e not in proibidos]
+        topo_magia = max([m(e) for e in magias] or [0])
+        if "morte" not in proibidos and m("morte") > 0 and m("morte") >= topo_magia:
+            return ["morte"]
+        if magias and topo_magia > 0:
+            # a rotação usa as duas ondas (sorcerer energia e fogo; druid gelo e terra):
+            # se o boss toma o mesmo tanto das duas, mostra as duas
+            return [e for e in magias if m(e) == topo_magia]
+        return None
+    armas = [e for e in ELEMENTOS_ARMA if e not in proibidos]
+    if voc == "knight":
+        if armas and m(melhor(armas)) > m("fisico"):
+            return [melhor(armas), "fisico"] if m("fisico") > 0 else [melhor(armas)]
+        return ["fisico"] if m("fisico") > 0 else None
+    if voc == "monk":
+        return ["fisico"] if m("fisico") > 0 else None
+    if voc == "paladin":
+        if m("sagrado") <= 0 < m("fisico"):
+            return ["fisico"]
+        if m("fisico") <= 0 < m("sagrado"):
+            return ["sagrado"]
+        return ["sagrado", "fisico"]
+    return None
 
 
 def elemento_fase(mods_fase, aj=None):

@@ -861,11 +861,13 @@ button.BigButton { padding: 0; line-height: normal; }
   background: var(--caption);
   border: 1px solid #faf0d7;
 }
-.tabela-bosses th:nth-child(1) { width: 22%; }
-.tabela-bosses th:nth-child(2) { width: 168px; }
-.tabela-bosses th:nth-child(3) { width: 82px; }
-.tabela-bosses th:nth-child(5) { width: 40px; text-align: center; }
-.tabela-bosses th:nth-child(6) { width: 34px; }
+/* colunas: 1 Bosstiary, 2 Boss, 3 Dano, 4 Defesa, 5 Mecânica, 6 CD, 7 detalhes */
+.tabela-bosses th:nth-child(1) { width: 74px; }
+.tabela-bosses th:nth-child(2) { width: 21%; }
+.tabela-bosses th:nth-child(3) { width: 150px; }
+.tabela-bosses th:nth-child(4) { width: 82px; }
+.tabela-bosses th:nth-child(6) { width: 40px; text-align: center; }
+.tabela-bosses th:nth-child(7) { width: 34px; }
 .TableContent.tabela-bosses tr.Odd > td { background-color: var(--odd); }
 .TableContent.tabela-bosses tr.Even > td { background-color: var(--even); }
 .tabela-bosses td { vertical-align: middle; }
@@ -875,6 +877,8 @@ button.BigButton { padding: 0; line-height: normal; }
 /* sprites de boss têm 64x64: mostrados no tamanho original (reduzir estraga a pixel art) */
 .boss-spr { flex: 0 0 64px; height: 64px; display: flex; align-items: center; justify-content: center; }
 .boss-spr .sprite { width: 64px; height: 64px; max-width: none; max-height: none; }
+.boss-spr .spr-corte { overflow: hidden; flex: none; }
+.boss-spr .spr-corte .sprite { display: block; max-width: none; max-height: none; }
 .boss-nome { display: block; font-size: 9.5pt; color: #3a1a00; }
 .boss-tipo { margin-top: 2px; font-size: 7.5pt; font-weight: bold; color: #6a3aa8; white-space: nowrap; }
 .boss-tipo .icone { vertical-align: -3px; }
@@ -1032,3 +1036,23 @@ button.BigButton { padding: 0; line-height: normal; }
 .tabela-lista td.col-como .obs { display: block; margin-top: 2px; font-size: 7.5pt; color: #6a5440; }
 .tabela-montarias th.col-tenho, .tabela-montarias-store th.col-tenho { width: 52px; }
 .tabela-montarias th:nth-child(2), .tabela-montarias-store th:nth-child(2) { width: 230px; }
+
+/* sorcerer: dois elementos possíveis lado a lado (sem "+") */
+.el-lado { display: inline-block; width: 3px; }
+
+/* Bosstiary: caixas P / E / M na tabela de bosses */
+.tabela-bosses td.col-bt { vertical-align: middle; }
+.bt-niveis { justify-content: center; gap: 4px; }
+.tabela-bosses tr.bt-mastery > td { background-color: #dbe6c1 !important; }
+#info-bosstiary span + span { margin-left: 14px; }
+/* ícones largos do Bosstiary (1 a 3 estrelas) no tamanho original */
+/* (é um span: precisa vencer o ".st-rot span { overflow: hidden }" que corta textos longos) */
+.st-rot span.st-ico-larga, .st-ico-larga { display: inline-flex; align-items: center; min-width: 16px; overflow: visible; flex: none; }
+.st-ico-larga img { display: block; max-width: none; }
+.st-total small { font-size: 7pt; color: #6a5440; font-weight: normal; }
+
+/* coluna Mecânica: level recomendado + resumo */
+.mec-cel .dv { display: flex; }
+.mec-cel .mec-lv { font-size: 8pt; color: #3a1a00; }
+.mec-cel .mec-lv small { color: #7a5a3a; font-weight: normal; }
+.mec-cel .mec-txt { display: block; padding-top: 4px; }
