@@ -18,6 +18,7 @@
   var completos = ler("bestiarioCompletos", {});
   var wardens = ler("bestiarioWardens", {});
   var cores = ler("bestiarioSoulCores", {});
+  var killsFeitas = ler("bestiarioKills", {});   // kills que o jogador já tem de cada criatura (para o rapid respawn)
   var abertos = ler("bestiarioGruposAbertos", {});
   var listaCompletasAberta = ler("bestiarioListaCompletasAberta", false);   // vem recolhida por padrão   // "criaturas:Classe" -> true
 
@@ -38,6 +39,9 @@
   function wiki(p) { return "https://tibia.fandom.com/wiki/" + encodeURIComponent(p.replace(/ /g, "_")); }
   function icone(arq) { return ICONES + arq.toLowerCase().replace(/ /g, "-") + ".gif"; }
   function nome(c) { return c.exibir || c.nome; }
+  // kills que já tem (limitadas ao total) e as que ainda faltam (0 se já está completa)
+  function tenho(c) { return Math.min(killsFeitas[c.nome] || 0, c.kills || 0); }
+  function faltamKills(c) { return completos[c.nome] ? 0 : Math.max((c.kills || 0) - tenho(c), 0); }
   function soma(lista, f) { return lista.reduce(function (s, c) { return s + f(c); }, 0); }
 
   // sprite recortado (sem borda transparente) e centralizado numa caixa quadrada
@@ -80,7 +84,7 @@
       nome: function (c) { return nome(c); },
       dificuldade: function (c) { return DIFS.indexOf(c.dificuldade); },
       pontos: function (c) { return c.pontos; },
-      kills: function (c) { return c.kills || 0; },
+      kills: function (c) { return c.kills ? faltamKills(c) : 1e9; },   // pelas kills que faltam
       tempo: function (c) { return TEMPO_ORDEM[c.tempo] || 9; },
       respawn: function (c) { return c.respawn || "~"; },
       warden: function (c) { return wardens[c.nome] ? 1 : 0; },
@@ -138,6 +142,20 @@
     }).join("");
   }
 
+  // completa: só o total; senão, caixa com as kills que já tem / total e quantas faltam
+  function celulaKills(c) {
+    if (!c.kills) return "?";
+    if (completos[c.nome]) return milhar(c.kills);
+    var t = killsFeitas[c.nome] || "";
+    return '<div class="kills-ed"><input type="number" class="kills-in" min="0" max="' + c.kills + '" step="1" inputmode="numeric" value="' + t +
+      '" data-nome="' + esc(c.nome) + '" placeholder="0" title="Quantas kills você já tem" aria-label="Kills que você já tem de ' + esc(nome(c)) + '">' +
+      '<span class="kills-tot">/ ' + milhar(c.kills) + "</span></div>" + textoFaltam(c);
+  }
+  function textoFaltam(c) {
+    var t = tenho(c);
+    return '<div class="kills-faltam">' + (t ? "faltam " + milhar(faltamKills(c)) : "") + "</div>";
+  }
+
   function linha(c, i, comClasse) {
     var feito = !!completos[c.nome], conhecida = c.dificuldade !== "Unknown";
     var respawn = c.respawn
@@ -156,7 +174,7 @@
         (conhecida ? '<img class="pixel estrelas" src="' + icone("Bestiary Level " + c.dificuldade) + '" alt="">' : "") +
         "<div>" + esc(DIF_PT[c.dificuldade]) + "</div></td>" +
       '<td class="col-num total"><span class="pts">' + (conhecida ? c.pontos : "?") + '<img class="pixel" src="' + ICO_CHARM + '" alt="" title="Charm points"></span></td>' +
-      '<td class="col-num">' + (c.kills ? milhar(c.kills) : "?") + "</td>" +
+      '<td class="col-num col-kills">' + celulaKills(c) + "</td>" +
       '<td class="col-num tempo">' + (c.tempo ? esc(TEMPO_PT[c.tempo] || c.tempo).replace(" (", "<br>(") : '<span class="sem-dano">—</span>') + "</td>" +
       '<td class="col-respawn">' + respawn + "</td>" +
       '<td class="col-extra"><label class="extra' + (wardens[c.nome] ? " marcado" : "") + '" title="Echo Warden morto (+' + (c.pontosWarden || "?") + ' charm points)">' +
@@ -322,7 +340,7 @@
       var daLista = th.getAttribute("data-tab") === "completas";
       var o = daLista ? estado.ordemCompletas : estado.ordem;
       if (o.col === col) o.dir = -o.dir;
-      else { o.col = col; o.dir = (col === "nome" || col === "respawn" || col === "tempo" || col === "dificuldade" || col === "classe") ? 1 : -1; }
+      else { o.col = col; o.dir = (col === "nome" || col === "kills" || col === "respawn" || col === "tempo" || col === "dificuldade" || col === "classe") ? 1 : -1; }
       guardar(daLista ? "bestiarioOrdemCompletas" : "bestiarioOrdem", { col: o.col, dir: o.dir });
       render();
       return;
@@ -355,8 +373,20 @@
     var cabG = e.target.closest("tr.grupo-cab");
     if (cabG && (e.key === "Enter" || e.key === " ") && !estado.busca) { e.preventDefault(); alternarGrupo(cabG.parentNode); }
   });
+  // digitar as kills não redesenha a tabela (para não perder o foco); ao confirmar com o total, marca como completa
+  function salvarKills(inp, final) {
+    var nomeC = inp.getAttribute("data-nome"), c = CRIATURAS.filter(function (x) { return x.nome === nomeC; })[0];
+    var v = parseInt(inp.value, 10);
+    if (isNaN(v) || v <= 0) delete killsFeitas[nomeC]; else killsFeitas[nomeC] = Math.min(v, c.kills);
+    guardar("bestiarioKills", killsFeitas);
+    var f = inp.closest("td").querySelector(".kills-faltam");
+    if (f) f.outerHTML = textoFaltam(c);
+    if (final && (killsFeitas[nomeC] || 0) >= c.kills) marcar("completo", nomeC, true);
+  }
+  raiz.addEventListener("input", function (e) { if (e.target.classList.contains("kills-in")) salvarKills(e.target, false); });
   raiz.addEventListener("change", function (e) {
     var t = e.target;
+    if (t.classList.contains("kills-in")) { salvarKills(t, true); return; }
     if (t.classList.contains("marca")) { marcar(t.getAttribute("data-tipo"), t.getAttribute("data-nome"), t.checked); return; }
     if (t.id === "f-dif") estado.dificuldade = t.value;
     if (t.id === "f-ordem" && t.value) { estado.ordem = { col: t.value, dir: 1 }; guardar("bestiarioOrdem", estado.ordem); }
@@ -382,7 +412,12 @@
     ["core", "Soul Core feito", function (c) { return cores[c.nome]; }, null, "core"],
     ["faltando", "Bestiário não completo", function (c) { return !completos[c.nome]; }, function (c) { return c.pontos; }, "completo"],
     ["sem-warden", "Echo Warden que falta", function (c) { return !wardens[c.nome]; }, function (c) { return c.pontosWarden || 0; }, "warden"],
-    ["sem-core", "Soul Core que falta", function (c) { return c.soulCore && !cores[c.nome]; }, null, "core"]
+    ["sem-core", "Soul Core que falta", function (c) { return c.soulCore && !cores[c.nome]; }, null, "core"],
+    // rapid respawn: as que faltam menos kills primeiro (empate: mais charm points)
+    ["prioridade", "Prioridade de kills (menos kills faltando primeiro)",
+      function (c) { return !completos[c.nome] && c.kills && (!ext.soComecadas || tenho(c) > 0) && (!ext.semRaras || c.raridade !== "Very Rare"); }, function (c) { return c.pontos; }, "completo",
+      function (a, b) { return faltamKills(a) - faltamKills(b) || b.pontos - a.pontos || nome(a).localeCompare(nome(b)); },
+      function (c) { return "faltam " + milhar(faltamKills(c)) + " kills (" + milhar(tenho(c)) + "/" + milhar(c.kills) + ")"; }]
   ];
   var CONQUISTADOS = { completas: 1, warden: 1 };   // listas que somam no total de charm points conquistados
   var salvo = ler("bestiarioExtrairListas", null);
@@ -390,7 +425,9 @@
     listas: Array.isArray(salvo) ? salvo : [ler("bestiarioExtrairLista", "core")],
     formato: ler("bestiarioExtrairFormato", "linhas"),
     classe: ler("bestiarioExtrairClasse", false),
-    pontos: ler("bestiarioExtrairPontos", true)
+    pontos: ler("bestiarioExtrairPontos", true),
+    soComecadas: ler("bestiarioExtrairSoComecadas", false),
+    semRaras: ler("bestiarioExtrairSemRaras", true)
   };
   function listasMarcadas() { return LISTAS.filter(function (l) { return ext.listas.indexOf(l[0]) !== -1; }); }
 
@@ -398,15 +435,20 @@
     var defs = listasMarcadas(), total = 0, n = 0;
     if (!defs.length) return { texto: "", n: 0 };
     var secoes = defs.map(function (def) {
-      var sel = CRIATURAS.filter(def[2]).sort(function (a, b) { return nome(a).localeCompare(nome(b)); });
+      var sel = CRIATURAS.filter(def[2]).sort(def[5] || function (a, b) { return nome(a).localeCompare(nome(b)); });
       var comPts = ext.pontos && def[3];
       if (CONQUISTADOS[def[0]]) total += soma(sel, def[3]);
       n += sel.length;
-      function item(c) { return nome(c) + (comPts ? " (" + def[3](c) + ")" : ""); }
-      function junta(lista) {
-        return ext.formato === "virgula" ? lista.map(item).join(", ") : lista.map(function (c) { return "- " + item(c); }).join("\n");
+      function item(c) {
+        if (def[6]) return nome(c) + " — " + def[6](c) + (comPts ? " · " + def[3](c) + " charm points" : "");
+        return nome(c) + (comPts ? " (" + def[3](c) + ")" : "");
       }
-      var cab = def[1] + " (" + sel.length + (comPts ? " · " + milhar(soma(sel, def[3])) + " charm points" : "") + "):";
+      function junta(lista) {
+        if (ext.formato === "virgula") return lista.map(item).join(", ");
+        return lista.map(function (c, i) { return (def[5] ? (i + 1) + ". " : "- ") + item(c); }).join("\n");
+      }
+      var cab = def[1] + " (" + sel.length + (comPts ? " · " + milhar(soma(sel, def[3])) + " charm points" : "") +
+        (def[0] === "prioridade" ? " · " + milhar(soma(sel, faltamKills)) + " kills no total" : "") + "):";
       if (!ext.classe) return cab + "\n" + junta(sel);
       return cab + "\n\n" + CLASSES.map(function (cl) {
         var g = sel.filter(function (c) { return (c.classe || "Outras") === cl; });
@@ -473,6 +515,10 @@
           '<label class="ext-op"><input type="radio" name="ext-formato" value="virgula"' + (ext.formato === "virgula" ? " checked" : "") + "> Separadas por vírgula</label>" +
           '<label class="ext-op"><input type="checkbox" id="ext-classe"' + (ext.classe ? " checked" : "") + "> Agrupar por classe</label>" +
           '<label class="ext-op"><input type="checkbox" id="ext-pontos"' + (ext.pontos ? " checked" : "") + "> Mostrar charm points</label>" +
+          '<label class="ext-op" title="Na lista de prioridade, só as criaturas em que você já anotou kills"><input type="checkbox" id="ext-comecadas"' +
+            (ext.soComecadas ? " checked" : "") + "> Prioridade: só as que já comecei</label>" +
+          '<label class="ext-op" title="Criaturas de ocorrência muito rara pedem só 5 kills, mas são difíceis de achar"><input type="checkbox" id="ext-sem-raras"' +
+            (ext.semRaras ? " checked" : "") + "> Prioridade: sem as muito raras (5 kills)</label>" +
         "</div>" +
         '<div class="ext-saida"><textarea id="ext-texto" readonly spellcheck="false"></textarea>' +
           '<div class="ext-acoes"><span id="ext-info"></span><button type="button" class="BigButton" id="ext-copiar"><span class="BigButtonText">Copiar texto</span></button></div></div>' +
@@ -523,6 +569,8 @@
     if (t.id === "ext-pontos") { ext.pontos = t.checked; guardar("bestiarioExtrairPontos", t.checked); }
     if (t.name === "ext-formato") { ext.formato = t.value; guardar("bestiarioExtrairFormato", t.value); }
     if (t.id === "ext-classe") { ext.classe = t.checked; guardar("bestiarioExtrairClasse", t.checked); }
+    if (t.id === "ext-comecadas") { ext.soComecadas = t.checked; guardar("bestiarioExtrairSoComecadas", t.checked); }
+    if (t.id === "ext-sem-raras") { ext.semRaras = t.checked; guardar("bestiarioExtrairSemRaras", t.checked); }
     atualizaExtrair();
   });
   modalEl.addEventListener("input", function (e) { if (e.target.id === "ext-comparar") atualizaExtrair(); });

@@ -1056,3 +1056,13 @@ button.BigButton { padding: 0; line-height: normal; }
 .mec-cel .mec-lv { font-size: 8pt; color: #3a1a00; }
 .mec-cel .mec-lv small { color: #7a5a3a; font-weight: normal; }
 .mec-cel .mec-txt { display: block; padding-top: 4px; }
+
+/* bestiário: kills que o jogador já tem (para o rapid respawn) */
+.tabela-bestiario .col-kills { min-width: 92px; }
+.kills-ed { display: inline-flex; align-items: center; gap: 3px; }
+.kills-in { width: 46px; padding: 1px 3px; font: inherit; font-size: 8.5pt; text-align: right; border: 1px solid #8a6a3a;
+  border-radius: 2px; background: #fffaf0; color: #3a1a00; -moz-appearance: textfield; }
+.kills-in::-webkit-outer-spin-button, .kills-in::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.kills-in:focus { outline: 1px solid #c08a2a; }
+.kills-tot { font-size: 8.5pt; color: #5a3a1a; }
+.kills-faltam { font-size: 7pt; color: #1d6a2c; font-weight: bold; min-height: 9px; }
