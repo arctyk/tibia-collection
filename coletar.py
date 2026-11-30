@@ -433,6 +433,23 @@ def infobox_en(pagina):
     return infobox(w[i:]) if i >= 0 else {}
 
 
+def duracoes_webp(caminho):
+    """Tempo (ms) de cada quadro de um WebP animado, lido dos blocos ANMF. O Pillow nem sempre informa
+    esse tempo, e sem ele os sprites convertidos para GIF ficavam todos com 100 ms (animação acelerada)."""
+    import struct
+    with open(caminho, "rb") as f:
+        b = f.read()
+    if b[:4] != b"RIFF" or b[8:12] != b"WEBP":
+        return []
+    i, durs = 12, []
+    while i + 8 <= len(b):
+        tipo, n = b[i:i + 4], struct.unpack("<I", b[i + 4:i + 8])[0]
+        if tipo == b"ANMF":
+            durs.append(int.from_bytes(b[i + 20:i + 23], "little"))
+        i += 8 + n + (n & 1)
+    return durs
+
+
 def sprite_en(pagina, pasta, forcar):
     """Sprite da criatura pela wiki em inglês (convertido para GIF quando a CDN entrega WebP)."""
     for ext in (".gif", ".png"):
@@ -449,7 +466,7 @@ def sprite_en(pagina, pasta, forcar):
             im = Image.open(destino)
             if im.format == "WEBP":
                 quadros = [q.convert("RGBA") for q in ImageSequence.Iterator(im)]
-                durs = [q.info.get("duration", 100) for q in ImageSequence.Iterator(Image.open(destino))]
+                durs = duracoes_webp(destino) or [100] * len(quadros)
                 quadros[0].save(destino, format="GIF", save_all=True, append_images=quadros[1:], duration=durs, loop=0, disposal=2)
         except ImportError:
             pass

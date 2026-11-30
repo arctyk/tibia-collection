@@ -22,7 +22,6 @@ window.BOSSES_EXTRA = {
   "Malofur Mangrinder": { cooldown: null, resumo: "Whirling Blades imortais batem até 1.700: shooters longe. O BOOM vem em 5 etapas crescentes no blocker (Stone Skin depois do 3º-4º)." },
   "Maxxenius": { cooldown: null, resumo: "Se cura com energia: ninguém usa energia. Trape longe dos Generators; o jogador transformado em elemental corre para longe e explode." },
   "Alptramun": { cooldown: null, resumo: "Não use death (cura o boss). Cada summon morto vira um mais forte: muita área. Fica invisível: Fire Bomb no chão revela." },
-  "Izcandar the Banished": { cooldown: null, resumo: "Muda entre verão e inverno conforme o lado da arena e é imune a fogo e gelo. O lado onde ele morre define o loot." },
   "The Nightmare Beast": { cooldown: 20, resumo: "Last DC (5 vitórias na arena). A maldição passa de jogador em jogador com o Dream Catcher: definam a ordem antes." },
   // Avulsos
   "Grand Master Oberon": { cooldown: 20, resumo: "3 vezes ele se cura e fala uma frase: responda no Local Chat com a frase certa dos livros para ele voltar a tomar dano." },
@@ -290,8 +289,8 @@ window.BOSSES_EXTRA = {
   "High Templar Cobrass": { cooldown: null, resumo: "Boss fraco dos lagartos: como um Lizard Templar." },
   "Hirintror": { cooldown: null, resumo: "Boss dos Ice Golems: cura total uma vez em vida baixa; troca muito de alvo." },
   "Horestis": { cooldown: null, resumo: "Mummy's Curse: quebre os Ornate Canopic Jars; use o canto superior esquerdo." },
-  "Izcandar Champion of Summer": { cooldown: null, resumo: "Dream Courts: não fique na frente (beam/wave de fogo até 1.000)." },
-  "Izcandar Champion of Winter": { cooldown: null, resumo: "Dream Courts: não fique na frente (beam/wave de gelo até 1.000)." },
+  "Izcandar Champion of Summer": { cooldown: null, resumo: "Forma de verão do Izcandar: conta no Bosstiary quando ele morre no lado do verão. Muda de forma conforme o lado da arena; fogo e gelo não funcionam. Não fique na frente (beam/wave de fogo até 1.000)." },
+  "Izcandar Champion of Winter": { cooldown: null, resumo: "Forma de inverno do Izcandar: conta no Bosstiary quando ele morre no lado do inverno. Muda de forma conforme o lado da arena; fogo e gelo não funcionam. Não fique na frente (beam/wave de gelo até 1.000)." },
   "Jesse the Wicked": { cooldown: null, resumo: "Ladrão do banco de Thais (mini world change Bank Robbery); vem com 4 Smugglers." },
   "Mahatheb": { cooldown: null, resumo: "Boss raro da Forgotten Tomb: mate o Vampire/Bonebeast do fim da tumba até ele nascer." },
   "Man In The Cave": { cooldown: null, resumo: "Boss fraco: mate rápido; os Monks que vêm junto são mais perigosos que ele." },

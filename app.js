@@ -287,6 +287,96 @@
       '<span title="1º slot no primeiro Prowess; 2º com 1.500 pontos">Slots: <b>' + r.slots + "</b>/2</span>";
   }
 
+  // kills do boss: caixa para digitar, total do Mastery e botão +1 (ao chegar nas kills, o nível é marcado sozinho)
+  function celulaKills(b) {
+    if (!BT || !b.tipo || !BT.KILLS[b.tipo]) return '<span class="sem-dano">—</span>';
+    var k = chaveBt(b), n = BT.kills(k);
+    return '<div class="bk-ed"><input type="number" class="bk-in" min="0" step="1" inputmode="numeric" value="' + (n || "") +
+        '" placeholder="0" data-k="' + esc(k) + '" data-t="' + b.tipo + '" title="Kills que você já tem" aria-label="Kills de ' + esc(b.nome) + '">' +
+        '<span class="bk-tot">/ ' + BT.killsMastery(b.tipo) + "</span></div>" +
+      '<button type="button" class="botao-sec bk-mais" data-k="' + esc(k) + '" data-t="' + b.tipo + '" title="Mais uma kill">+1</button>';
+  }
+  // "Add à Rotação" na célula do boss: a setinha abre o menu com as rotações do usuário
+  // (clicar adiciona; se o boss já está nela, tira) e, por último, "+ Nova rotação…"
+  function seletorRotacao(b) {
+    if (!BT || !BT.rotacoes) return "";
+    var em = BT.rotacoesDoBoss(b.nome);
+    var dica = em.length ? "Está em: " + em.map(function (r) { return r.nome; }).join(", ") : "Adicionar este boss a uma das suas rotações";
+    return '<span class="rot-marca" data-nome="' + esc(b.nome) + '" title="' + esc(dica) + '">' +
+      '<span class="rot-add-txt">Add à Rotação' + (em.length ? ' <span class="rot-ja">✓' + (em.length > 1 ? em.length : "") + "</span>" : "") + "</span>" +
+      '<button type="button" class="rot-menu-bt" aria-haspopup="true" aria-expanded="false" aria-label="Escolher rotação para ' + esc(b.nome) + '"></button></span>';
+  }
+  function atualizarSeletores() {
+    secoesEl.querySelectorAll(".rot-marca").forEach(function (l) {
+      var nome = l.getAttribute("data-nome");
+      l.outerHTML = seletorRotacao(bosses.filter(function (x) { return x.nome === nome; })[0]);
+    });
+  }
+  var menuRot = null;
+  function fecharMenuRot() {
+    if (!menuRot) return;
+    menuRot.remove();
+    menuRot = null;
+    secoesEl.querySelectorAll('.rot-menu-bt[aria-expanded="true"]').forEach(function (x) { x.setAttribute("aria-expanded", "false"); });
+  }
+  function abrirMenuRot(bt) {
+    var nome = bt.closest(".rot-marca").getAttribute("data-nome"), rots = BT.rotacoes();
+    fecharMenuRot();
+    menuRot = document.createElement("div");
+    menuRot.className = "rot-menu";
+    menuRot.setAttribute("role", "menu");
+    menuRot.setAttribute("data-nome", nome);
+    menuRot.innerHTML = rots.map(function (r) {
+      var dentro = r.bosses.indexOf(nome) !== -1;
+      return '<button type="button" role="menuitem" class="rot-menu-it' + (dentro ? " dentro" : "") + '" data-id="' + esc(r.id) + '"' +
+        ' title="' + (dentro ? "Já está nesta rotação: clique para tirar" : "Adicionar a esta rotação") + '">' +
+        '<span class="rot-menu-ck">' + (dentro ? "✓" : "") + "</span>" + esc(r.nome) + "</button>";
+    }).join("") + (rots.length ? '<div class="rot-menu-sep"></div>' : "") +
+      '<button type="button" role="menuitem" class="rot-menu-it rot-menu-nova" data-id="+"><span class="rot-menu-ck">+</span>Nova rotação…</button>';
+    document.body.appendChild(menuRot);
+    var r = bt.getBoundingClientRect();
+    menuRot.style.left = Math.max(4, Math.min(r.left + window.scrollX,
+      window.scrollX + document.documentElement.clientWidth - menuRot.offsetWidth - 4)) + "px";
+    menuRot.style.top = (r.bottom + window.scrollY + 2) + "px";
+    bt.setAttribute("aria-expanded", "true");
+    menuRot.querySelector(".rot-menu-it").focus();
+  }
+  if (secoesEl) {
+    document.addEventListener("click", function (e) {
+      var it = e.target.closest(".rot-menu-it");
+      if (it && menuRot) {
+        var nome = menuRot.getAttribute("data-nome"), id = it.getAttribute("data-id");
+        fecharMenuRot();
+        if (id === "+") {
+          var n = window.prompt("Nome da nova rotação (com " + nome + "):", "Rotação " + (BT.rotacoes().length + 1));
+          if (n != null) BT.criarRotacao(n, [nome]);
+        } else {
+          var r = BT.rotacaoPorId(id);
+          if (r) BT.alternarNaRotacao(id, nome, r.bosses.indexOf(nome) === -1);
+        }
+        atualizarSeletores();
+        return;
+      }
+      var alvo = e.target.closest(".rot-menu-bt, .rot-add-txt");
+      if (alvo && secoesEl.contains(alvo)) {
+        var botao = alvo.closest(".rot-marca").querySelector(".rot-menu-bt");
+        if (menuRot && botao.getAttribute("aria-expanded") === "true") fecharMenuRot(); else abrirMenuRot(botao);
+        return;
+      }
+      if (menuRot && !e.target.closest(".rot-menu")) fecharMenuRot();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (!menuRot) return;
+      if (e.key === "Escape") { fecharMenuRot(); return; }
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        var its = [].slice.call(menuRot.querySelectorAll(".rot-menu-it")), i = its.indexOf(document.activeElement);
+        its[(i + (e.key === "ArrowDown" ? 1 : its.length - 1)) % its.length].focus();
+        e.preventDefault();
+      }
+    });
+    window.addEventListener("resize", fecharMenuRot);
+  }
+
   function linhaBoss(b, i, n) {
     var ex = EXTRA[b.nome] || {};
     var nivelBt = BT ? BT.nivel(chaveBt(b)) : 0;
@@ -295,22 +385,24 @@
         '" data-k="' + esc(chaveBt(b)) + '" data-busca="' +
         esc((b.nome + " " + (b.local || "")).toLowerCase()) + '">' +
       '<td class="col-bt">' + caixasBosstiary(b) + "</td>" +
+      '<td class="col-kills">' + celulaKills(b) + "</td>" +
       '<td class="col-boss"><div class="boss-cel"><div class="boss-spr">' + spriteBoss(b) + "</div>" +
         '<div><b class="boss-nome">' + esc(b.nome) + "</b>" + tipo +
-        (b.local ? '<div class="boss-local">' + esc(b.local) + "</div>" : "") + "</div></div></td>" +
+        (b.local ? '<div class="boss-local">' + esc(b.local) + "</div>" : "") + seletorRotacao(b) + "</div></div></td>" +
       '<td class="col-dano">' + celulaDano(b) + "</td>" +
       '<td class="col-resumo">' + celulaMecanica(b, ex) + "</td>" +
       '<td class="col-cd">' + textoCooldown(ex.cooldown) + "</td>" +
       '<td class="col-det"><button type="button" class="botao-sec bt-detalhes" aria-expanded="false" ' +
         'title="Ver detalhes" aria-label="Detalhes de ' + esc(b.nome) + '"><span class="seta-bt aberta"></span></button></td>' +
       "</tr>" +
-      '<tr class="det-linha" hidden><td colspan="6"><div class="det-corpo"></div></td></tr>';
+      '<tr class="det-linha" hidden><td colspan="7"><div class="det-corpo"></div></td></tr>';
   }
 
   function tabelaBosses(lista) {
     return '<div class="TableContainer"><div class="Table1"><div class="InnerTableContainer"><div class="TableContentContainer">' +
       '<table class="TableContent tabela-bosses"><thead><tr>' +
-        '<th class="col-bt" title="Marque o nível do Bosstiary: P = Prowess, E = Expertise, M = Mastery (fica salvo neste navegador)">Bosstiary</th>' +
+        '<th class="col-bt" title="Marque o nível do Bosstiary: P = Prowess, E = Expertise, M = Mastery (fica salvo neste navegador). Marcar um nível já conta as kills dele">Nível</th>' +
+        '<th class="col-kills" title="Kills de cada boss (o nível do Bosstiary é marcado sozinho ao chegar nas kills)">Kills</th>' +
         "<th>Boss</th><th>Dano por vocação</th><th>Mecânica</th>" +
         '<th class="col-cd" title="Cooldown (tempo de espera para matar de novo)">CD</th><th></th>' +
       "</tr></thead><tbody>" +
@@ -625,24 +717,47 @@
       "Resistências da TibiaWiki BR, corrigidas pela wiki em inglês quando a BR só tinha o valor padrão.</p>");
   }
 
+  // a página Rotações usa a mesma célula de dano por vocação
+  window.TCCelulas = { dano: celulaDano };
+  if (!secoesEl) return;
+
   // ---------- eventos ----------
-  // marcar um nível marca os anteriores; desmarcar volta para o nível anterior
+  // marcar um nível marca os anteriores e conta as kills desse nível; desmarcar volta para o nível anterior
   secoesEl.addEventListener("change", function (e) {
     var c = e.target.closest(".marca-bt");
     if (!c || !BT) return;
     var k = c.getAttribute("data-k"), i = Number(c.getAttribute("data-n"));
-    var novo = c.checked ? i : i - 1;
-    BT.definir(k, novo);
+    var b = bosses[Number(c.closest(".boss-linha").getAttribute("data-i"))];
+    BT.definirNivel(k, b.tipo, c.checked ? i : i - 1);
+    aplicarKills(k);
+  });
+  // kills: atualiza as linhas do mesmo boss (Dragon Pack conta junto), os níveis e as estatísticas
+  function aplicarKills(k) {
+    var n = BT.kills(k), nv = BT.nivel(k);
     secoesEl.querySelectorAll(".boss-linha").forEach(function (tr) {
       if (tr.getAttribute("data-k") !== k) return;
-      tr.classList.toggle("bt-mastery", novo >= 3);
-      tr.querySelectorAll(".marca-bt").forEach(function (x) { x.checked = novo >= Number(x.getAttribute("data-n")); });
+      tr.classList.toggle("bt-mastery", nv >= 3);
+      tr.querySelectorAll(".marca-bt").forEach(function (x) { x.checked = nv >= Number(x.getAttribute("data-n")); });
+      var inp = tr.querySelector(".bk-in");
+      if (inp && inp !== document.activeElement) inp.value = n || "";
     });
     var info = document.getElementById("info-bosstiary");
     if (info) info.innerHTML = infoBosstiary();
     if (window.TCStats) window.TCStats.atualizar();
+  }
+  secoesEl.addEventListener("input", function (e) {
+    var c = e.target.closest(".bk-in");
+    if (c && BT) { BT.definirKills(c.getAttribute("data-k"), c.getAttribute("data-t"), c.value); aplicarKills(c.getAttribute("data-k")); }
   });
+  window.addEventListener("storage", function (e) { if (/^rotacao/.test(e.key || "")) atualizarSeletores(); });
   secoesEl.addEventListener("click", function (e) {
+    var mais = e.target.closest(".bk-mais");
+    if (mais && BT) {
+      var k = mais.getAttribute("data-k");
+      BT.maisUmaKill(k, mais.getAttribute("data-t"));
+      aplicarKills(k);
+      return;
+    }
     var bt = e.target.closest(".bt-detalhes");
     if (bt) alternarDetalhes(bt.closest("tr"));
   });

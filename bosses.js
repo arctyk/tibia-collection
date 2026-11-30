@@ -16302,1000 +16302,6 @@ window.BOSSES = [
     ]
   },
   {
-    "nome": "Izcandar the Banished",
-    "local": "Dream Scar (abaixo de Greenshore)",
-    "grupo": "Dream Courts",
-    "subgrupo": "Diários",
-    "ordem": 5,
-    "quest": "The Dream Courts Quest",
-    "level": {
-      "quest": "The Dream Courts Quest",
-      "link": "https://www.tibiawiki.com.br/The_Dream_Courts_Quest",
-      "minimo": "250",
-      "recomendado": "350+"
-    },
-    "hp": "?",
-    "xp": "?",
-    "tipo": "nemesis",
-    "sprite": "img/bosses/izcandar-the-banished.gif",
-    "elementos": {
-      "fisico": "100%",
-      "terra": "100%",
-      "fogo": "0%",
-      "morte": "100%",
-      "energia": "100%",
-      "sagrado": "100%",
-      "gelo": "0%",
-      "cura": "100%"
-    },
-    "imunidades": [
-      "Invisibility",
-      "Paralysis"
-    ],
-    "podeSerPuxado": false,
-    "empurraObjetos": true,
-    "passaPor": [
-      "Fire",
-      "Energy",
-      "Poison"
-    ],
-    "rotacaoAjustes": {
-      "nota": "Imune a fogo e gelo; os summons se curam com fogo/gelo. Use terra, energia, holy ou físico.",
-      "elementos": {
-        "fogo": "100%"
-      }
-    },
-    "ataque": {
-      "sorcerer": {
-        "elementos": [
-          "morte"
-        ],
-        "alternativas": []
-      },
-      "druid": {
-        "elementos": [
-          "morte"
-        ],
-        "alternativas": []
-      },
-      "paladin": {
-        "elementos": [
-          "sagrado",
-          "fisico"
-        ],
-        "alternativas": []
-      },
-      "knight": {
-        "elementos": [
-          "fisico"
-        ],
-        "alternativas": []
-      },
-      "monk": {
-        "elementos": [
-          "fisico"
-        ],
-        "alternativas": []
-      }
-    },
-    "defesa": {
-      "elementos": [
-        "fogo",
-        "gelo"
-      ],
-      "melee": true,
-      "nota": "Fogo no lado do verão, gelo no lado do inverno (e os summons de cada lado)."
-    },
-    "rotacao": {
-      "knight": {
-        "passos": [
-          {
-            "magia": "Annihilation",
-            "palavras": "exori gran ico",
-            "obs": "sempre que sair da recarga (30s)",
-            "icone": "img/magias/annihilation.gif"
-          },
-          {
-            "magia": "Fierce Berserk",
-            "palavras": "exori gran",
-            "obs": "a cada 6s",
-            "icone": "img/magias/fierce-berserk.gif"
-          },
-          {
-            "magia": "Front Sweep",
-            "palavras": "exori min",
-            "obs": "a cada 6s, alternando com o Fierce Berserk",
-            "icone": "img/magias/front-sweep.gif"
-          },
-          {
-            "magia": "Brutal Strike",
-            "palavras": "exori ico",
-            "obs": "nos intervalos (ou Shield Bash, exori ico scu, se usar escudo)",
-            "icone": "img/magias/brutal-strike.gif"
-          }
-        ],
-        "nota": "Físico 100%. Stance: Blood Rage para dano; Protector se for o blocker."
-      },
-      "paladin": {
-        "passos": [
-          {
-            "magia": "Divine Grenade",
-            "palavras": "exevo tempo mas san",
-            "obs": "a cada 26s (level 300+)",
-            "icone": "img/magias/divine-grenade.gif"
-          },
-          {
-            "magia": "Divine Barrage",
-            "palavras": "exori dir san",
-            "obs": "a cada 4s",
-            "icone": "img/magias/divine-barrage.gif"
-          },
-          {
-            "magia": "Ethereal Barrage",
-            "palavras": "exori dir moe",
-            "obs": "a cada 4s, alternando com a Divine Barrage",
-            "icone": "img/magias/ethereal-barrage.gif"
-          },
-          {
-            "magia": "Divine Missile",
-            "palavras": "exori san",
-            "obs": "nos intervalos",
-            "icone": "img/magias/divine-missile.gif"
-          }
-        ],
-        "nota": "Holy 100%, físico 100%. Ataque básico com arma o tempo todo. Stance: Sharpshooter."
-      },
-      "sorcerer": {
-        "passos": [
-          {
-            "magia": "Ultimate Energy Strike",
-            "palavras": "exori max vis",
-            "obs": "na recarga (30s)",
-            "icone": "img/magias/ultimate-energy-strike.gif"
-          },
-          {
-            "magia": "Great Energy Beam",
-            "palavras": "exevo gran vis lux",
-            "obs": "a cada 6s, com o boss na reta (wave/beam)",
-            "icone": "img/magias/great-energy-beam.gif"
-          },
-          {
-            "magia": "Great Death Beam",
-            "palavras": "exevo max mort",
-            "obs": "a cada 6s, com o boss na reta (beam)",
-            "icone": "img/magias/great-death-beam.gif"
-          },
-          {
-            "magia": "Energy Wave",
-            "palavras": "exevo vis hur",
-            "obs": "a cada 8s, com o boss na reta (wave/beam)",
-            "icone": "img/magias/energy-wave.gif"
-          },
-          {
-            "magia": "Sudden Death Rune",
-            "palavras": "adori gran mort",
-            "obs": "a cada 2s, sempre que nada mais forte estiver pronto",
-            "icone": "img/magias/sudden-death-rune.gif"
-          },
-          {
-            "magia": "Strong Energy Strike",
-            "palavras": "exori gran vis",
-            "obs": "mais fraca que o SD aqui: só para economizar runa",
-            "icone": "img/magias/strong-energy-strike.gif"
-          },
-          {
-            "magia": "Death Echo",
-            "palavras": "exevo mort ora",
-            "obs": "mais fraca que o SD aqui: só para economizar runa",
-            "icone": "img/magias/death-echo.gif"
-          },
-          {
-            "magia": "Lightning",
-            "palavras": "exori amp vis",
-            "obs": "mais fraca que o SD aqui: só para economizar runa",
-            "icone": "img/magias/lightning.gif"
-          }
-        ],
-        "nota": "Elemento: energia (100%). Stance: Master of Thunder."
-      },
-      "druid": {
-        "passos": [
-          {
-            "magia": "Ultimate Terra Strike",
-            "palavras": "exori max tera",
-            "obs": "na recarga (30s)",
-            "icone": "img/magias/ultimate-terra-strike.gif"
-          },
-          {
-            "magia": "Sudden Death Rune",
-            "palavras": "adori gran mort",
-            "obs": "a cada 2s, sempre que nada mais forte estiver pronto",
-            "icone": "img/magias/sudden-death-rune.gif"
-          },
-          {
-            "magia": "Terra Wave",
-            "palavras": "exevo tera hur",
-            "obs": "mais fraca que o SD aqui: só para economizar runa",
-            "icone": "img/magias/terra-wave.gif"
-          },
-          {
-            "magia": "Strong Terra Strike",
-            "palavras": "exori gran tera",
-            "obs": "mais fraca que o SD aqui: só para economizar runa",
-            "icone": "img/magias/strong-terra-strike.gif"
-          },
-          {
-            "magia": "Forked Thorns",
-            "palavras": "exevo fur tera",
-            "obs": "mais fraca que o SD aqui: só para economizar runa",
-            "icone": "img/magias/forked-thorns.gif"
-          }
-        ],
-        "nota": "Elemento: terra (100%). Stance: Elemental Synthesis."
-      },
-      "monk": {
-        "passos": [
-          {
-            "magia": "Thousand Fist Blows",
-            "palavras": "exori mas amp pug",
-            "obs": "builder, a cada 8s",
-            "icone": "img/magias/thousand-fist-blows.gif"
-          },
-          {
-            "magia": "Mystic Repulse",
-            "palavras": "exori amp pug",
-            "obs": "builder, a cada 8s (alcance 7)",
-            "icone": "img/magias/mystic-repulse.gif"
-          },
-          {
-            "magia": "Double Jab",
-            "palavras": "exori pug",
-            "obs": "builder, a cada 4s, até juntar 5 de Harmony",
-            "icone": "img/magias/double-jab.gif"
-          },
-          {
-            "magia": "Devastating Knockout",
-            "palavras": "exori gran nia",
-            "obs": "spender com 5 de Harmony (a cada 8s, alcance 7)",
-            "icone": "img/magias/devastating-knockout.gif"
-          },
-          {
-            "magia": "Forceful Uppercut",
-            "palavras": "exori gran pug",
-            "obs": "sempre que sair da recarga (60s)",
-            "icone": "img/magias/forceful-uppercut.gif"
-          }
-        ],
-        "nota": "Físico 100%. Gaste a Harmony só com 5 pontos (+112% de dano). Abaixo do level 125 use Greater Tiger Clash (exori nia) como spender."
-      },
-      "nota": "Imune a fogo e gelo; os summons se curam com fogo/gelo. Use terra, energia, holy ou físico."
-    },
-    "tokens": [
-      {
-        "nome": "Gold Token",
-        "qtd": "0-3",
-        "raridade": "comum",
-        "sprite": "img/itens/gold-token.gif"
-      },
-      {
-        "nome": "Silver Token",
-        "qtd": "0-3",
-        "raridade": "comum",
-        "sprite": "img/itens/silver-token.gif"
-      }
-    ],
-    "lootTiers": [
-      {
-        "raridade": "comum",
-        "itens": [
-          {
-            "nome": "Platinum Coin",
-            "qtd": "0-5",
-            "sprite": "img/itens/platinum-coin.gif",
-            "link": "https://www.tibiawiki.com.br/Platinum_Coin"
-          },
-          {
-            "nome": "Crystal Coin",
-            "qtd": "0-2",
-            "sprite": "img/itens/crystal-coin.gif",
-            "link": "https://www.tibiawiki.com.br/Crystal_Coin"
-          },
-          {
-            "nome": "Supreme Health Potion",
-            "qtd": "0-20",
-            "sprite": "img/itens/supreme-health-potion.gif",
-            "link": "https://www.tibiawiki.com.br/Supreme_Health_Potion"
-          },
-          {
-            "nome": "Ultimate Mana Potion",
-            "qtd": "0-20",
-            "sprite": "img/itens/ultimate-mana-potion.gif",
-            "link": "https://www.tibiawiki.com.br/Ultimate_Mana_Potion"
-          },
-          {
-            "nome": "Ultimate Spirit Potion",
-            "qtd": "0-20",
-            "sprite": "img/itens/ultimate-spirit-potion.gif",
-            "link": "https://www.tibiawiki.com.br/Ultimate_Spirit_Potion"
-          },
-          {
-            "nome": "Energy Bar",
-            "qtd": null,
-            "sprite": "img/itens/energy-bar.gif",
-            "link": "https://www.tibiawiki.com.br/Energy_Bar"
-          },
-          {
-            "nome": "Mysterious Remains",
-            "qtd": null,
-            "sprite": "img/itens/mysterious-remains.gif",
-            "link": "https://www.tibiawiki.com.br/Mysterious_Remains"
-          }
-        ]
-      },
-      {
-        "raridade": "incomum",
-        "itens": [
-          {
-            "nome": "Berserk Potion",
-            "qtd": "0-10",
-            "sprite": "img/itens/berserk-potion.gif",
-            "link": "https://www.tibiawiki.com.br/Berserk_Potion"
-          },
-          {
-            "nome": "Bullseye Potion",
-            "qtd": "0-10",
-            "sprite": "img/itens/bullseye-potion.gif",
-            "link": "https://www.tibiawiki.com.br/Bullseye_Potion"
-          },
-          {
-            "nome": "Green Gem",
-            "qtd": "0-2",
-            "sprite": "img/itens/green-gem.gif",
-            "link": "https://www.tibiawiki.com.br/Green_Gem"
-          },
-          {
-            "nome": "Mastermind Potion",
-            "qtd": "0-10",
-            "sprite": "img/itens/mastermind-potion.gif",
-            "link": "https://www.tibiawiki.com.br/Mastermind_Potion"
-          },
-          {
-            "nome": "Royal Star",
-            "qtd": "0-100",
-            "sprite": "img/itens/royal-star.gif",
-            "link": "https://www.tibiawiki.com.br/Royal_Star"
-          },
-          {
-            "nome": "Blue Gem",
-            "qtd": null,
-            "sprite": "img/itens/blue-gem.gif",
-            "link": "https://www.tibiawiki.com.br/Blue_Gem"
-          },
-          {
-            "nome": "Chaos Mace",
-            "qtd": null,
-            "sprite": "img/itens/chaos-mace.gif",
-            "link": "https://www.tibiawiki.com.br/Chaos_Mace"
-          },
-          {
-            "nome": "Giant Shimmering Pearl",
-            "qtd": null,
-            "sprite": "img/itens/giant-shimmering-pearl.gif",
-            "link": "https://www.tibiawiki.com.br/Giant_Shimmering_Pearl"
-          },
-          {
-            "nome": "Gold Ingot",
-            "qtd": null,
-            "sprite": "img/itens/gold-ingot.gif",
-            "link": "https://www.tibiawiki.com.br/Gold_Ingot"
-          },
-          {
-            "nome": "Magic Sulphur",
-            "qtd": null,
-            "sprite": "img/itens/magic-sulphur.gif",
-            "link": "https://www.tibiawiki.com.br/Magic_Sulphur"
-          },
-          {
-            "nome": "Piggy Bank",
-            "qtd": null,
-            "sprite": "img/itens/piggy-bank.gif",
-            "link": "https://www.tibiawiki.com.br/Piggy_Bank"
-          },
-          {
-            "nome": "Red Gem",
-            "qtd": null,
-            "sprite": "img/itens/red-gem.gif",
-            "link": "https://www.tibiawiki.com.br/Red_Gem"
-          },
-          {
-            "nome": "Skull Staff",
-            "qtd": null,
-            "sprite": "img/itens/skull-staff.gif",
-            "link": "https://www.tibiawiki.com.br/Skull_Staff"
-          },
-          {
-            "nome": "Violet Gem",
-            "qtd": null,
-            "sprite": "img/itens/violet-gem.gif",
-            "link": "https://www.tibiawiki.com.br/Violet_Gem"
-          },
-          {
-            "nome": "Yellow Gem",
-            "qtd": null,
-            "sprite": "img/itens/yellow-gem.gif",
-            "link": "https://www.tibiawiki.com.br/Yellow_Gem"
-          }
-        ]
-      },
-      {
-        "raridade": "semi-raro",
-        "itens": [
-          {
-            "nome": "Arcane Staff",
-            "qtd": null,
-            "sprite": "img/itens/arcane-staff.gif",
-            "link": "https://www.tibiawiki.com.br/Arcane_Staff"
-          },
-          {
-            "nome": "Collar of Blue Plasma",
-            "qtd": null,
-            "sprite": "img/itens/collar-of-blue-plasma.gif",
-            "link": "https://www.tibiawiki.com.br/Collar_of_Blue_Plasma"
-          },
-          {
-            "nome": "Collar of Green Plasma",
-            "qtd": null,
-            "sprite": "img/itens/collar-of-green-plasma.gif",
-            "link": "https://www.tibiawiki.com.br/Collar_of_Green_Plasma"
-          },
-          {
-            "nome": "Collar of Red Plasma",
-            "qtd": null,
-            "sprite": "img/itens/collar-of-red-plasma.gif",
-            "link": "https://www.tibiawiki.com.br/Collar_of_Red_Plasma"
-          },
-          {
-            "nome": "Dragon Figurine",
-            "qtd": null,
-            "sprite": "img/itens/dragon-figurine.gif",
-            "link": "https://www.tibiawiki.com.br/Dragon_Figurine"
-          },
-          {
-            "nome": "Giant Sapphire",
-            "qtd": null,
-            "sprite": "img/itens/giant-sapphire.gif",
-            "link": "https://www.tibiawiki.com.br/Giant_Sapphire"
-          },
-          {
-            "nome": "Huge Chunk of Crude Iron",
-            "qtd": null,
-            "sprite": "img/itens/huge-chunk-of-crude-iron.gif",
-            "link": "https://www.tibiawiki.com.br/Huge_Chunk_of_Crude_Iron"
-          },
-          {
-            "nome": "Izcandar's Snow Globe",
-            "qtd": null,
-            "sprite": "img/itens/izcandars-snow-globe.gif",
-            "link": "https://www.tibiawiki.com.br/Izcandar%27s_Snow_Globe"
-          },
-          {
-            "nome": "Izcandar's Sundial",
-            "qtd": null,
-            "sprite": "img/itens/izcandars-sundial.gif",
-            "link": "https://www.tibiawiki.com.br/Izcandar%27s_Sundial"
-          },
-          {
-            "nome": "Pomegranate",
-            "qtd": null,
-            "sprite": "img/itens/pomegranate.gif",
-            "link": "https://www.tibiawiki.com.br/Pomegranate"
-          },
-          {
-            "nome": "Ring of Blue Plasma",
-            "qtd": null,
-            "sprite": "img/itens/ring-of-blue-plasma.gif",
-            "link": "https://www.tibiawiki.com.br/Ring_of_Blue_Plasma"
-          },
-          {
-            "nome": "Ring of Green Plasma",
-            "qtd": null,
-            "sprite": "img/itens/ring-of-green-plasma.gif",
-            "link": "https://www.tibiawiki.com.br/Ring_of_Green_Plasma"
-          },
-          {
-            "nome": "Ring of Red Plasma",
-            "qtd": null,
-            "sprite": "img/itens/ring-of-red-plasma.gif",
-            "link": "https://www.tibiawiki.com.br/Ring_of_Red_Plasma"
-          },
-          {
-            "nome": "Ring of the Sky",
-            "qtd": null,
-            "sprite": "img/itens/ring-of-the-sky.gif",
-            "link": "https://www.tibiawiki.com.br/Ring_of_the_Sky"
-          }
-        ]
-      },
-      {
-        "raridade": "raro",
-        "itens": [
-          {
-            "nome": "Ice Shield",
-            "qtd": null,
-            "sprite": "img/itens/ice-shield.gif",
-            "link": "https://www.tibiawiki.com.br/Ice_Shield"
-          },
-          {
-            "nome": "Ornate Locket",
-            "qtd": null,
-            "sprite": "img/itens/ornate-locket.gif",
-            "link": "https://www.tibiawiki.com.br/Ornate_Locket"
-          },
-          {
-            "nome": "Purple Tendril Lantern",
-            "qtd": null,
-            "sprite": "img/itens/purple-tendril-lantern.gif",
-            "link": "https://www.tibiawiki.com.br/Purple_Tendril_Lantern"
-          },
-          {
-            "nome": "Soul Stone",
-            "qtd": null,
-            "sprite": "img/itens/soul-stone.gif",
-            "link": "https://www.tibiawiki.com.br/Soul_Stone"
-          },
-          {
-            "nome": "Summerblade",
-            "qtd": null,
-            "sprite": "img/itens/summerblade.gif",
-            "link": "https://www.tibiawiki.com.br/Summerblade"
-          },
-          {
-            "nome": "Turquoise Tendril Lantern",
-            "qtd": null,
-            "sprite": "img/itens/turquoise-tendril-lantern.gif",
-            "link": "https://www.tibiawiki.com.br/Turquoise_Tendril_Lantern"
-          },
-          {
-            "nome": "Winterblade",
-            "qtd": null,
-            "sprite": "img/itens/winterblade.gif",
-            "link": "https://www.tibiawiki.com.br/Winterblade"
-          }
-        ]
-      }
-    ],
-    "lootStatus": "ok",
-    "mecanica": [
-      "Tem 3 formas: banished, [[Izcandar Champion of Summer|verão]] e [[Izcandar Champion of Winter|inverno]]. Muda conforme o lado da arena, sempre passando pela banished.",
-      "Os summons [[The Heat Of Summer]] (fogo) e [[The Cold Of Winter]] (gelo) aparecem sempre e se curam com o próprio elemento: use terra, energia, holy e físico. O boss é imune a fogo e gelo.",
-      "O lado onde ele morre define o loot: no inverno pode cair [[Winterblade]], no verão [[Summerblade]].",
-      "Troca muito de alvo (exeta res sempre). Dica: tire vida num lado e finalize no outro. Área ajuda a matar os summons."
-    ],
-    "spritesMecanica": {
-      "Izcandar Champion of Summer": "img/criaturas/izcandar-champion-of-summer.gif",
-      "Izcandar Champion of Winter": "img/criaturas/izcandar-champion-of-winter.gif",
-      "The Heat Of Summer": "img/criaturas/the-heat-of-summer.gif",
-      "The Cold Of Winter": "img/criaturas/the-cold-of-winter.gif",
-      "Winterblade": "img/criaturas/winterblade.gif",
-      "Summerblade": "img/criaturas/summerblade.gif"
-    },
-    "fases": [
-      {
-        "nome": "Izcandar Champion of Summer",
-        "dica": "Forma do lado do verão: imune a fogo. Pode dar Summerblade.",
-        "hp": "320000",
-        "elementos": {
-          "fisico": "100%",
-          "terra": "100%",
-          "fogo": "0%",
-          "morte": "100%",
-          "energia": "100%",
-          "sagrado": "100%",
-          "gelo": "100%",
-          "cura": "100%"
-        },
-        "sprite": "img/criaturas/izcandar-champion-of-summer.gif",
-        "ataques": {
-          "knight": [
-            {
-              "magia": "Annihilation",
-              "palavras": "exori gran ico",
-              "icone": "img/magias/annihilation.gif"
-            },
-            {
-              "magia": "Fierce Berserk",
-              "palavras": "exori gran",
-              "icone": "img/magias/fierce-berserk.gif"
-            }
-          ],
-          "paladin": [
-            {
-              "magia": "Divine Grenade",
-              "palavras": "exevo tempo mas san",
-              "icone": "img/magias/divine-grenade.gif"
-            },
-            {
-              "magia": "Divine Barrage",
-              "palavras": "exori dir san",
-              "icone": "img/magias/divine-barrage.gif"
-            }
-          ],
-          "sorcerer": [
-            {
-              "magia": "Ultimate Energy Strike",
-              "palavras": "exori max vis",
-              "icone": "img/magias/ultimate-energy-strike.gif"
-            },
-            {
-              "magia": "Great Energy Beam",
-              "palavras": "exevo gran vis lux",
-              "icone": "img/magias/great-energy-beam.gif"
-            }
-          ],
-          "druid": [
-            {
-              "magia": "Ultimate Ice Strike",
-              "palavras": "exori max frigo",
-              "icone": "img/magias/ultimate-ice-strike.gif"
-            },
-            {
-              "magia": "Strong Ice Wave",
-              "palavras": "exevo gran frigo hur",
-              "icone": "img/magias/strong-ice-wave.gif"
-            }
-          ],
-          "monk": [
-            {
-              "magia": "Thousand Fist Blows",
-              "palavras": "exori mas amp pug",
-              "icone": "img/magias/thousand-fist-blows.gif"
-            },
-            {
-              "magia": "Mystic Repulse",
-              "palavras": "exori amp pug",
-              "icone": "img/magias/mystic-repulse.gif"
-            }
-          ]
-        },
-        "peso": 1,
-        "elemento": {
-          "sorcerer": [
-            "energia",
-            "morte"
-          ],
-          "druid": [
-            "gelo",
-            "morte",
-            "terra"
-          ],
-          "paladin": [
-            "fisico",
-            "sagrado"
-          ],
-          "knight": [
-            "fisico"
-          ],
-          "monk": [
-            "fisico"
-          ]
-        }
-      },
-      {
-        "nome": "Izcandar Champion of Winter",
-        "dica": "Forma do lado do inverno: imune a gelo. Pode dar Winterblade.",
-        "hp": "320000",
-        "elementos": {
-          "fisico": "100%",
-          "terra": "100%",
-          "fogo": "100%",
-          "morte": "100%",
-          "energia": "100%",
-          "sagrado": "100%",
-          "gelo": "0%",
-          "cura": "100%"
-        },
-        "sprite": "img/criaturas/izcandar-champion-of-winter.gif",
-        "ataques": {
-          "knight": [
-            {
-              "magia": "Annihilation",
-              "palavras": "exori gran ico",
-              "icone": "img/magias/annihilation.gif"
-            },
-            {
-              "magia": "Fierce Berserk",
-              "palavras": "exori gran",
-              "icone": "img/magias/fierce-berserk.gif"
-            }
-          ],
-          "paladin": [
-            {
-              "magia": "Divine Grenade",
-              "palavras": "exevo tempo mas san",
-              "icone": "img/magias/divine-grenade.gif"
-            },
-            {
-              "magia": "Divine Barrage",
-              "palavras": "exori dir san",
-              "icone": "img/magias/divine-barrage.gif"
-            }
-          ],
-          "sorcerer": [
-            {
-              "magia": "Ultimate Energy Strike",
-              "palavras": "exori max vis",
-              "icone": "img/magias/ultimate-energy-strike.gif"
-            },
-            {
-              "magia": "Great Energy Beam",
-              "palavras": "exevo gran vis lux",
-              "icone": "img/magias/great-energy-beam.gif"
-            }
-          ],
-          "druid": [
-            {
-              "magia": "Ultimate Terra Strike",
-              "palavras": "exori max tera",
-              "icone": "img/magias/ultimate-terra-strike.gif"
-            },
-            {
-              "magia": "Sudden Death Rune",
-              "palavras": "adori gran mort",
-              "icone": "img/magias/sudden-death-rune.gif"
-            }
-          ],
-          "monk": [
-            {
-              "magia": "Thousand Fist Blows",
-              "palavras": "exori mas amp pug",
-              "icone": "img/magias/thousand-fist-blows.gif"
-            },
-            {
-              "magia": "Mystic Repulse",
-              "palavras": "exori amp pug",
-              "icone": "img/magias/mystic-repulse.gif"
-            }
-          ]
-        },
-        "peso": 1,
-        "elemento": {
-          "sorcerer": [
-            "energia",
-            "fogo",
-            "morte"
-          ],
-          "druid": [
-            "morte",
-            "terra"
-          ],
-          "paladin": [
-            "fisico",
-            "sagrado"
-          ],
-          "knight": [
-            "fisico"
-          ],
-          "monk": [
-            "fisico"
-          ]
-        }
-      },
-      {
-        "nome": "The Heat Of Summer",
-        "dica": "Summon de fogo: fogo CURA. Use área de outro elemento.",
-        "hp": "3000",
-        "elementos": {
-          "fisico": "100%",
-          "terra": "100%",
-          "fogo": "-100%",
-          "morte": "100%",
-          "energia": "100%",
-          "sagrado": "100%",
-          "gelo": "100%",
-          "cura": "100%"
-        },
-        "sprite": "img/criaturas/the-heat-of-summer.gif",
-        "ataques": {
-          "knight": [
-            {
-              "magia": "Annihilation",
-              "palavras": "exori gran ico",
-              "icone": "img/magias/annihilation.gif"
-            },
-            {
-              "magia": "Fierce Berserk",
-              "palavras": "exori gran",
-              "icone": "img/magias/fierce-berserk.gif"
-            }
-          ],
-          "paladin": [
-            {
-              "magia": "Divine Grenade",
-              "palavras": "exevo tempo mas san",
-              "icone": "img/magias/divine-grenade.gif"
-            },
-            {
-              "magia": "Divine Barrage",
-              "palavras": "exori dir san",
-              "icone": "img/magias/divine-barrage.gif"
-            }
-          ],
-          "sorcerer": [
-            {
-              "magia": "Ultimate Energy Strike",
-              "palavras": "exori max vis",
-              "icone": "img/magias/ultimate-energy-strike.gif"
-            },
-            {
-              "magia": "Great Energy Beam",
-              "palavras": "exevo gran vis lux",
-              "icone": "img/magias/great-energy-beam.gif"
-            }
-          ],
-          "druid": [
-            {
-              "magia": "Ultimate Ice Strike",
-              "palavras": "exori max frigo",
-              "icone": "img/magias/ultimate-ice-strike.gif"
-            },
-            {
-              "magia": "Strong Ice Wave",
-              "palavras": "exevo gran frigo hur",
-              "icone": "img/magias/strong-ice-wave.gif"
-            }
-          ],
-          "monk": [
-            {
-              "magia": "Thousand Fist Blows",
-              "palavras": "exori mas amp pug",
-              "icone": "img/magias/thousand-fist-blows.gif"
-            },
-            {
-              "magia": "Mystic Repulse",
-              "palavras": "exori amp pug",
-              "icone": "img/magias/mystic-repulse.gif"
-            }
-          ]
-        },
-        "peso": 0.5,
-        "elemento": {
-          "sorcerer": [
-            "energia",
-            "morte"
-          ],
-          "druid": [
-            "gelo",
-            "morte",
-            "terra"
-          ],
-          "paladin": [
-            "fisico",
-            "sagrado"
-          ],
-          "knight": [
-            "fisico"
-          ],
-          "monk": [
-            "fisico"
-          ]
-        }
-      },
-      {
-        "nome": "The Cold Of Winter",
-        "dica": "Summon de gelo: gelo CURA. Use área de outro elemento.",
-        "hp": "3000",
-        "elementos": {
-          "fisico": "100%",
-          "terra": "100%",
-          "fogo": "100%",
-          "morte": "100%",
-          "energia": "100%",
-          "sagrado": "100%",
-          "gelo": "-100%",
-          "cura": "100%"
-        },
-        "sprite": "img/criaturas/the-cold-of-winter.gif",
-        "ataques": {
-          "knight": [
-            {
-              "magia": "Annihilation",
-              "palavras": "exori gran ico",
-              "icone": "img/magias/annihilation.gif"
-            },
-            {
-              "magia": "Fierce Berserk",
-              "palavras": "exori gran",
-              "icone": "img/magias/fierce-berserk.gif"
-            }
-          ],
-          "paladin": [
-            {
-              "magia": "Divine Grenade",
-              "palavras": "exevo tempo mas san",
-              "icone": "img/magias/divine-grenade.gif"
-            },
-            {
-              "magia": "Divine Barrage",
-              "palavras": "exori dir san",
-              "icone": "img/magias/divine-barrage.gif"
-            }
-          ],
-          "sorcerer": [
-            {
-              "magia": "Ultimate Energy Strike",
-              "palavras": "exori max vis",
-              "icone": "img/magias/ultimate-energy-strike.gif"
-            },
-            {
-              "magia": "Great Energy Beam",
-              "palavras": "exevo gran vis lux",
-              "icone": "img/magias/great-energy-beam.gif"
-            }
-          ],
-          "druid": [
-            {
-              "magia": "Ultimate Terra Strike",
-              "palavras": "exori max tera",
-              "icone": "img/magias/ultimate-terra-strike.gif"
-            },
-            {
-              "magia": "Sudden Death Rune",
-              "palavras": "adori gran mort",
-              "icone": "img/magias/sudden-death-rune.gif"
-            }
-          ],
-          "monk": [
-            {
-              "magia": "Thousand Fist Blows",
-              "palavras": "exori mas amp pug",
-              "icone": "img/magias/thousand-fist-blows.gif"
-            },
-            {
-              "magia": "Mystic Repulse",
-              "palavras": "exori amp pug",
-              "icone": "img/magias/mystic-repulse.gif"
-            }
-          ]
-        },
-        "peso": 0.5,
-        "elemento": {
-          "sorcerer": [
-            "energia",
-            "fogo",
-            "morte"
-          ],
-          "druid": [
-            "morte",
-            "terra"
-          ],
-          "paladin": [
-            "fisico",
-            "sagrado"
-          ],
-          "knight": [
-            "fisico"
-          ],
-          "monk": [
-            "fisico"
-          ]
-        }
-      }
-    ],
-    "link": "https://www.tibiawiki.com.br/Izcandar_the_Banished",
-    "pendencias": [
-      "HP não informado (ou incerto) na wiki: ?",
-      "XP não informada (ou incerta) na wiki: ?"
-    ],
-    "recorte": [
-      10,
-      13,
-      44,
-      38,
-      64,
-      64
-    ]
-  },
-  {
     "nome": "The Nightmare Beast",
     "local": "Dream Scar (abaixo de Greenshore)",
     "grupo": "Dream Courts",
@@ -123979,10 +122985,10 @@ window.BOSSES = [
   },
   {
     "nome": "Izcandar Champion of Summer",
-    "local": "The Dream Scar",
-    "grupo": "Outros bosses do Bosstiary",
-    "subgrupo": "The Dream Courts Quest",
-    "ordem": 3200,
+    "local": "Dream Scar (abaixo de Greenshore)",
+    "grupo": "Dream Courts",
+    "subgrupo": "Diários",
+    "ordem": 5,
     "quest": "The Dream Courts Quest",
     "level": {
       "quest": "The Dream Courts Quest",
@@ -124245,11 +123251,291 @@ window.BOSSES = [
         "nota": "Físico 100%. Gaste a Harmony só com 5 pontos (+112% de dano). Abaixo do level 125 use Greater Tiger Clash (exori nia) como spender."
       }
     },
-    "tokens": [],
+    "tokens": [
+      {
+        "nome": "Gold Token",
+        "qtd": "0-3",
+        "raridade": "comum",
+        "sprite": "img/itens/gold-token.gif"
+      },
+      {
+        "nome": "Silver Token",
+        "qtd": "0-3",
+        "raridade": "comum",
+        "sprite": "img/itens/silver-token.gif"
+      }
+    ],
     "lootTiers": [
       {
-        "raridade": "sem raridade",
+        "raridade": "comum",
         "itens": [
+          {
+            "nome": "Platinum Coin",
+            "qtd": "0-5",
+            "sprite": "img/itens/platinum-coin.gif",
+            "link": "https://www.tibiawiki.com.br/Platinum_Coin"
+          },
+          {
+            "nome": "Crystal Coin",
+            "qtd": "0-2",
+            "sprite": "img/itens/crystal-coin.gif",
+            "link": "https://www.tibiawiki.com.br/Crystal_Coin"
+          },
+          {
+            "nome": "Supreme Health Potion",
+            "qtd": "0-20",
+            "sprite": "img/itens/supreme-health-potion.gif",
+            "link": "https://www.tibiawiki.com.br/Supreme_Health_Potion"
+          },
+          {
+            "nome": "Ultimate Mana Potion",
+            "qtd": "0-20",
+            "sprite": "img/itens/ultimate-mana-potion.gif",
+            "link": "https://www.tibiawiki.com.br/Ultimate_Mana_Potion"
+          },
+          {
+            "nome": "Ultimate Spirit Potion",
+            "qtd": "0-20",
+            "sprite": "img/itens/ultimate-spirit-potion.gif",
+            "link": "https://www.tibiawiki.com.br/Ultimate_Spirit_Potion"
+          },
+          {
+            "nome": "Energy Bar",
+            "qtd": null,
+            "sprite": "img/itens/energy-bar.gif",
+            "link": "https://www.tibiawiki.com.br/Energy_Bar"
+          },
+          {
+            "nome": "Mysterious Remains",
+            "qtd": null,
+            "sprite": "img/itens/mysterious-remains.gif",
+            "link": "https://www.tibiawiki.com.br/Mysterious_Remains"
+          }
+        ]
+      },
+      {
+        "raridade": "incomum",
+        "itens": [
+          {
+            "nome": "Berserk Potion",
+            "qtd": "0-10",
+            "sprite": "img/itens/berserk-potion.gif",
+            "link": "https://www.tibiawiki.com.br/Berserk_Potion"
+          },
+          {
+            "nome": "Bullseye Potion",
+            "qtd": "0-10",
+            "sprite": "img/itens/bullseye-potion.gif",
+            "link": "https://www.tibiawiki.com.br/Bullseye_Potion"
+          },
+          {
+            "nome": "Green Gem",
+            "qtd": "0-2",
+            "sprite": "img/itens/green-gem.gif",
+            "link": "https://www.tibiawiki.com.br/Green_Gem"
+          },
+          {
+            "nome": "Mastermind Potion",
+            "qtd": "0-10",
+            "sprite": "img/itens/mastermind-potion.gif",
+            "link": "https://www.tibiawiki.com.br/Mastermind_Potion"
+          },
+          {
+            "nome": "Royal Star",
+            "qtd": "0-100",
+            "sprite": "img/itens/royal-star.gif",
+            "link": "https://www.tibiawiki.com.br/Royal_Star"
+          },
+          {
+            "nome": "Blue Gem",
+            "qtd": null,
+            "sprite": "img/itens/blue-gem.gif",
+            "link": "https://www.tibiawiki.com.br/Blue_Gem"
+          },
+          {
+            "nome": "Chaos Mace",
+            "qtd": null,
+            "sprite": "img/itens/chaos-mace.gif",
+            "link": "https://www.tibiawiki.com.br/Chaos_Mace"
+          },
+          {
+            "nome": "Giant Shimmering Pearl",
+            "qtd": null,
+            "sprite": "img/itens/giant-shimmering-pearl.gif",
+            "link": "https://www.tibiawiki.com.br/Giant_Shimmering_Pearl"
+          },
+          {
+            "nome": "Gold Ingot",
+            "qtd": null,
+            "sprite": "img/itens/gold-ingot.gif",
+            "link": "https://www.tibiawiki.com.br/Gold_Ingot"
+          },
+          {
+            "nome": "Magic Sulphur",
+            "qtd": null,
+            "sprite": "img/itens/magic-sulphur.gif",
+            "link": "https://www.tibiawiki.com.br/Magic_Sulphur"
+          },
+          {
+            "nome": "Piggy Bank",
+            "qtd": null,
+            "sprite": "img/itens/piggy-bank.gif",
+            "link": "https://www.tibiawiki.com.br/Piggy_Bank"
+          },
+          {
+            "nome": "Red Gem",
+            "qtd": null,
+            "sprite": "img/itens/red-gem.gif",
+            "link": "https://www.tibiawiki.com.br/Red_Gem"
+          },
+          {
+            "nome": "Skull Staff",
+            "qtd": null,
+            "sprite": "img/itens/skull-staff.gif",
+            "link": "https://www.tibiawiki.com.br/Skull_Staff"
+          },
+          {
+            "nome": "Violet Gem",
+            "qtd": null,
+            "sprite": "img/itens/violet-gem.gif",
+            "link": "https://www.tibiawiki.com.br/Violet_Gem"
+          },
+          {
+            "nome": "Yellow Gem",
+            "qtd": null,
+            "sprite": "img/itens/yellow-gem.gif",
+            "link": "https://www.tibiawiki.com.br/Yellow_Gem"
+          }
+        ]
+      },
+      {
+        "raridade": "semi-raro",
+        "itens": [
+          {
+            "nome": "Arcane Staff",
+            "qtd": null,
+            "sprite": "img/itens/arcane-staff.gif",
+            "link": "https://www.tibiawiki.com.br/Arcane_Staff"
+          },
+          {
+            "nome": "Collar of Blue Plasma",
+            "qtd": null,
+            "sprite": "img/itens/collar-of-blue-plasma.gif",
+            "link": "https://www.tibiawiki.com.br/Collar_of_Blue_Plasma"
+          },
+          {
+            "nome": "Collar of Green Plasma",
+            "qtd": null,
+            "sprite": "img/itens/collar-of-green-plasma.gif",
+            "link": "https://www.tibiawiki.com.br/Collar_of_Green_Plasma"
+          },
+          {
+            "nome": "Collar of Red Plasma",
+            "qtd": null,
+            "sprite": "img/itens/collar-of-red-plasma.gif",
+            "link": "https://www.tibiawiki.com.br/Collar_of_Red_Plasma"
+          },
+          {
+            "nome": "Dragon Figurine",
+            "qtd": null,
+            "sprite": "img/itens/dragon-figurine.gif",
+            "link": "https://www.tibiawiki.com.br/Dragon_Figurine"
+          },
+          {
+            "nome": "Giant Sapphire",
+            "qtd": null,
+            "sprite": "img/itens/giant-sapphire.gif",
+            "link": "https://www.tibiawiki.com.br/Giant_Sapphire"
+          },
+          {
+            "nome": "Huge Chunk of Crude Iron",
+            "qtd": null,
+            "sprite": "img/itens/huge-chunk-of-crude-iron.gif",
+            "link": "https://www.tibiawiki.com.br/Huge_Chunk_of_Crude_Iron"
+          },
+          {
+            "nome": "Izcandar's Snow Globe",
+            "qtd": null,
+            "sprite": "img/itens/izcandars-snow-globe.gif",
+            "link": "https://www.tibiawiki.com.br/Izcandar%27s_Snow_Globe"
+          },
+          {
+            "nome": "Izcandar's Sundial",
+            "qtd": null,
+            "sprite": "img/itens/izcandars-sundial.gif",
+            "link": "https://www.tibiawiki.com.br/Izcandar%27s_Sundial"
+          },
+          {
+            "nome": "Pomegranate",
+            "qtd": null,
+            "sprite": "img/itens/pomegranate.gif",
+            "link": "https://www.tibiawiki.com.br/Pomegranate"
+          },
+          {
+            "nome": "Ring of Blue Plasma",
+            "qtd": null,
+            "sprite": "img/itens/ring-of-blue-plasma.gif",
+            "link": "https://www.tibiawiki.com.br/Ring_of_Blue_Plasma"
+          },
+          {
+            "nome": "Ring of Green Plasma",
+            "qtd": null,
+            "sprite": "img/itens/ring-of-green-plasma.gif",
+            "link": "https://www.tibiawiki.com.br/Ring_of_Green_Plasma"
+          },
+          {
+            "nome": "Ring of Red Plasma",
+            "qtd": null,
+            "sprite": "img/itens/ring-of-red-plasma.gif",
+            "link": "https://www.tibiawiki.com.br/Ring_of_Red_Plasma"
+          },
+          {
+            "nome": "Ring of the Sky",
+            "qtd": null,
+            "sprite": "img/itens/ring-of-the-sky.gif",
+            "link": "https://www.tibiawiki.com.br/Ring_of_the_Sky"
+          }
+        ]
+      },
+      {
+        "raridade": "raro",
+        "itens": [
+          {
+            "nome": "Ice Shield",
+            "qtd": null,
+            "sprite": "img/itens/ice-shield.gif",
+            "link": "https://www.tibiawiki.com.br/Ice_Shield"
+          },
+          {
+            "nome": "Ornate Locket",
+            "qtd": null,
+            "sprite": "img/itens/ornate-locket.gif",
+            "link": "https://www.tibiawiki.com.br/Ornate_Locket"
+          },
+          {
+            "nome": "Purple Tendril Lantern",
+            "qtd": null,
+            "sprite": "img/itens/purple-tendril-lantern.gif",
+            "link": "https://www.tibiawiki.com.br/Purple_Tendril_Lantern"
+          },
+          {
+            "nome": "Soul Stone",
+            "qtd": null,
+            "sprite": "img/itens/soul-stone.gif",
+            "link": "https://www.tibiawiki.com.br/Soul_Stone"
+          },
+          {
+            "nome": "Summerblade",
+            "qtd": null,
+            "sprite": "img/itens/summerblade.gif",
+            "link": "https://www.tibiawiki.com.br/Summerblade"
+          },
+          {
+            "nome": "Turquoise Tendril Lantern",
+            "qtd": null,
+            "sprite": "img/itens/turquoise-tendril-lantern.gif",
+            "link": "https://www.tibiawiki.com.br/Turquoise_Tendril_Lantern"
+          },
           {
             "nome": "Winterblade",
             "qtd": null,
@@ -124259,14 +123545,425 @@ window.BOSSES = [
         ]
       }
     ],
-    "lootStatus": "pendente",
+    "lootStatus": "ok",
     "mecanica": [
-      "Fire Beam e Fire Wave (500-1.000). Troca muito de alvo: o blocker usa challenge sempre.",
-      "Mate os summons com área (waves de terra/energia, Thunderstorm) ou foque o boss com alvo único.",
-      "Parte de: The Dream Courts Quest.",
-      "Local: The Dream Scar."
+      "No Bosstiary conta a forma em que ele morre: matando no lado do verão, a kill vai para esta entrada.",
+      "Tem 3 formas: banished, [[Izcandar Champion of Summer|verão]] e [[Izcandar Champion of Winter|inverno]]. Muda conforme o lado da arena, sempre passando pela banished.",
+      "Os summons [[The Heat Of Summer]] (fogo) e [[The Cold Of Winter]] (gelo) aparecem sempre e se curam com o próprio elemento: use terra, energia, holy e físico. O boss é imune a fogo e gelo.",
+      "O lado onde ele morre define o loot: no inverno pode cair [[Winterblade]], no verão [[Summerblade]].",
+      "Troca muito de alvo (exeta res sempre). Dica: tire vida num lado e finalize no outro. Área ajuda a matar os summons.",
+      "Fire Beam e Fire Wave (500-1.000). Troca muito de alvo: o blocker usa challenge sempre."
     ],
-    "spritesMecanica": {},
+    "spritesMecanica": {
+      "Izcandar Champion of Summer": "img/criaturas/izcandar-champion-of-summer.gif",
+      "Izcandar Champion of Winter": "img/criaturas/izcandar-champion-of-winter.gif",
+      "The Heat Of Summer": "img/criaturas/the-heat-of-summer.gif",
+      "The Cold Of Winter": "img/criaturas/the-cold-of-winter.gif",
+      "Winterblade": "img/criaturas/winterblade.gif",
+      "Summerblade": "img/criaturas/summerblade.gif"
+    },
+    "fases": [
+      {
+        "nome": "Izcandar Champion of Summer",
+        "dica": "Forma do lado do verão: imune a fogo. Pode dar Summerblade.",
+        "hp": "320000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "0%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/izcandar-champion-of-summer.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "peso": 1,
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Izcandar Champion of Winter",
+        "dica": "Forma do lado do inverno: imune a gelo. Pode dar Winterblade.",
+        "hp": "320000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "0%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/izcandar-champion-of-winter.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Terra Strike",
+              "palavras": "exori max tera",
+              "icone": "img/magias/ultimate-terra-strike.gif"
+            },
+            {
+              "magia": "Sudden Death Rune",
+              "palavras": "adori gran mort",
+              "icone": "img/magias/sudden-death-rune.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "peso": 1,
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "The Heat Of Summer",
+        "dica": "Summon de fogo: fogo CURA. Use área de outro elemento.",
+        "hp": "3000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "-100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/the-heat-of-summer.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "peso": 0.5,
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "The Cold Of Winter",
+        "dica": "Summon de gelo: gelo CURA. Use área de outro elemento.",
+        "hp": "3000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "-100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/the-cold-of-winter.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Terra Strike",
+              "palavras": "exori max tera",
+              "icone": "img/magias/ultimate-terra-strike.gif"
+            },
+            {
+              "magia": "Sudden Death Rune",
+              "palavras": "adori gran mort",
+              "icone": "img/magias/sudden-death-rune.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "peso": 0.5,
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Izcandar_Champion_of_Summer",
     "pendencias": [
       "raridade de loot não disponível na wiki",
@@ -124284,10 +123981,10 @@ window.BOSSES = [
   },
   {
     "nome": "Izcandar Champion of Winter",
-    "local": "The Dream Scar",
-    "grupo": "Outros bosses do Bosstiary",
-    "subgrupo": "The Dream Courts Quest",
-    "ordem": 3201,
+    "local": "Dream Scar (abaixo de Greenshore)",
+    "grupo": "Dream Courts",
+    "subgrupo": "Diários",
+    "ordem": 5.5,
     "quest": "The Dream Courts Quest",
     "level": {
       "quest": "The Dream Courts Quest",
@@ -124550,28 +124247,719 @@ window.BOSSES = [
         "nota": "Físico 100%. Gaste a Harmony só com 5 pontos (+112% de dano). Abaixo do level 125 use Greater Tiger Clash (exori nia) como spender."
       }
     },
-    "tokens": [],
+    "tokens": [
+      {
+        "nome": "Gold Token",
+        "qtd": "0-3",
+        "raridade": "comum",
+        "sprite": "img/itens/gold-token.gif"
+      },
+      {
+        "nome": "Silver Token",
+        "qtd": "0-3",
+        "raridade": "comum",
+        "sprite": "img/itens/silver-token.gif"
+      }
+    ],
     "lootTiers": [
       {
-        "raridade": "sem raridade",
+        "raridade": "comum",
         "itens": [
+          {
+            "nome": "Platinum Coin",
+            "qtd": "0-5",
+            "sprite": "img/itens/platinum-coin.gif",
+            "link": "https://www.tibiawiki.com.br/Platinum_Coin"
+          },
+          {
+            "nome": "Crystal Coin",
+            "qtd": "0-2",
+            "sprite": "img/itens/crystal-coin.gif",
+            "link": "https://www.tibiawiki.com.br/Crystal_Coin"
+          },
+          {
+            "nome": "Supreme Health Potion",
+            "qtd": "0-20",
+            "sprite": "img/itens/supreme-health-potion.gif",
+            "link": "https://www.tibiawiki.com.br/Supreme_Health_Potion"
+          },
+          {
+            "nome": "Ultimate Mana Potion",
+            "qtd": "0-20",
+            "sprite": "img/itens/ultimate-mana-potion.gif",
+            "link": "https://www.tibiawiki.com.br/Ultimate_Mana_Potion"
+          },
+          {
+            "nome": "Ultimate Spirit Potion",
+            "qtd": "0-20",
+            "sprite": "img/itens/ultimate-spirit-potion.gif",
+            "link": "https://www.tibiawiki.com.br/Ultimate_Spirit_Potion"
+          },
+          {
+            "nome": "Energy Bar",
+            "qtd": null,
+            "sprite": "img/itens/energy-bar.gif",
+            "link": "https://www.tibiawiki.com.br/Energy_Bar"
+          },
+          {
+            "nome": "Mysterious Remains",
+            "qtd": null,
+            "sprite": "img/itens/mysterious-remains.gif",
+            "link": "https://www.tibiawiki.com.br/Mysterious_Remains"
+          }
+        ]
+      },
+      {
+        "raridade": "incomum",
+        "itens": [
+          {
+            "nome": "Berserk Potion",
+            "qtd": "0-10",
+            "sprite": "img/itens/berserk-potion.gif",
+            "link": "https://www.tibiawiki.com.br/Berserk_Potion"
+          },
+          {
+            "nome": "Bullseye Potion",
+            "qtd": "0-10",
+            "sprite": "img/itens/bullseye-potion.gif",
+            "link": "https://www.tibiawiki.com.br/Bullseye_Potion"
+          },
+          {
+            "nome": "Green Gem",
+            "qtd": "0-2",
+            "sprite": "img/itens/green-gem.gif",
+            "link": "https://www.tibiawiki.com.br/Green_Gem"
+          },
+          {
+            "nome": "Mastermind Potion",
+            "qtd": "0-10",
+            "sprite": "img/itens/mastermind-potion.gif",
+            "link": "https://www.tibiawiki.com.br/Mastermind_Potion"
+          },
+          {
+            "nome": "Royal Star",
+            "qtd": "0-100",
+            "sprite": "img/itens/royal-star.gif",
+            "link": "https://www.tibiawiki.com.br/Royal_Star"
+          },
+          {
+            "nome": "Blue Gem",
+            "qtd": null,
+            "sprite": "img/itens/blue-gem.gif",
+            "link": "https://www.tibiawiki.com.br/Blue_Gem"
+          },
+          {
+            "nome": "Chaos Mace",
+            "qtd": null,
+            "sprite": "img/itens/chaos-mace.gif",
+            "link": "https://www.tibiawiki.com.br/Chaos_Mace"
+          },
+          {
+            "nome": "Giant Shimmering Pearl",
+            "qtd": null,
+            "sprite": "img/itens/giant-shimmering-pearl.gif",
+            "link": "https://www.tibiawiki.com.br/Giant_Shimmering_Pearl"
+          },
+          {
+            "nome": "Gold Ingot",
+            "qtd": null,
+            "sprite": "img/itens/gold-ingot.gif",
+            "link": "https://www.tibiawiki.com.br/Gold_Ingot"
+          },
+          {
+            "nome": "Magic Sulphur",
+            "qtd": null,
+            "sprite": "img/itens/magic-sulphur.gif",
+            "link": "https://www.tibiawiki.com.br/Magic_Sulphur"
+          },
+          {
+            "nome": "Piggy Bank",
+            "qtd": null,
+            "sprite": "img/itens/piggy-bank.gif",
+            "link": "https://www.tibiawiki.com.br/Piggy_Bank"
+          },
+          {
+            "nome": "Red Gem",
+            "qtd": null,
+            "sprite": "img/itens/red-gem.gif",
+            "link": "https://www.tibiawiki.com.br/Red_Gem"
+          },
+          {
+            "nome": "Skull Staff",
+            "qtd": null,
+            "sprite": "img/itens/skull-staff.gif",
+            "link": "https://www.tibiawiki.com.br/Skull_Staff"
+          },
+          {
+            "nome": "Violet Gem",
+            "qtd": null,
+            "sprite": "img/itens/violet-gem.gif",
+            "link": "https://www.tibiawiki.com.br/Violet_Gem"
+          },
+          {
+            "nome": "Yellow Gem",
+            "qtd": null,
+            "sprite": "img/itens/yellow-gem.gif",
+            "link": "https://www.tibiawiki.com.br/Yellow_Gem"
+          }
+        ]
+      },
+      {
+        "raridade": "semi-raro",
+        "itens": [
+          {
+            "nome": "Arcane Staff",
+            "qtd": null,
+            "sprite": "img/itens/arcane-staff.gif",
+            "link": "https://www.tibiawiki.com.br/Arcane_Staff"
+          },
+          {
+            "nome": "Collar of Blue Plasma",
+            "qtd": null,
+            "sprite": "img/itens/collar-of-blue-plasma.gif",
+            "link": "https://www.tibiawiki.com.br/Collar_of_Blue_Plasma"
+          },
+          {
+            "nome": "Collar of Green Plasma",
+            "qtd": null,
+            "sprite": "img/itens/collar-of-green-plasma.gif",
+            "link": "https://www.tibiawiki.com.br/Collar_of_Green_Plasma"
+          },
+          {
+            "nome": "Collar of Red Plasma",
+            "qtd": null,
+            "sprite": "img/itens/collar-of-red-plasma.gif",
+            "link": "https://www.tibiawiki.com.br/Collar_of_Red_Plasma"
+          },
+          {
+            "nome": "Dragon Figurine",
+            "qtd": null,
+            "sprite": "img/itens/dragon-figurine.gif",
+            "link": "https://www.tibiawiki.com.br/Dragon_Figurine"
+          },
+          {
+            "nome": "Giant Sapphire",
+            "qtd": null,
+            "sprite": "img/itens/giant-sapphire.gif",
+            "link": "https://www.tibiawiki.com.br/Giant_Sapphire"
+          },
+          {
+            "nome": "Huge Chunk of Crude Iron",
+            "qtd": null,
+            "sprite": "img/itens/huge-chunk-of-crude-iron.gif",
+            "link": "https://www.tibiawiki.com.br/Huge_Chunk_of_Crude_Iron"
+          },
+          {
+            "nome": "Izcandar's Snow Globe",
+            "qtd": null,
+            "sprite": "img/itens/izcandars-snow-globe.gif",
+            "link": "https://www.tibiawiki.com.br/Izcandar%27s_Snow_Globe"
+          },
+          {
+            "nome": "Izcandar's Sundial",
+            "qtd": null,
+            "sprite": "img/itens/izcandars-sundial.gif",
+            "link": "https://www.tibiawiki.com.br/Izcandar%27s_Sundial"
+          },
+          {
+            "nome": "Pomegranate",
+            "qtd": null,
+            "sprite": "img/itens/pomegranate.gif",
+            "link": "https://www.tibiawiki.com.br/Pomegranate"
+          },
+          {
+            "nome": "Ring of Blue Plasma",
+            "qtd": null,
+            "sprite": "img/itens/ring-of-blue-plasma.gif",
+            "link": "https://www.tibiawiki.com.br/Ring_of_Blue_Plasma"
+          },
+          {
+            "nome": "Ring of Green Plasma",
+            "qtd": null,
+            "sprite": "img/itens/ring-of-green-plasma.gif",
+            "link": "https://www.tibiawiki.com.br/Ring_of_Green_Plasma"
+          },
+          {
+            "nome": "Ring of Red Plasma",
+            "qtd": null,
+            "sprite": "img/itens/ring-of-red-plasma.gif",
+            "link": "https://www.tibiawiki.com.br/Ring_of_Red_Plasma"
+          },
+          {
+            "nome": "Ring of the Sky",
+            "qtd": null,
+            "sprite": "img/itens/ring-of-the-sky.gif",
+            "link": "https://www.tibiawiki.com.br/Ring_of_the_Sky"
+          }
+        ]
+      },
+      {
+        "raridade": "raro",
+        "itens": [
+          {
+            "nome": "Ice Shield",
+            "qtd": null,
+            "sprite": "img/itens/ice-shield.gif",
+            "link": "https://www.tibiawiki.com.br/Ice_Shield"
+          },
+          {
+            "nome": "Ornate Locket",
+            "qtd": null,
+            "sprite": "img/itens/ornate-locket.gif",
+            "link": "https://www.tibiawiki.com.br/Ornate_Locket"
+          },
+          {
+            "nome": "Purple Tendril Lantern",
+            "qtd": null,
+            "sprite": "img/itens/purple-tendril-lantern.gif",
+            "link": "https://www.tibiawiki.com.br/Purple_Tendril_Lantern"
+          },
+          {
+            "nome": "Soul Stone",
+            "qtd": null,
+            "sprite": "img/itens/soul-stone.gif",
+            "link": "https://www.tibiawiki.com.br/Soul_Stone"
+          },
           {
             "nome": "Summerblade",
             "qtd": null,
             "sprite": "img/itens/summerblade.gif",
             "link": "https://www.tibiawiki.com.br/Summerblade"
+          },
+          {
+            "nome": "Turquoise Tendril Lantern",
+            "qtd": null,
+            "sprite": "img/itens/turquoise-tendril-lantern.gif",
+            "link": "https://www.tibiawiki.com.br/Turquoise_Tendril_Lantern"
+          },
+          {
+            "nome": "Winterblade",
+            "qtd": null,
+            "sprite": "img/itens/winterblade.gif",
+            "link": "https://www.tibiawiki.com.br/Winterblade"
           }
         ]
       }
     ],
-    "lootStatus": "pendente",
+    "lootStatus": "ok",
     "mecanica": [
-      "Ice Beam e Ice Wave (500-1.000). Troca muito de alvo: o blocker usa challenge sempre.",
-      "Mate os summons com área ou foque o boss com alvo único.",
-      "Parte de: The Dream Courts Quest.",
-      "Local: The Dream Scar."
+      "No Bosstiary conta a forma em que ele morre: matando no lado do inverno, a kill vai para esta entrada.",
+      "Tem 3 formas: banished, [[Izcandar Champion of Summer|verão]] e [[Izcandar Champion of Winter|inverno]]. Muda conforme o lado da arena, sempre passando pela banished.",
+      "Os summons [[The Heat Of Summer]] (fogo) e [[The Cold Of Winter]] (gelo) aparecem sempre e se curam com o próprio elemento: use terra, energia, holy e físico. O boss é imune a fogo e gelo.",
+      "O lado onde ele morre define o loot: no inverno pode cair [[Winterblade]], no verão [[Summerblade]].",
+      "Troca muito de alvo (exeta res sempre). Dica: tire vida num lado e finalize no outro. Área ajuda a matar os summons.",
+      "Ice Beam e Ice Wave (500-1.000). Troca muito de alvo: o blocker usa challenge sempre."
     ],
-    "spritesMecanica": {},
+    "spritesMecanica": {
+      "Izcandar Champion of Summer": "img/criaturas/izcandar-champion-of-summer.gif",
+      "Izcandar Champion of Winter": "img/criaturas/izcandar-champion-of-winter.gif",
+      "The Heat Of Summer": "img/criaturas/the-heat-of-summer.gif",
+      "The Cold Of Winter": "img/criaturas/the-cold-of-winter.gif",
+      "Winterblade": "img/criaturas/winterblade.gif",
+      "Summerblade": "img/criaturas/summerblade.gif"
+    },
+    "fases": [
+      {
+        "nome": "Izcandar Champion of Summer",
+        "dica": "Forma do lado do verão: imune a fogo. Pode dar Summerblade.",
+        "hp": "320000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "0%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/izcandar-champion-of-summer.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "peso": 1,
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Izcandar Champion of Winter",
+        "dica": "Forma do lado do inverno: imune a gelo. Pode dar Winterblade.",
+        "hp": "320000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "0%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/izcandar-champion-of-winter.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Terra Strike",
+              "palavras": "exori max tera",
+              "icone": "img/magias/ultimate-terra-strike.gif"
+            },
+            {
+              "magia": "Sudden Death Rune",
+              "palavras": "adori gran mort",
+              "icone": "img/magias/sudden-death-rune.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "peso": 1,
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "The Heat Of Summer",
+        "dica": "Summon de fogo: fogo CURA. Use área de outro elemento.",
+        "hp": "3000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "-100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/the-heat-of-summer.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "peso": 0.5,
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "The Cold Of Winter",
+        "dica": "Summon de gelo: gelo CURA. Use área de outro elemento.",
+        "hp": "3000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "-100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/the-cold-of-winter.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Terra Strike",
+              "palavras": "exori max tera",
+              "icone": "img/magias/ultimate-terra-strike.gif"
+            },
+            {
+              "magia": "Sudden Death Rune",
+              "palavras": "adori gran mort",
+              "icone": "img/magias/sudden-death-rune.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "peso": 0.5,
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Izcandar_Champion_of_Winter",
     "pendencias": [
       "raridade de loot não disponível na wiki",

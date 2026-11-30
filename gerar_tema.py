@@ -244,6 +244,52 @@ def preparar_imagens_ia():
             q.resize((64, 64), Image.LANCZOS).save(os.path.join(SAIDA, nome + ".png"), optimize=True)
 
 
+def barras_menu():
+    """Barras de cima e de baixo do menu lateral, montadas com a arte do canto ornamental (novo-tema/Moldura*.png),
+    para combinar com os cantos dos quadros: nas pontas, a esmeralda com volutas (simétrica em cima e embaixo),
+    no meio um medalhão com a mesma esmeralda, ligados pela haste dourada.
+    Medidas em "unidades" do canto de 128px; a barra tem 180x18px (salva em 2x: 360x36)."""
+    import glob
+    achou = glob.glob(os.path.join(BASE, "novo-tema", "Moldura*.png"))
+    if not achou:
+        return
+    K = 8                                                   # resolução de trabalho: 8 px por unidade
+    src = limpa_alfa(Image.open(achou[0])).resize((128 * K, 128 * K), Image.LANCZOS)
+    EIXO = 23                                               # linha (unidades) do centro da haste horizontal
+    TOPO = 2
+    meia = src.crop((0, TOPO * K, 104 * K, EIXO * K))       # metade de cima: esmeralda, volutas e haste
+    ponta = Image.new("RGBA", (104 * K, (EIXO - TOPO) * 2 * K))
+    ponta.paste(meia, (0, 0))
+    ponta.paste(meia.transpose(Image.FLIP_TOP_BOTTOM), (0, meia.height))
+    H = ponta.height
+    LARG = 419                                              # 180px / (18px / 42 unidades)
+    W = LARG * K
+    barra = Image.new("RGBA", (W, H))
+    # haste: repete uma fatia lisa da haste por toda a largura (fica por baixo das peças)
+    fatia = ponta.crop((92 * K, 0, 94 * K, H))
+    for x in range(22 * K, W - 22 * K, fatia.width):       # só entre as duas esmeraldas das pontas
+        barra.alpha_composite(fatia, (x, 0))
+    # pontas (esquerda e espelhada na direita)
+    barra.alpha_composite(ponta, (0, 0))
+    barra.alpha_composite(ponta.transpose(Image.FLIP_LEFT_RIGHT), (W - ponta.width, 0))
+    # medalhão central: a esmeralda com as volutas da direita, espelhadas para a esquerda
+    lado = ponta.crop((20 * K, 0, 50 * K, H))
+    # as volutas terminam em ~x=48; some com a haste que sobra na borda (ela já está desenhada por baixo)
+    mascara = Image.new("L", lado.size, 255)
+    for x in range(lado.width - 4 * K, lado.width):
+        v = int(255 * (lado.width - x) / (4 * K))
+        for y in range(lado.height):
+            mascara.putpixel((x, y), v)
+    lado.putalpha(Image.composite(lado.getchannel("A"), Image.new("L", lado.size, 0), mascara))
+    med = Image.new("RGBA", (lado.width * 2, H))
+    med.paste(lado.transpose(Image.FLIP_LEFT_RIGHT), (0, 0))
+    med.alpha_composite(lado, (lado.width, 0))
+    barra.alpha_composite(med, ((W - med.width) // 2, 0))
+    topo = barra.resize((360, 36), Image.LANCZOS)
+    topo.save(os.path.join(SAIDA, "menu-barra-topo.png"), optimize=True)
+    topo.transpose(Image.FLIP_TOP_BOTTOM).save(os.path.join(SAIDA, "menu-barra-base.png"), optimize=True)
+
+
 def encaixa(im, T):
     """Coloca a imagem num quadrado TxT perdendo o mínimo de qualidade:
     - pequena: amplia só por número inteiro (pixel duplicado, nítido) e centraliza;

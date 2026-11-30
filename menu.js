@@ -17,6 +17,8 @@
     {
       id: "bosses", rotulo: "Bosstiary", pagina: "bosstiary.html", icone: "tema/collection/icone-bosses.png",
       sub: [
+        // 3º campo: ícone de destaque (item diferente dos demais)
+        ["Rotações", "rotacoes.html", "tema/collection/sub-diarios.png"],
         ["Grave Danger", "bosstiary.html#g-grave-danger"],
         ["Heart of Destruction", "bosstiary.html#g-heart-of-destruction"],
         ["Dream Courts", "bosstiary.html#g-dream-courts"],
@@ -89,9 +91,10 @@
           // na própria página o link vira só "#âncora" (rola sem recarregar)
           var arq = s[1].split("#")[0], aqui = arq === arquivo();
           var href = aqui && s[1].indexOf("#") !== -1 ? s[1].slice(s[1].indexOf("#")) : s[1];
-          return '<a class="Submenuitem' + (aqui && s[1].indexOf("#") === -1 ? " ativo" : "") + '" href="' + esc(href) + '">' +
+          return '<a class="Submenuitem' + (aqui && s[1].indexOf("#") === -1 ? " ativo" : "") + (s[2] ? " destaque" : "") + '" href="' + esc(href) + '">' +
             '<div class="LeftChain"></div><div class="ActiveSubmenuItemIcon"></div>' +
-            '<div class="SubmenuitemLabel">' + esc(s[0]) + "</div>" +
+            '<div class="SubmenuitemLabel">' + (s[2] ? '<img class="sub-destaque-ico" src="' + esc(s[2]) + '" alt="" width="16" height="16">' : "") +
+              esc(s[0]) + "</div>" +
             '<div class="RightChain"></div></a>';
         }).join("") + "</div></div>";
     }).join("");

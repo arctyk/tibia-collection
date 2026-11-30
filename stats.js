@@ -82,6 +82,11 @@
     var normais = O.filter(function (o) { return !o.loja; }), loja = O.filter(function (o) { return o.loja; });
     var aTot = 0, aFeitos = 0, completos = 0;
     O.forEach(function (o) {
+      if (o.nome === "Yalaharian") {            // um addon só: Sage (lado bom) ou Villain (lado mau)
+        aTot += 1; aFeitos += tem(o, "a1") || tem(o, "a2") ? 1 : 0;
+        if (tem(o, "o") && (tem(o, "a1") || tem(o, "a2"))) completos++;
+        return;
+      }
       if (addons(o)) { aTot += 2; aFeitos += (tem(o, "a1") ? 1 : 0) + (tem(o, "a2") ? 1 : 0); }
       if (tem(o, "o") && (!addons(o) || (tem(o, "a1") && tem(o, "a2")))) completos++;
     });
@@ -142,7 +147,7 @@
 
   // ---------- exportar / importar as marcações (backup, outro navegador ou outro endereço do site) ----------
   // só as chaves do Tibia Collection (o localStorage é dividido com outros sites do mesmo domínio)
-  var NOSSAS = /^(bestiario|bosstiary|outfit|montaria|menuAbertos)/;
+  var NOSSAS = /^(bestiario|bosstiary|outfit|montaria|menuAbertos|rotacao|personage)/;   // personagens e as marcações de cada um
   function msg(t, erro) {
     var m = document.getElementById("st-msg");
     if (m) { m.textContent = t; m.classList.toggle("st-erro", !!erro); }

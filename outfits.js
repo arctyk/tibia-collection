@@ -73,18 +73,26 @@
   }
 
   // ---------- "já tenho" ----------
+  // Yalaharian: o addon depende do lado escolhido na quest (Addon 1 = Sage, lado bom; Addon 2 = Villain, lado mau)
+  // e o jogador só consegue um dos dois
+  var UM_ADDON = { "Yalaharian": ["Addon 1 (Sage, lado bom)", "Addon 2 (Villain, lado mau)"] };
   function caixasTenho(o) {
-    var partes = temAddons(o) ? [["o", "Outfit"], ["a1", "Addon 1"], ["a2", "Addon 2"]] : [["o", "Outfit"]];
+    var um = UM_ADDON[o.nome];
+    var partes = temAddons(o) ? [["o", "Outfit"], ["a1", um ? um[0] : "Addon 1"], ["a2", um ? um[1] : "Addon 2"]] : [["o", "Outfit"]];
     return '<div class="tenho">' + partes.map(function (p) {
       var fixo = p[0] === "o" && deBase(o);
-      return '<label class="tenho-op' + (fixo ? " fixo" : "") + '" title="' +
-        (fixo ? (o.tipo === "Basic" ? "Vem com a conta" : "Vem com a Premium Account") : "Já tenho: " + p[1]) +
+      // Yalaharian: com um lado marcado, o addon do outro lado fica bloqueado
+      var outro = um && p[0] !== "o" && marcado(o, p[0] === "a1" ? "a2" : "a1");
+      return '<label class="tenho-op' + (fixo ? " fixo" : "") + (outro ? " bloqueado" : "") + '" title="' +
+        (fixo ? (o.tipo === "Basic" ? "Vem com a conta" : "Vem com a Premium Account")
+          : outro ? p[1] + ": só um lado por personagem. Desmarque o outro addon para trocar." : "Já tenho: " + p[1]) +
         '"><input type="checkbox" class="marca-outfit" data-nome="' +
-        esc(o.nome) + '" data-parte="' + p[0] + '"' + (marcado(o, p[0]) ? " checked" : "") + (fixo ? " disabled" : "") + ">" +
+        esc(o.nome) + '" data-parte="' + p[0] + '"' + (marcado(o, p[0]) ? " checked" : "") + (fixo || outro ? " disabled" : "") + ">" +
         "<span>" + (p[0] === "o" ? "O" : p[0] === "a1" ? "A1" : "A2") + "</span></label>";
     }).join("") + "</div>";
   }
   function completo(o) {
+    if (UM_ADDON[o.nome]) return marcado(o, "o") && (marcado(o, "a1") || marcado(o, "a2"));
     return marcado(o, "o") && (!temAddons(o) || (marcado(o, "a1") && marcado(o, "a2")));
   }
 
@@ -122,14 +130,29 @@
       '<img class="sprite" src="' + esc(src) + '" alt="" style="width:' + px(r[4]) + ";height:" + px(r[5]) +
       ";margin-left:-" + px(r[0]) + ";margin-top:-" + px(r[1]) + '"></div></div>';
   }
+  // sprite com só os addons marcados (prévias do Outfitter, girando como as da wiki); sem prévia, a imagem da wiki
+  var PREVIAS = window.OUTFITTER_LISTA || null;
+  function spritePrevia(o) {
+    var g = estado.genero === "f" ? "female" : "male", arq = PREVIAS && (PREVIAS[g] || {})[o.nome];
+    if (!arq) return null;
+    var slug = arq.split("/").pop().replace(/\.png$/, "");
+    function img(v, titulo) {
+      return '<div class="outfit-spr"' + (titulo ? ' title="' + esc(titulo) + '"' : "") + '><img class="sprite" src="img/outfitter/previa/' +
+        g + "/" + slug + "-" + v + '.webp" alt=""></div>';
+    }
+    // Yalaharian: os dois lados lado a lado, cada um com o addon só se for o que você tem
+    // Yalaharian: sem addon, lado bom (addon 1) ou lado mau (addon 2)
+    if (UM_ADDON[o.nome]) return marcado(o, "a1") ? img(1, UM_ADDON[o.nome][0]) : marcado(o, "a2") ? img(2, UM_ADDON[o.nome][1]) : img(0);
+    return img(temAddons(o) ? (marcado(o, "a1") ? 1 : 0) + (marcado(o, "a2") ? 2 : 0) : 0);
+  }
   function spriteOutfit(o) {
+    var pv = spritePrevia(o);
+    if (pv) return pv;
     var g = (o.sprite || {})[estado.genero] ? estado.genero : "m";
     var src = (o.sprite || {})[g];
     if (!src) return '<div class="outfit-spr"></div>';
     var rs = (o.recorte || {})[g] || [null];
-    if (rs.length === 2)   // Yalaharian: lado bom e lado mau, conforme a escolha na quest
-      return '<div class="outfit-duplo">' + figura(src, rs[0], "Lado bom") + figura(src, rs[1], "Lado mau") + "</div>";
-    return figura(src, rs[0]);
+    return figura(src, rs[0]);   // (a imagem da wiki do Yalaharian tem os dois lados: usa só o primeiro)
   }
   function celulaOutfit(o) {
     return '<div class="outfit-cel">' + spriteOutfit(o) + "<div>" + "<b>" + link(o.pagina, o.nome) + "</b>" +
@@ -284,7 +307,11 @@
     var normais = OUTFITS.filter(function (o) { return !o.loja; }), loja = OUTFITS.filter(function (o) { return o.loja; });
     function conta(l) { return l.filter(function (o) { return marcado(o, "o"); }).length; }
     var addons = 0, addonsTot = 0;
-    OUTFITS.forEach(function (o) { if (temAddons(o)) { addonsTot += 2; addons += (marcado(o, "a1") ? 1 : 0) + (marcado(o, "a2") ? 1 : 0); } });
+    OUTFITS.forEach(function (o) {
+      if (!temAddons(o)) return;
+      if (UM_ADDON[o.nome]) { addonsTot += 1; addons += marcado(o, "a1") || marcado(o, "a2") ? 1 : 0; return; }
+      addonsTot += 2; addons += (marcado(o, "a1") ? 1 : 0) + (marcado(o, "a2") ? 1 : 0);
+    });
     return '<div class="Box"><div class="Corner-tl"></div><div class="Corner-tr"></div><div class="Border_1"></div>' +
       '<div class="BorderTitleText InfoTitle"><div class="InfoBar">' +
       "<span>Outfits: <b>" + conta(normais) + "</b>/" + normais.length + "</span>" +
@@ -341,6 +368,7 @@
     var nome = c.getAttribute("data-nome"), parte = c.getAttribute("data-parte");
     var t = tenho[nome] || (tenho[nome] = {});
     if (c.checked) t[parte] = 1; else delete t[parte];
+    if (c.checked && UM_ADDON[nome] && parte !== "o") delete t[parte === "a1" ? "a2" : "a1"];   // garantia: só um lado
     if (!Object.keys(t).length) delete tenho[nome];
     guardar("outfitsTenho", tenho);
     render();

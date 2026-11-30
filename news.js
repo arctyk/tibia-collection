@@ -8,6 +8,29 @@
 
   // tipo: "novo" (função nova), "melhoria" (ajuste do que já existia), "dados" (revisão de informações)
   var NOVIDADES = [
+    { data: "2026-11-30", tipo: "novo", titulo: "Vários personagens", itens: [
+      "Novo quadro Personagem no topo das páginas: cadastre seus personagens e troque entre eles com um clique.",
+      "Cada personagem tem as próprias marcações de Bosstiary, Bestiary, Outfits, Mounts e Rotações.",
+      "O quadro mostra vocação, level, sexo, mundo, guild e achievement points, direto do tibia.com, e a lista de personagens fica na barra verde.",
+      "Outfitter no quadrado do personagem: outfit, addons, as 4 cores, montaria, direção, animação, nome e barra de vida, e um botão para baixar como GIF. Só aparecem os outfits, addons e montarias que você marcou.",
+      "A página de Outfits já abre no gênero do personagem, e o sprite de cada outfit mostra só os addons que você marcou.",
+      "Kills e nível do Bosstiary andam juntos: digitar as kills marca P, E e M sozinho, e os níveis que já estavam marcados ganharam as kills correspondentes.",
+      "Exportar e Importar levam todos os personagens."
+    ] },
+    { data: "2026-11-30", tipo: "melhoria", titulo: "Bosstiary revisado e sprites na velocidade certa", itens: [
+      "Coluna Bosstiary virou Nível; marcar P, E ou M já conta as kills daquele nível.",
+      "Izcandar: no Bosstiary contam as formas Champion of Summer e Champion of Winter, que agora ficam no Dream Courts no lugar do Izcandar the Banished.",
+      "Lista do Bosstiary conferida com a TibiaWiki: 320 entradas.",
+      "Sprites de bosses e criaturas que animavam rápido demais voltaram à velocidade original.",
+      "Na página Rotações, a lista do campo Adicionar boss abre logo abaixo do campo e filtra enquanto você digita."
+    ] },
+    { data: "2026-11-30", tipo: "novo", titulo: "Rotações de bosses e contador de kills", itens: [
+      "Nova página Rotações, a primeira do Bosstiary: crie quantas rotações quiser, com nome, e mude a ordem arrastando os bosses.",
+      "Cada rotação mostra o dano por vocação e a mecânica de cada boss, com o contador de kills e o botão +1.",
+      "Cronômetro com Start e Stop: cada execução vai para o histórico com o nome da rotação, a data e o tempo, comparando com a anterior e com o melhor tempo dela.",
+      "Coluna Kills no Bosstiary, com botão +1; ao chegar nas kills de Prowess, Expertise ou Mastery, o nível é marcado sozinho.",
+      "Lista Rotação em cada boss do Bosstiary para adicionar ele a uma das suas rotações (ou criar uma nova)."
+    ] },
     { data: "2026-11-30", tipo: "novo", titulo: "Seção News e ícones do jogo", itens: [
       "Nova seção News no menu, com esta página de modificações e uma página inicial de apresentação.",
       "Ícone \"Bestiary completed\" do Task Board nas criaturas completas e no quadro de estatísticas.",
@@ -15,7 +38,8 @@
       "Quadro de estatísticas alinhado com a barra vermelha, fixo como o menu e mais compacto.",
       "Novos ícones nas faixas do Bosstiary: ampulheta (diários), coroa na caveira (boss final) e mapa (quests e outros).",
       "O site agora abre nesta página inicial; o Bosstiary passou para bosstiary.html.",
-      "Botões Exportar e Importar no quadro de estatísticas: backup de todas as marcações em um arquivo."
+      "Botões Exportar e Importar no quadro de estatísticas: backup de todas as marcações em um arquivo.",
+      "Novas barras ornamentais no menu lateral e cantos ornamentais nos quatro lados da barra vermelha do topo."
     ] },
     { data: "2026-11-29", tipo: "melhoria", titulo: "Bosstiary: fases e dano por vocação", itens: [
       "Linha do knight sempre visível: físico mais os elementos em que o boss toma mais dano.",
