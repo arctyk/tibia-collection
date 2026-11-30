@@ -1,0 +1,130 @@
+/* Seção News: página inicial (index.html) e lista de modificações (novidades.html).
+   Para registrar uma modificação nova, acrescente um item no começo de NOVIDADES. */
+(function () {
+  "use strict";
+
+  var ICONE = "tema/collection/icone-news.png";
+  var ILUSTRACAO = "tema/collection/apresentacao.png";   // arte da apresentação (aparece quando o arquivo existir)
+
+  // tipo: "novo" (função nova), "melhoria" (ajuste do que já existia), "dados" (revisão de informações)
+  var NOVIDADES = [
+    { data: "2026-11-30", tipo: "novo", titulo: "Seção News e ícones do jogo", itens: [
+      "Nova seção News no menu, com esta página de modificações e uma página inicial de apresentação.",
+      "Ícone \"Bestiary completed\" do Task Board nas criaturas completas e no quadro de estatísticas.",
+      "Boss points com o ícone do Bosstiary Tracker; Prowess, Expertise e Mastery alinhados.",
+      "Quadro de estatísticas alinhado com a barra vermelha, fixo como o menu e mais compacto.",
+      "Novos ícones nas faixas do Bosstiary: ampulheta (diários), coroa na caveira (boss final) e mapa (quests e outros).",
+      "O site agora abre nesta página inicial; o Bosstiary passou para bosstiary.html.",
+      "Botões Exportar e Importar no quadro de estatísticas: backup de todas as marcações em um arquivo."
+    ] },
+    { data: "2026-11-29", tipo: "melhoria", titulo: "Bosstiary: fases e dano por vocação", itens: [
+      "Linha do knight sempre visível: físico mais os elementos em que o boss toma mais dano.",
+      "Sorcerer e druid mostram a death (SD) e todos os elementos empatados no maior valor.",
+      "Fases e alvos de mais 58 bosses, como os portais de Thais (Thorn Knight com 3 fases).",
+      "Coluna Defesa saiu da tabela (continua nos detalhes) e as vocações viraram EK, MS e ED."
+    ] },
+    { data: "2026-11-29", tipo: "novo", titulo: "Bestiary: kills e prioridade para o rapid respawn", itens: [
+      "Campo para anotar quantas kills você já tem de cada criatura.",
+      "Nova lista em \"Extrair lista\": as criaturas que faltam menos kills primeiro."
+    ] },
+    { data: "2026-11-28", tipo: "dados", titulo: "Bosstiary completo", itens: [
+      "206 bosses novos em \"Outros bosses do Bosstiary\", com a mecânica resumida em português.",
+      "Level recomendado de cada boss na coluna Mecânica, e esses bosses ordenados por level.",
+      "Marcação de Prowess, Expertise e Mastery, com pontos, bônus de loot e slots.",
+      "Revisão de resistências, vida e defesas pela TibiaWiki em inglês."
+    ] },
+    { data: "2026-11-27", tipo: "novo", titulo: "Mounts e quadro de estatísticas", itens: [
+      "Página de Mounts, com as montarias normais e as da Store.",
+      "Quadro de estatísticas na direita, com o progresso de todas as coleções.",
+      "Nova identidade visual Tibia Collection e página de Outfits refeita."
+    ] },
+    { data: "2026-11-26", tipo: "melhoria", titulo: "Bestiary: completas e ordem do jogo", itens: [
+      "Lista única de bestiários completos, recolhida por padrão e com ordenação própria.",
+      "Opção de ordenar as criaturas na mesma ordem do jogo.",
+      "Selos 1x, Rapid e Evento no respawn sugerido."
+    ] },
+    { data: "2026-11-24", tipo: "novo", titulo: "Página do Bestiary", itens: [
+      "Todas as criaturas por classe, com respawn sugerido do TibiaPal.",
+      "Marcação de bestiários completos, Echo Wardens e Soul Cores.",
+      "Extrair e comparar listas em texto."
+    ] },
+    { data: "2026-10-17", tipo: "melhoria", titulo: "Elementos e primeira página de Outfits", itens: [
+      "Ataque e defesa por elemento em cada boss.",
+      "Primeira versão da página de Outfits."
+    ] },
+    { data: "2026-10-10", tipo: "novo", titulo: "Primeira versão", itens: [
+      "Painel de bosses: guia rápido com dano por vocação, mecânica e cooldown."
+    ] }
+  ];
+  var TIPO = { novo: "Novidade", melhoria: "Melhoria", dados: "Dados" };
+
+  var SECOES = [
+    ["bosstiary.html", "tema/collection/icone-bosses.png", "Bosstiary",
+      "Todos os bosses do Bosstiary com dano por vocação, mecânica, fases, level recomendado e cooldown. Marque Prowess, Expertise e Mastery."],
+    ["bestiario.html", "tema/collection/icone-bestiario.png", "Bestiary",
+      "As criaturas por classe com respawn sugerido, kills que faltam, Echo Wardens, Soul Cores e listas para o rapid respawn."],
+    ["outfits.html", "tema/collection/icone-outfits.png", "Outfits",
+      "Outfits e addons, com o que cada um pede. Marque o que já tem e veja o que falta."],
+    ["montarias.html", "tema/collection/icone-montarias.png", "Mounts",
+      "As montarias do jogo e da Store, com como conseguir cada uma."]
+  ];
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function dataBR(d) { var p = d.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+
+  function caixa(titulo, conteudo, id) {
+    return '<div class="Box"' + (id ? ' id="' + id + '"' : "") + '><div class="Corner-tl"></div><div class="Corner-tr"></div>' +
+      '<div class="Border_1"></div><div class="BorderTitleText"><div class="Title">' + titulo + "</div></div>" +
+      '<div class="Border_2"><div class="Border_3"><div class="BoxContent">' + conteudo + "</div></div></div>" +
+      '<div class="Border_1"></div><div class="CornerWrapper-b"><div class="Corner-bl"></div></div>' +
+      '<div class="CornerWrapper-b"><div class="Corner-br"></div></div></div>';
+  }
+  function barra(itens) {
+    return '<div class="Box"><div class="Corner-tl"></div><div class="Corner-tr"></div><div class="Border_1"></div>' +
+      '<div class="BorderTitleText InfoTitle"><div class="InfoBar">' + itens.map(function (t) { return "<span>" + t + "</span>"; }).join("") +
+      "</div></div>" + '<div class="Border_1"></div><div class="CornerWrapper-b"><div class="Corner-bl"></div></div>' +
+      '<div class="CornerWrapper-b"><div class="Corner-br"></div></div></div>';
+  }
+  // uma modificação: manchete vermelha (como as notícias do tibia.com) e a lista do que mudou
+  function noticia(n) {
+    return '<div class="news-item"><div class="NewsHeadline"><div class="NewsHeadlineBackground"><div>' +
+      '<img class="NewsHeadlineIcon news-ico" src="' + ICONE + '" alt="">' +
+      '<div class="NewsHeadlineDate">' + dataBR(n.data) + " -</div></div>" +
+      '<div class="NewsHeadlineText">' + esc(n.titulo) + ' <span class="news-tipo news-' + n.tipo + '">' + TIPO[n.tipo] + "</span></div></div></div>" +
+      '<ul class="news-lista">' + n.itens.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul></div>";
+  }
+
+  function paginaInicio() {
+    var cards = SECOES.map(function (s) {
+      return '<a class="news-card" href="' + s[0] + '"><img src="' + s[1] + '" alt="" width="40" height="40">' +
+        "<span><b>" + s[2] + "</b><small>" + s[3] + "</small></span></a>";
+    }).join("");
+    var intro =
+      '<div class="news-topo"><div class="news-esq">' +
+      '<div class="news-intro">' +
+        "<p>O <b>Tibia Collection</b> é um painel para acompanhar tudo o que você coleciona no Tibia: os bosses do " +
+        "<b>Bosstiary</b>, as criaturas do <b>Bestiary</b>, os <b>Outfits</b> e as <b>Mounts</b>.</p>" +
+        "<p>Marque o que já conseguiu e o painel mostra o que falta, com as informações para ir atrás de cada coisa: " +
+        "como matar cada boss, onde caçar cada criatura e como conseguir cada outfit e montaria.</p>" +
+        "<p>Tudo o que você marca fica salvo <b>neste navegador</b>, sem cadastro. O quadro de estatísticas na direita " +
+        "mostra o seu progresso em todas as coleções.</p>" +
+      "</div>" +
+      '<div class="news-cards">' + cards + "</div></div>" +
+      '<img class="news-arte" src="' + ILUSTRACAO + '" alt="Tibia Collection" onerror="this.remove()"></div>' +
+      '<p class="news-fontes">Dados: TibiaWiki (tibia.fandom.com e tibiawiki.com.br) e TibiaPal. Fã-site sem vínculo com a CipSoft.</p>';
+    var ultimas = NOVIDADES.slice(0, 3).map(noticia).join("") +
+      '<p class="news-mais"><a href="novidades.html">Ver todas as modificações »</a></p>';
+    return barra(["Bem-vindo ao <b>Tibia Collection</b>", "Última atualização: <b>" + dataBR(NOVIDADES[0].data) + "</b>"]) +
+      caixa("Bem-vindo", intro, "inicio") + caixa("Últimas modificações", ultimas, "ultimas");
+  }
+
+  function paginaNovidades() {
+    return barra(["<b>" + NOVIDADES.length + "</b> atualizações", "Última: <b>" + dataBR(NOVIDADES[0].data) + "</b>"]) +
+      caixa("Modificações", NOVIDADES.map(noticia).join(""), "modificacoes");
+  }
+
+  var el = document.getElementById("conteudo-news");
+  if (el) el.innerHTML = document.body.getAttribute("data-sub") === "novidades" ? paginaNovidades() : paginaInicio();
+})();

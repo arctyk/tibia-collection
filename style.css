@@ -996,9 +996,9 @@ button.BigButton { padding: 0; line-height: normal; }
 .outfit-duplo { display: flex; gap: 4px; flex: none; }
 
 /* ===================== ESTATÍSTICAS (coluna da direita) ===================== */
-/* criado por stats.js; o padding-top alinha o quadro com a primeira barra verde do conteúdo */
+/* criado por stats.js; o padding-top alinha o topo do quadro com a barra vermelha do conteúdo */
 #Pagina { max-width: 1493px; }
-#StatsColumn { flex: 0 0 257px; width: 257px; position: sticky; top: 0; padding-top: 222px; padding-bottom: 20px;
+#StatsColumn { flex: 0 0 257px; width: 257px; position: sticky; top: 0; padding-top: 168px; padding-bottom: 20px;
   max-height: 100vh; overflow-y: auto; scrollbar-width: none; box-sizing: border-box; }
 #StatsColumn::-webkit-scrollbar { display: none; }
 /* 16px: metade do espaço visível entre o menu e o quadro central (os ornamentos de canto avançam 10px) */
@@ -1084,3 +1084,76 @@ button.BigButton { padding: 0; line-height: normal; }
 .tabela-bosses td.col-dano { padding-left: 4px; padding-right: 4px; }
 .dano-voc .dv-voc { flex: 0 0 20px; }
 .mec-cel .dv-voc { flex: 0 0 34px; }
+
+/* estatísticas compactas: número na linha do rótulo, barra colada no texto, espaçamentos menores */
+.caixa-stats .BoxContent { padding: 6px 9px; }
+.st-grupo + .st-grupo { margin-top: 7px; }
+.Content a.st-tit { margin-bottom: 4px; padding-top: 1px; padding-bottom: 1px; }
+.st-linha { margin-bottom: 3px; }
+.st-rot { line-height: 1.2; }
+.st-rot .st-val { margin-left: auto; min-width: 0; overflow: visible; }
+.st-progresso { margin-top: 1px; }
+.st-extra { margin-top: 1px; line-height: 1.2; }
+.st-total { margin-top: 3px; padding-top: 3px; }
+.st-nota { margin-top: 6px; }
+#StatsColumn { padding-bottom: 8px; }
+#StatsColumn .Box { margin-bottom: 8px; }
+
+/* ícone "Bestiary completed" (do Task Board): abaixo do nome, na linha do diamante de ocorrência, alinhado à direita */
+.tabela-bestiario .nome-txt { flex: 1; min-width: 0; }
+.tabela-bestiario .ocorr { align-items: stretch; }
+.tabela-bestiario .ocorr-lin { display: flex; align-items: center; }
+.tabela-bestiario .ocorr-lin .bc-ico { margin-left: auto; }
+.tabela-bestiario tr.feito .ocorr img.bc-ico { opacity: 1; }
+
+/* estatísticas: Prowess / Expertise / Mastery com o texto alinhado (caixa da largura das 3 estrelas) */
+.st-rot span.st-estrelas { width: 31px; min-width: 31px; justify-content: flex-start; }
+/* ícones do cliente (Bosstiary Tracker, Bestiary completed): caixa de 16px, centralizados */
+.st-rot span.px-jogo { width: 16px; min-width: 16px; justify-content: center; overflow: visible; }
+/* Em 150% cada pixel do ícone viraria 1,5 pixel da tela (linhas somem ou engrossam). Aqui cada pixel vira
+   exatamente 2 pixels da tela: o ícone fica nítido e igual ao do jogo. */
+.st-rot span.px-jogo img[src*="bosstiary-tracker"] { width: 12px; height: 12px; }
+@media (min-resolution: 1.45dppx) and (max-resolution: 1.55dppx) {
+  img.bc-ico { width: 26.667px; height: 21.333px; }
+  .st-rot span.px-jogo img[src*="bosstiary-tracker"] { width: 16px; height: 16px; }
+}
+
+/* ===================== NEWS (inicio.html e novidades.html) ===================== */
+.news-intro { overflow: hidden; font-size: 9.5pt; line-height: 1.55; color: #3a2410; }
+.news-intro p { margin: 0 0 10px; }
+.news-arte { float: right; width: 300px; max-width: 40%; height: auto; margin: -4px 0 8px 18px; }
+.news-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px; margin: 6px 0 10px; clear: both; }
+.Content a.news-card { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid #c8a878; border-radius: 3px;
+  background: linear-gradient(#fbf3e2, #f0e0c0); color: #3a2410; text-decoration: none; }
+.Content a.news-card:hover { border-color: #9a6a24; background: linear-gradient(#fff8ea, #f4e4c4); text-decoration: none; }
+.news-card img { flex: none; }
+.news-card b { display: block; font-size: 10.5pt; color: #5a2a00; }
+.news-card small { display: block; margin-top: 2px; font-size: 8pt; line-height: 1.35; color: #5a4430; }
+.news-fontes { margin: 4px 0 0; font-size: 7.5pt; color: #8a6a4a; font-style: italic; }
+.news-item + .news-item { margin-top: 12px; }
+.news-item .NewsHeadline { margin-top: 0; }
+img.news-ico { width: 32px; height: 32px; }
+.news-tipo { display: inline-block; margin-left: 6px; padding: 0 6px; border-radius: 8px; font-size: 7pt; line-height: 15px;
+  vertical-align: 2px; font-weight: bold; color: #fff; }
+.news-novo { background: #2f7a2f; }
+.news-melhoria { background: #9a6a10; }
+.news-dados { background: #2c5a8a; }
+.news-lista { margin: 8px 0 0 4px; padding-left: 20px; font-size: 9pt; line-height: 1.5; color: #3a2410; }
+.news-lista li { margin-bottom: 2px; }
+.news-mais { margin: 12px 0 0; text-align: right; font-weight: bold; }
+
+/* página inicial: texto e cartões à esquerda, ilustração à direita */
+.news-topo { display: flex; align-items: center; gap: 18px; }
+.news-esq { flex: 1; min-width: 0; }
+.news-topo .news-arte { float: none; flex: 0 0 auto; width: 340px; max-width: 38%; margin: 0; }
+.news-topo .news-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0; }
+@media (max-width: 1100px) { .news-topo { flex-direction: column-reverse; } .news-topo .news-arte { max-width: 70%; } }
+
+/* estatísticas: exportar / importar as marcações */
+.st-backup { display: flex; gap: 6px; margin-top: 5px; }
+.st-backup .st-bk { flex: 1; padding: 2px 6px; font-size: 7.5pt; }
+.st-msg { margin: 4px 0 0; font-size: 7pt; color: #2f6a2f; min-height: 0; }
+.st-msg:empty { display: none; }
+.st-msg.st-erro { color: #a01010; }
+.st-backup { align-items: center; margin-top: 8px; }
+.st-backup .st-nota { margin: 0; flex: none; }

@@ -28,21 +28,29 @@
     bestiary: "bestiary", charm: "charm", warden: "warden", core: "core"
   };
   // Prowess / Expertise / Mastery: 1, 2 e 3 estrelas (até 31x10): ficam no tamanho original, sem espremer em 16px
-  var NATIVOS = { prowess: "img/icones/bt-prowess.png", expertise: "img/icones/bt-expertise.png", mastery: "img/icones/bt-mastery.png" };
+  // ícones do jogo em pixel art, no tamanho original. As estrelas ficam numa caixa da largura da do Mastery
+  // (3 estrelas), para Prowess / Expertise / Mastery começarem o texto no mesmo ponto.
+  var NATIVOS = {
+    prowess: ["img/icones/bt-prowess.png", "st-estrelas"], expertise: ["img/icones/bt-expertise.png", "st-estrelas"],
+    mastery: ["img/icones/bt-mastery.png", "st-estrelas"],
+    "bestiario-completo": ["img/icones/bestiario-completo.png", "px-jogo"],      // Task Board: "Bestiary completed"
+    "bosstiary-tracker": ["img/icones/bosstiary-tracker.png", "px-jogo"]         // janela "Bosstiary Tracker" do cliente
+  };
   function ico(nome) {
-    if (NATIVOS[nome]) return '<span class="st-ico st-ico-larga"><img class="pixel" src="' + NATIVOS[nome] + '" alt=""></span>';
+    var n = NATIVOS[nome];
+    if (n) return '<span class="st-ico st-ico-larga ' + n[1] + '"><img class="pixel" src="' + n[0] + '" alt=""></span>';
     var t = nome.indexOf("g-") === 0 ? 20 : 16, b = "img/icones/st-" + nome + "-";
     return '<img class="st-ico" src="' + b + t + '.png" srcset="' + b + t + ".png 1x, " + b + (t * 1.5) + ".png 1.5x, " +
       b + (t * 2) + '.png 2x" width="' + t + '" height="' + t + '" alt="">';
   }
 
-  // uma linha: ícone + rótulo numa linha só; logo embaixo a barra, com o número colado nela
+  // uma linha: ícone + rótulo + número na mesma linha; logo embaixo, colada, a barra
   function linha(icone, rotulo, feito, total, extra) {
     var p = pct(feito, total);
     return '<div class="st-linha' + (total && feito >= total ? " st-completa" : "") + '">' +
-      '<div class="st-rot" title="' + rotulo + '">' + ico(icone) + "<span>" + rotulo + "</span></div>" +
-      '<div class="st-progresso"><div class="st-barra" title="' + p + '%"><div style="width:' + p + '%"></div></div>' +
+      '<div class="st-rot" title="' + rotulo + '">' + ico(icone) + "<span>" + rotulo + "</span>" +
       '<span class="st-val"><b>' + milhar(feito) + "</b>/" + milhar(total) + "</span></div>" +
+      '<div class="st-progresso"><div class="st-barra" title="' + p + '%"><div style="width:' + p + '%"></div></div></div>' +
       (extra ? '<div class="st-extra">' + extra + "</div>" : "") + "</div>";
   }
   function grupo(icone, titulo, link, corpo) {
@@ -53,11 +61,11 @@
     var BT = window.TCBosstiary, L = window.BOSSTIARY_LISTA;
     if (!BT || !L) return "";
     var r = BT.resumo(L);
-    return grupo(ICO.bosses, "Bosstiary", "index.html",
+    return grupo(ICO.bosses, "Bosstiary", "bosstiary.html",
       linha("prowess", "Prowess", r.prowess, r.total) +
       linha("expertise", "Expertise", r.expertise, r.total) +
       linha("mastery", "Mastery", r.mastery, r.total) +
-      linha(ICO.bosstiary, "Boss points", r.pontos, r.max) +
+      linha("bosstiary-tracker", "Boss points", r.pontos, r.max) +
       '<div class="st-total">' + ico(ICO.bosstiary) + '<span title="Bônus de loot de equipamento do boss no slot (+25% se ele tiver Mastery). Máximo possível hoje: ' +
         r.bonusMax + '%">Bônus de loot: <b>' + r.bonus + "%</b> <small>(+1% em " + r.falta + " pts)</small></span></div>" +
       '<div class="st-total">' + ico(ICO.slots) + '<span title="1º slot no primeiro Prowess; 2º com 1.500 pontos">Boss slots: <b>' + r.slots + "</b>/2" +
@@ -107,7 +115,7 @@
     var wPts = soma(wFeitos, function (c) { return c.pontosWarden || 0; });
     var comCore = C.filter(function (c) { return c.soulCore; });
     return grupo(ICO.bestiario, "Bestiary", "bestiario.html#criaturas",
-      linha(ICO.bestiary, "Bestiários completos", feitas.length, C.length) +
+      linha("bestiario-completo", "Bestiários completos", feitas.length, C.length) +
       linha(ICO.charm, "Charm points", pts, ptsTot) +
       linha(ICO.warden, "Echo Wardens mortos", wFeitos.length, comW.length, "+" + milhar(wPts) + " charm points") +
       linha(ICO.core, "Soul Cores completos", comCore.filter(function (c) { return cores[c.nome]; }).length, comCore.length) +
@@ -122,21 +130,69 @@
       '<div class="CornerWrapper-b"><div class="Corner-br"></div></div></div>';
   }
 
-  // o quadro começa na altura da primeira barra verde do conteúdo
+  // o quadro começa na altura da barra vermelha do topo do conteúdo (ou da primeira caixa, se a página não tiver)
   function alinhar() {
     if (!coluna) return;
     var pag = document.getElementById("Pagina");
-    var verde = document.querySelector("#ContentColumn .BorderTitleText:not(.InfoTitle)");
-    if (!pag || !verde) return;
-    var box = verde.closest(".Box") || verde;
+    var box = document.querySelector("#ContentColumn .Box");
+    if (!pag || !box) return;
     var topo = box.getBoundingClientRect().top - pag.getBoundingClientRect().top;
     coluna.style.paddingTop = Math.max(0, Math.round(topo - 4)) + "px";   // -4: margem de cima da Box
+  }
+
+  // ---------- exportar / importar as marcações (backup, outro navegador ou outro endereço do site) ----------
+  // só as chaves do Tibia Collection (o localStorage é dividido com outros sites do mesmo domínio)
+  var NOSSAS = /^(bestiario|bosstiary|outfit|montaria|menuAbertos)/;
+  function msg(t, erro) {
+    var m = document.getElementById("st-msg");
+    if (m) { m.textContent = t; m.classList.toggle("st-erro", !!erro); }
+  }
+  function exportar() {
+    var dados = {};
+    try {
+      for (var i = 0; i < localStorage.length; i++) {
+        var k = localStorage.key(i);
+        if (NOSSAS.test(k)) dados[k] = localStorage.getItem(k);
+      }
+    } catch (e) { msg("Este navegador não deixou ler as marcações.", true); return; }
+    var hoje = new Date().toISOString().slice(0, 10);
+    var json = JSON.stringify({ app: "Tibia Collection", versao: 1, exportado: new Date().toISOString(), dados: dados }, null, 1);
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+    a.download = "tibia-collection-marcacoes-" + hoje + ".json";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+    msg("Arquivo exportado (" + Object.keys(dados).length + " grupos de marcações).");
+  }
+  function importar(arquivo) {
+    var r = new FileReader();
+    r.onload = function () {
+      var obj;
+      try { obj = JSON.parse(r.result); } catch (e) { obj = null; }
+      if (!obj || obj.app !== "Tibia Collection" || !obj.dados) { msg("Esse arquivo não é um backup do Tibia Collection.", true); return; }
+      var chaves = Object.keys(obj.dados).filter(function (k) { return NOSSAS.test(k) && typeof obj.dados[k] === "string"; });
+      if (!window.confirm("Importar o backup de " + String(obj.exportado || "").slice(0, 10).split("-").reverse().join("/") +
+          "?\nAs marcações deste navegador serão substituídas pelas do arquivo.")) return;
+      try {
+        for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (NOSSAS.test(k)) localStorage.removeItem(k); }
+        chaves.forEach(function (k) { localStorage.setItem(k, obj.dados[k]); });
+      } catch (e) { msg("Não foi possível salvar as marcações neste navegador.", true); return; }
+      location.reload();
+    };
+    r.onerror = function () { msg("Não foi possível ler o arquivo.", true); };
+    r.readAsText(arquivo);
   }
 
   function atualizar() {
     if (!coluna) return;
     coluna.innerHTML = caixa(blocoBosstiary() + blocoBestiario() + blocoOutfits() + blocoMontarias() +
-      '<p class="st-nota">Marcações salvas neste navegador.</p>');
+      '<div class="st-backup" title="Suas marcações ficam salvas neste navegador. Exporte um backup para levar a outro navegador ou computador.">' +
+        '<span class="st-nota">Marcações:</span>' +
+        '<button type="button" class="botao-sec st-bk" data-acao="exportar" title="Baixa um arquivo com todas as suas marcações (bosses, bestiário, outfits e mounts)">Exportar</button>' +
+        '<button type="button" class="botao-sec st-bk" data-acao="importar" title="Carrega um arquivo exportado antes (substitui as marcações deste navegador)">Importar</button>' +
+        '<input type="file" id="st-arquivo" accept=".json,application/json" hidden>' +
+      "</div>" + '<p class="st-msg" id="st-msg" role="status"></p>');
     alinhar();
   }
 
@@ -147,6 +203,15 @@
     coluna.id = "StatsColumn";
     coluna.className = "Content";
     pag.appendChild(coluna);
+    coluna.addEventListener("click", function (e) {
+      var b = e.target.closest(".st-bk");
+      if (!b) return;
+      if (b.getAttribute("data-acao") === "exportar") exportar();
+      else document.getElementById("st-arquivo").click();
+    });
+    coluna.addEventListener("change", function (e) {
+      if (e.target.id === "st-arquivo" && e.target.files[0]) importar(e.target.files[0]);
+    });
     var faltam = DADOS.filter(function (d) { return !window[d[0]]; });
     var pendentes = faltam.length;
     atualizar();

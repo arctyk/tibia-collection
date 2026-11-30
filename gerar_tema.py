@@ -199,8 +199,13 @@ def preparar_imagens_ia():
         # mantém o quadro inteiro (as posições no CSS dependem dele); 128px = 2x do tamanho exibido
         im = limpa_alfa(Image.open(canto[0]))
         im.resize((128, 128), Image.LANCZOS).save(os.path.join(SAIDA, "canto.png"), optimize=True)
-    icones = glob.glob(os.path.join(pasta, "*cones*.png"))
-    if icones:
+    # conjuntos de 3 ícones lado a lado numa imagem só -> um arquivo por ícone
+    for padrao, nomes, px in (("*Armadura*.png", ["icone-bosses", "icone-outfits", "icone-bestiario"], 64),
+                              # ícones das faixas vermelhas de subgrupo (exibidos com 32px; 64 = 2x)
+                              ("*Ampulheta*.png", ["sub-diarios", "sub-final", "sub-quest"], 64)):
+        icones = glob.glob(os.path.join(pasta, padrao))
+        if not icones:
+            continue
         im = limpa_alfa(Image.open(icones[0]))
         a = im.getchannel("A")
         cols = [any(a.getpixel((x, y)) > 8 for y in range(0, im.height, 2)) for x in range(im.width)]
@@ -212,15 +217,22 @@ def preparar_imagens_ia():
                 if x - ini > 40:
                     partes.append((ini, x))
                 ini = None
-        for nome, (x0, x1) in zip(["icone-bosses", "icone-outfits", "icone-bestiario"], partes):
+        for nome, (x0, x1) in zip(nomes, partes):
             p = im.crop((x0, 0, x1, im.height))
             p = p.crop(p.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
             lado = max(p.size)
             q = Image.new("RGBA", (lado, lado))
             q.paste(p, ((lado - p.width) // 2, (lado - p.height) // 2))
-            q.resize((64, 64), Image.LANCZOS).save(os.path.join(SAIDA, nome + ".png"), optimize=True)
+            q.resize((px, px), Image.LANCZOS).save(os.path.join(SAIDA, nome + ".png"), optimize=True)
+    # ilustração da página inicial (exibida com 300px de largura; 600 = 2x)
+    arte = glob.glob(os.path.join(pasta, "Cole*Tibia*.png"))
+    if arte:
+        im = limpa_alfa(tira_fundo(Image.open(arte[0])))
+        im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
+        im.resize((600, round(600 * im.height / im.width)), Image.LANCZOS).save(os.path.join(SAIDA, "apresentacao.png"), optimize=True)
     # ícones avulsos (uma imagem por ícone): "novo-tema/*Montaria*.png" ou "*Cavalo*.png" -> icone-montarias.png
-    for padroes, nome in ((("*ontaria*.png", "*avalo*.png", "*Sela*.png"), "icone-montarias"),):
+    for padroes, nome in ((("*ontaria*.png", "*avalo*.png", "*Sela*.png"), "icone-montarias"),
+                          (("*Pergaminho*.png",), "icone-news")):
         # se houver mais de uma versão, vale a mais recente
         achou = sorted({a for p in padroes for a in glob.glob(os.path.join(pasta, p))}, key=os.path.getmtime, reverse=True)
         if achou:

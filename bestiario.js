@@ -165,9 +165,10 @@
       '<td class="col-check"><input type="checkbox" class="marca" data-tipo="completo" data-nome="' + esc(c.nome) + '"' + (feito ? " checked" : "") +
         ' title="Bestiário completo" aria-label="Completo: ' + esc(nome(c)) + '"></td>' +
       '<td class="col-nome"><div class="nome-cel">' + sprite(c) +
-        '<div><a href="' + esc(wiki(c.nome)) + '" target="_blank" rel="noopener"><b>' + esc(nome(c)) + "</b></a>" +
-        '<div class="ocorr"><img class="pixel" src="' + icone("Bestiary Occurrence " + c.raridade) + '" alt="" title="Ocorrência: ' +
+        '<div class="nome-txt"><a href="' + esc(wiki(c.nome)) + '" target="_blank" rel="noopener"><b>' + esc(nome(c)) + "</b></a>" +
+        '<div class="ocorr"><div class="ocorr-lin"><img class="pixel" src="' + icone("Bestiary Occurrence " + c.raridade) + '" alt="" title="Ocorrência: ' +
           esc(RARIDADE_PT[c.raridade] || c.raridade) + '">' +
+          (feito ? '<img class="pixel bc-ico" src="img/icones/bestiario-completo.png" width="20" height="16" alt="Bestiário completo" title="Bestiário completo">' : "") + "</div>" +
           (c.raridade === "Very Rare" ? '<span class="rara">Muito rara (5 kills)</span>' : "") + "</div></div></div></td>" +
       (comClasse === true ? '<td class="col-classe">' + esc(c.classe || "Outras") + "</td>" : "") +
       '<td class="dif dif-' + c.dificuldade.toLowerCase() + '">' +

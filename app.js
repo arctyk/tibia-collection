@@ -7,11 +7,12 @@
     "Outros bosses do Bosstiary"];
 
 
-  // Ícone da manchete de cada subgrupo (ícones de notícia do tibia.com).
+  // Ícone da manchete de cada subgrupo (gerados por gerar_tema.py a partir de novo-tema/*Ampulheta*.png):
+  // ampulheta = diários, coroa na caveira = boss final, mapa = quests, raids e o resto
   function iconeSubgrupo(s) {
-    if (/final|last/i.test(s)) return "tema/newsicon_development_big.png";
-    if (/di[aá]rio/i.test(s)) return "tema/newsicon_community_big.png";
-    return "tema/newsicon_cipsoft_big.png";
+    if (/final|last/i.test(s)) return "tema/collection/sub-final.png";
+    if (/di[aá]rio/i.test(s)) return "tema/collection/sub-diarios.png";
+    return "tema/collection/sub-quest.png";
   }
 
   // Ícones baixados por coletar.py para img/icones/.
@@ -357,7 +358,7 @@
         if (s) {
           // mesma estrutura das manchetes do tibia.com
           corpo += '<div class="NewsHeadline"><div class="NewsHeadlineBackground"><div>' +
-            '<img class="NewsHeadlineIcon" src="' + iconeSubgrupo(s) + '" alt="">' +
+            '<img class="NewsHeadlineIcon" src="' + iconeSubgrupo(s) + '" alt="" width="32" height="32">' +
             '<div class="NewsHeadlineDate"><span class="contagem">' + doSub.length + "</span>&nbsp;" +
             '<span class="contagem-palavra">' + (doSub.length === 1 ? "boss" : "bosses") + "</span> -</div></div>" +
             '<div class="NewsHeadlineText">' + esc(s) + "</div></div></div>";

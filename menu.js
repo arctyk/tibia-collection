@@ -1,27 +1,37 @@
 /* Menu lateral (estilo tibia.com) compartilhado pelas páginas do painel.
-   Cada página diz quem ela é em <body data-pagina="bosses|outfits|bestiario|montarias">. */
+   Cada página diz quem ela é em <body data-pagina="news|bosses|outfits|bestiario|montarias">. */
 (function () {
   "use strict";
 
+  var ICONE_NEWS = "tema/collection/icone-news.png";
+
   var MENU = [
     {
-      id: "bosses", rotulo: "Bosstiary", pagina: "index.html", icone: "tema/collection/icone-bosses.png",
+      // ícone provisório: troque por tema/collection/icone-news.png quando a arte ficar pronta
+      id: "news", rotulo: "News", pagina: "index.html", icone: ICONE_NEWS,
       sub: [
-        ["Grave Danger", "index.html#g-grave-danger"],
-        ["Heart of Destruction", "index.html#g-heart-of-destruction"],
-        ["Dream Courts", "index.html#g-dream-courts"],
-        ["Forgotten Knowledge", "index.html#g-forgotten-knowledge"],
-        ["Feaster of Souls", "index.html#g-feaster-of-souls"],
-        ["The Secret Library", "index.html#g-the-secret-library"],
-        ["20 Years a Cook", "index.html#g-20-years-a-cook"],
-        ["The First Dragon", "index.html#g-the-first-dragon"],
-        ["Warzones", "index.html#g-warzones"],
-        ["Mad Mage e Raging Mage", "index.html#g-mad-mage-e-raging-mage"],
-        ["Bosses Team", "index.html#g-bosses-team"],
-        ["Bosses Solo", "index.html#g-bosses-solo"],
-        ["Cooldown Longo", "index.html#g-cooldown-longo"],
-        ["Evento", "index.html#g-evento"],
-        ["Outros bosses do Bosstiary", "index.html#g-outros-bosses-do-bosstiary"]
+        ["Página inicial", "index.html"],
+        ["Modificações", "novidades.html"]
+      ]
+    },
+    {
+      id: "bosses", rotulo: "Bosstiary", pagina: "bosstiary.html", icone: "tema/collection/icone-bosses.png",
+      sub: [
+        ["Grave Danger", "bosstiary.html#g-grave-danger"],
+        ["Heart of Destruction", "bosstiary.html#g-heart-of-destruction"],
+        ["Dream Courts", "bosstiary.html#g-dream-courts"],
+        ["Forgotten Knowledge", "bosstiary.html#g-forgotten-knowledge"],
+        ["Feaster of Souls", "bosstiary.html#g-feaster-of-souls"],
+        ["The Secret Library", "bosstiary.html#g-the-secret-library"],
+        ["20 Years a Cook", "bosstiary.html#g-20-years-a-cook"],
+        ["The First Dragon", "bosstiary.html#g-the-first-dragon"],
+        ["Warzones", "bosstiary.html#g-warzones"],
+        ["Mad Mage e Raging Mage", "bosstiary.html#g-mad-mage-e-raging-mage"],
+        ["Bosses Team", "bosstiary.html#g-bosses-team"],
+        ["Bosses Solo", "bosstiary.html#g-bosses-solo"],
+        ["Cooldown Longo", "bosstiary.html#g-cooldown-longo"],
+        ["Evento", "bosstiary.html#g-evento"],
+        ["Outros bosses do Bosstiary", "bosstiary.html#g-outros-bosses-do-bosstiary"]
       ]
     },
     {
@@ -56,6 +66,8 @@
   function ler() { try { return JSON.parse(localStorage.getItem("menuAbertos2")); } catch (e) { return null; } }
   function guardar(v) { try { localStorage.setItem("menuAbertos2", JSON.stringify(v)); } catch (e) { /* sem armazenamento */ } }
 
+  function arquivo() { return location.pathname.split("/").pop() || "index.html"; }
+
   function render() {
     var el = document.getElementById("MenuItens");
     if (!el) return;
@@ -75,8 +87,9 @@
         "</div>" +
         '<div class="Submenu">' + m.sub.map(function (s) {
           // na própria página o link vira só "#âncora" (rola sem recarregar)
-          var href = mesma ? s[1].slice(s[1].indexOf("#")) : s[1];
-          return '<a class="Submenuitem" href="' + esc(href) + '">' +
+          var arq = s[1].split("#")[0], aqui = arq === arquivo();
+          var href = aqui && s[1].indexOf("#") !== -1 ? s[1].slice(s[1].indexOf("#")) : s[1];
+          return '<a class="Submenuitem' + (aqui && s[1].indexOf("#") === -1 ? " ativo" : "") + '" href="' + esc(href) + '">' +
             '<div class="LeftChain"></div><div class="ActiveSubmenuItemIcon"></div>' +
             '<div class="SubmenuitemLabel">' + esc(s[0]) + "</div>" +
             '<div class="RightChain"></div></a>';
@@ -104,7 +117,9 @@
     function marcar() {
       var h = location.hash;
       el.querySelectorAll(".Submenuitem").forEach(function (a) {
-        a.classList.toggle("ativo", !!h && a.getAttribute("href").slice(a.getAttribute("href").indexOf("#")) === h);
+        var hr = a.getAttribute("href");
+        if (hr.indexOf("#") === -1) return;                // link de página inteira: marcado no render
+        a.classList.toggle("ativo", !!h && hr.slice(hr.indexOf("#")) === h);
       });
     }
     window.addEventListener("hashchange", marcar);

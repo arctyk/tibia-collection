@@ -1,13 +1,14 @@
 # Tibia Collection
 
-Guia rápido offline de bosses de Tibia, com dados da [TibiaWiki BR](https://www.tibiawiki.com.br).
-Para abrir, dê duplo clique em `index.html`. Não precisa de servidor nem de internet.
+Painel para acompanhar as coleções do Tibia (Bosstiary, Bestiary, Outfits e Mounts), com dados da TibiaWiki e do TibiaPal.
+Para abrir, dê duplo clique em `index.html` (página inicial). Não precisa de servidor nem de internet.
 
 ## Arquivos
 
 | Arquivo | O que é |
 |---|---|
-| `index.html`, `style.css`, `app.js` | A página (HTML/CSS/JS puros) |
+| `index.html`, `novidades.html`, `news.js` | Seção News: página inicial e lista de modificações |
+| `bosstiary.html`, `style.css`, `app.js` | A página do Bosstiary (HTML/CSS/JS puros) |
 | `bosses.js` | Os dados: `window.BOSSES = [...]` |
 | `img/bosses/`, `img/itens/`, `img/criaturas/`, `img/icones/` | Sprites e ícones baixados pela coleta |
 | `fontes/martel.ttf` | Fonte dos títulos do tibia.com (do template "tibiacom" do MyAAC) |
