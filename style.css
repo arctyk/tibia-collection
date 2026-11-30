@@ -861,13 +861,14 @@ button.BigButton { padding: 0; line-height: normal; }
   background: var(--caption);
   border: 1px solid #faf0d7;
 }
-/* colunas: 1 Bosstiary, 2 Boss, 3 Dano, 4 Defesa, 5 Mecânica, 6 CD, 7 detalhes */
-.tabela-bosses th:nth-child(1) { width: 74px; }
-.tabela-bosses th:nth-child(2) { width: 21%; }
-.tabela-bosses th:nth-child(3) { width: 150px; }
-.tabela-bosses th:nth-child(4) { width: 82px; }
-.tabela-bosses th:nth-child(6) { width: 40px; text-align: center; }
-.tabela-bosses th:nth-child(7) { width: 34px; }
+/* colunas: 1 Bosstiary, 2 Boss, 3 Dano, 4 Mecânica, 5 CD, 6 detalhes */
+.tabela-bosses th:nth-child(1) { width: 66px; }
+.tabela-bosses th:nth-child(2) { width: 24%; }
+.tabela-bosses th:nth-child(3) { width: 176px; }
+.tabela-bosses th:nth-child(5) { width: 40px; text-align: center; }
+.tabela-bosses th:nth-child(6) { width: 34px; }
+.tabela-bosses td { overflow: hidden; }
+.tabela-bosses tr.det-linha > td { overflow: visible; }
 .TableContent.tabela-bosses tr.Odd > td { background-color: var(--odd); }
 .TableContent.tabela-bosses tr.Even > td { background-color: var(--even); }
 .tabela-bosses td { vertical-align: middle; }
@@ -879,7 +880,9 @@ button.BigButton { padding: 0; line-height: normal; }
 .boss-spr .sprite { width: 64px; height: 64px; max-width: none; max-height: none; }
 .boss-spr .spr-corte { overflow: hidden; flex: none; }
 .boss-spr .spr-corte .sprite { display: block; max-width: none; max-height: none; }
-.boss-nome { display: block; font-size: 9.5pt; color: #3a1a00; }
+.boss-nome { display: block; font-size: 9.5pt; color: #3a1a00; overflow-wrap: anywhere; }
+.boss-cel > div:last-child { min-width: 0; }
+.boss-local { overflow-wrap: anywhere; }
 .boss-tipo { margin-top: 2px; font-size: 7.5pt; font-weight: bold; color: #6a3aa8; white-space: nowrap; }
 .boss-tipo .icone { vertical-align: -3px; }
 .boss-local { margin-top: 1px; font-size: 7.5pt; color: #6a5440; }
@@ -1066,3 +1069,18 @@ button.BigButton { padding: 0; line-height: normal; }
 .kills-in:focus { outline: 1px solid #c08a2a; }
 .kills-tot { font-size: 8.5pt; color: #5a3a1a; }
 .kills-faltam { font-size: 7pt; color: #1d6a2c; font-weight: bold; min-height: 9px; }
+
+/* dano por vocação e defesa: quadradinhos a 1px, cada vocação numa linha só, alinhados à esquerda */
+.dv { gap: 4px; }
+.dv-voc { flex: 0 0 48px; }
+.dv-els { gap: 1px; flex-wrap: nowrap; white-space: nowrap; }
+.dv-els .el-mais { margin: 0 1px; line-height: 1; }
+.dv-els .el-lado { display: none; }
+.def-lista { gap: 1px; flex-wrap: nowrap; }
+.def-melee { gap: 2px; }
+.tabela-bosses td.col-dano, .tabela-bosses td.col-def { text-align: left; }
+
+/* dano por vocação: sigla curta (EK, MS, ED, RP); a linha do knight pode ter físico + 5 elementos */
+.tabela-bosses td.col-dano { padding-left: 4px; padding-right: 4px; }
+.dano-voc .dv-voc { flex: 0 0 20px; }
+.mec-cel .dv-voc { flex: 0 0 34px; }

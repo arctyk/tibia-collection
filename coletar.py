@@ -421,20 +421,65 @@ def dados_quest(pagina):
 
 # ---------- principal ----------
 
+def infobox_en(pagina):
+    """Infobox da criatura na wiki em inglês (tibia.fandom.com), ou {}."""
+    try:
+        d = json.loads(_get(API_FANDOM + "?" + urllib.parse.urlencode(
+            {"action": "parse", "page": pagina, "prop": "wikitext", "format": "json", "redirects": 1})))
+    except urllib.error.HTTPError:
+        return {}
+    w = (d.get("parse") or {}).get("wikitext", {}).get("*", "")
+    i = w.find("{{Infobox Creature")
+    return infobox(w[i:]) if i >= 0 else {}
+
+
+def sprite_en(pagina, pasta, forcar):
+    """Sprite da criatura pela wiki em inglês (convertido para GIF quando a CDN entrega WebP)."""
+    for ext in (".gif", ".png"):
+        url = url_fandom(pagina + ext)
+        if not url:
+            continue
+        destino = os.path.join(pasta, slug(pagina) + ext)
+        try:
+            baixar(url, destino, forcar)
+        except urllib.error.HTTPError:
+            return None
+        try:
+            from PIL import Image, ImageSequence
+            im = Image.open(destino)
+            if im.format == "WEBP":
+                quadros = [q.convert("RGBA") for q in ImageSequence.Iterator(im)]
+                durs = [q.info.get("duration", 100) for q in ImageSequence.Iterator(Image.open(destino))]
+                quadros[0].save(destino, format="GIF", save_all=True, append_images=quadros[1:], duration=durs, loop=0, disposal=2)
+        except ImportError:
+            pass
+        return os.path.relpath(destino, BASE).replace("\\", "/")
+    return None
+
+
 def coletar_fase(fase, forcar, baixadas, pend):
     """Fase: busca HP, resistências e sprite na wiki BR; aplica correções manuais ("elementosAjuste",
     "hpAjuste"); calcula o melhor ataque de cada vocação contra ela."""
     pagina = fase.get("pagina") or fase["nome"]
     d = api(action="parse", page=pagina, prop="wikitext", redirects=1)
     box = infobox(d["parse"]["wikitext"]) if "parse" in d else {}
-    if not box:
+    # wiki em inglês: completa o que a BR não tem e vale quando o valor dela é confirmado (sem "?")
+    en = infobox_en(fase.get("paginaEN") or pagina)
+    if not box and not en:
         pend.append("fase não encontrada na wiki: " + pagina)
     hp = re.sub(r"<[^>]+>", "", box.get("hp", "") or "").strip()
-    fase["hp"] = fase.get("hpAjuste") or (hp if hp and hp not in ("?", "0") else None)
+    hp_en = re.sub(r"[^\d]", "", en.get("hp", "") or "")
+    fase["hp"] = fase.get("hpAjuste") or (hp if hp and hp not in ("?", "0") else None) or hp_en or None
     fase["elementos"] = {chave: ((box.get(campo) or "").strip() or None) for campo, chave in ELEMENTOS}
+    for campo, chave in ELEMENTOS:
+        v = (en.get(campo.replace("healDmgMod", "healMod")) or "").strip()
+        if v and re.fullmatch(r"-?\d+%", v):
+            fase["elementos"][chave] = v
+        elif v and not fase["elementos"].get(chave):
+            fase["elementos"][chave] = re.sub(r"[^\d%-]", "", v) or None
     fase["elementos"].update(fase.get("elementosAjuste") or {})
     spr = resolver_sprites({"f": pagina}, DIR_CRIATURAS, forcar, baixadas)
-    fase["sprite"] = spr.get("f")
+    fase["sprite"] = spr.get("f") or sprite_en(fase.get("paginaEN") or pagina, DIR_CRIATURAS, forcar)
     if not fase["sprite"]:
         pend.append("sprite da fase não encontrado: " + pagina)
     # melhores ataques: as 2 primeiras magias da rotação de cada vocação contra esta fase

@@ -152,6 +152,7 @@
   // ---------- tabela ----------
   function textoCooldown(h) {
     if (h == null) return '<span class="sem-dano" title="A TibiaWiki não informa o cooldown deste boss">—</span>';
+    if (h < 1) return "<b>" + Math.round(h * 60) + "m</b>";
     if (h < 24) return "<b>" + h + "h</b>";
     var d = Math.floor(h / 24), r = h % 24;
     return "<b>" + d + "d" + (r ? " " + r + "h" : "") + "</b>";
@@ -164,6 +165,48 @@
     return '<span class="el-ic el-' + el + '" title="' + esc(rotulo) + '">' + icone(el, rotulo) + "</span>";
   }
 
+  // Knight: sempre físico + o(s) elemento(s) de arma que o boss mais toma (todos os empatados no maior valor)
+  var ARMA_KNIGHT = ["fogo", "gelo", "terra", "energia", "morte"];
+  function knightElementos(el) {
+    var v = {};
+    ARMA_KNIGHT.forEach(function (e) { var n = parseInt(String((el || {})[e] == null ? "100" : el[e]), 10); v[e] = isNaN(n) ? 100 : n; });
+    var max = Math.max.apply(null, ARMA_KNIGHT.map(function (e) { return v[e]; }));
+    return max > 0 ? ARMA_KNIGHT.filter(function (e) { return v[e] === max; }) : [];
+  }
+  function resistencias(b) { return Object.assign({}, b.elementos || {}, (b.rotacaoAjustes || {}).elementos || {}); }
+  function linhaKnight(el) {
+    var els = knightElementos(el);
+    return '<div class="dv"><span class="dv-voc" title="Knight">EK</span><span class="dv-els">' + icoElemento("fisico") +
+      (els.length ? '<span class="el-mais">+</span>' + els.map(function (e) { return icoElemento(e); }).join('<span class="el-lado"></span>') : "") +
+      "</span></div>";
+  }
+
+  // Sorcerer e druid: death (SD) + os elementos da vocação; mostra todos os empatados no maior valor,
+  // sempre com a death primeiro. Se um elemento toma mais que death, só ele aparece.
+  var MAGO = { sorcerer: ["energia", "fogo"], druid: ["gelo", "terra"] };
+  function magoElementos(el, voc, aj) {
+    aj = aj || {};
+    if (aj.ataque && aj.ataque[voc]) return aj.ataque[voc];          // escolha manual
+    var cands = (aj.semMorte ? [] : ["morte"]).concat(MAGO[voc].filter(function (e) {
+      return !((e === "terra" && aj.semTerra) || (e === "energia" && aj.semEnergia));
+    }));
+    var v = {};
+    cands.forEach(function (e) { var n = parseInt(String((el || {})[e] == null ? "100" : el[e]), 10); v[e] = isNaN(n) ? 100 : n; });
+    var max = Math.max.apply(null, cands.map(function (e) { return v[e]; }));
+    return max > 0 ? cands.filter(function (e) { return v[e] === max; }) : [];
+  }
+  function icosMago(els, voc) {
+    // SD separada; entre as magias do druid vai "+" (alterna as duas ondas), no sorcerer ficam lado a lado
+    var html = "";
+    els.forEach(function (e, i) {
+      if (i > 0) html += (voc === "druid" && els[i - 1] !== "morte") ? '<span class="el-mais">+</span>' : "";
+      html += icoElemento(e, true);
+    });
+    return html;
+  }
+
+  var SIGLA = { knight: "EK", sorcerer: "MS", druid: "ED", paladin: "RP", monk: "EM" };
+  function rotuloVoc(v) { return '<span class="dv-voc" title="' + v[1] + '">' + (SIGLA[v[0]] || v[1]) + "</span>"; }
   function celulaDano(b) {
     var a = b.ataque || {};
     var sd = { sorcerer: 1, druid: 1, paladin: 1 };       // death de quem usa runa = SD
@@ -174,12 +217,18 @@
       var d = a[v] || {};
       return PADRAO[v] === (d.elementos || []).join(",") + "|" + (d.alternativas || []).join(",");
     }
-    return '<div class="dano-voc">' + VOCACOES.filter(function (v) { return v[0] !== "monk" && (!(v[0] in PADRAO) || !padrao(v[0])); }).map(function (v) {
+    return '<div class="dano-voc">' + linhaKnight(resistencias(b)) +
+      VOCACOES.filter(function (v) { return v[0] !== "monk" && v[0] !== "knight" && (!(v[0] in PADRAO) || !padrao(v[0])); }).map(function (v) {
       var d = a[v[0]] || {};
       var els = d.elementos || [];
+      if (MAGO[v[0]]) {
+        var m = magoElementos(resistencias(b), v[0], b.rotacaoAjustes);
+        return '<div class="dv">' + rotuloVoc(v) + '<span class="dv-els">' +
+          (m.length ? icosMago(m, v[0]) : '<span class="sem-dano">sem dano</span>') + "</span></div>";
+      }
       var alt = (d.alternativas || []).length
         ? '<span class="el-ou">ou</span>' + d.alternativas.map(function (e) { return icoElemento(e); }).join("") : "";
-      return '<div class="dv"><span class="dv-voc">' + v[1] + '</span><span class="dv-els">' +
+      return '<div class="dv">' + rotuloVoc(v) + '<span class="dv-els">' +
         // druid alterna as duas ondas (gelo + terra); o sorcerer usa uma postura elemental por vez,
         // então os dois elementos ficam só lado a lado, sem "+"
         (els.length ? els.map(function (e) { return icoElemento(e, sd[v[0]]); })
@@ -249,20 +298,19 @@
         '<div><b class="boss-nome">' + esc(b.nome) + "</b>" + tipo +
         (b.local ? '<div class="boss-local">' + esc(b.local) + "</div>" : "") + "</div></div></td>" +
       '<td class="col-dano">' + celulaDano(b) + "</td>" +
-      '<td class="col-def">' + celulaDefesa(b) + "</td>" +
       '<td class="col-resumo">' + celulaMecanica(b, ex) + "</td>" +
       '<td class="col-cd">' + textoCooldown(ex.cooldown) + "</td>" +
       '<td class="col-det"><button type="button" class="botao-sec bt-detalhes" aria-expanded="false" ' +
         'title="Ver detalhes" aria-label="Detalhes de ' + esc(b.nome) + '"><span class="seta-bt aberta"></span></button></td>' +
       "</tr>" +
-      '<tr class="det-linha" hidden><td colspan="7"><div class="det-corpo"></div></td></tr>';
+      '<tr class="det-linha" hidden><td colspan="6"><div class="det-corpo"></div></td></tr>';
   }
 
   function tabelaBosses(lista) {
     return '<div class="TableContainer"><div class="Table1"><div class="InnerTableContainer"><div class="TableContentContainer">' +
       '<table class="TableContent tabela-bosses"><thead><tr>' +
         '<th class="col-bt" title="Marque o nível do Bosstiary: P = Prowess, E = Expertise, M = Mastery (fica salvo neste navegador)">Bosstiary</th>' +
-        "<th>Boss</th><th>Dano por vocação</th><th>Defesa</th><th>Mecânica</th>" +
+        "<th>Boss</th><th>Dano por vocação</th><th>Mecânica</th>" +
         '<th class="col-cd" title="Cooldown (tempo de espera para matar de novo)">CD</th><th></th>' +
       "</tr></thead><tbody>" +
       lista.map(function (x, n) { return linhaBoss(x.b, x.i, n); }).join("") +
@@ -554,7 +602,8 @@
     if (!fases.length) return "";
     var linhas = fases.map(function (f) {
       var ataques = VOCACOES.map(function (v) {
-        var els = (f.elemento && f.elemento[v[0]]) || [];
+        var els = v[0] === "knight" ? ["fisico"].concat(knightElementos(f.elementos))
+          : MAGO[v[0]] ? magoElementos(f.elementos, v[0], f.rotacaoAjustes) : (f.elemento && f.elemento[v[0]]) || [];
         return '<div class="fase-voc"><span class="fase-voc-nome">' + v[1] + "</span>" +
           '<div class="el-linha">' + (els.length ? els.map(function (e) { return chipElemento(e, v[0] !== "knight" && v[0] !== "monk"); }).join(" ") : '<span class="sem-dano">sem dano</span>') + "</div></div>";
       }).join("");

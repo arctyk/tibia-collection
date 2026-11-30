@@ -22601,6 +22601,106 @@ window.BOSSES = [
       "Depois de matar, use uma Spoon ou um Secret Agent Tool no corpo para recuperar toda a vida e mana."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Cheeky Sugar Cube",
+        "peso": 0.5,
+        "dica": "Em 3/4, 1/2 e 1/4 da vida nascem 5 summons e você fica Powerless (só auto-ataque). Mate os 5 em 15 s ou o efeito dura 1 min e ele cura. ~47 Fire Bombs enchendo a sala matam todos.",
+        "hp": "28",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "80%",
+          "fogo": "110%",
+          "morte": "100%",
+          "energia": "110%",
+          "sagrado": "100%",
+          "gelo": "95%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/cheeky-sugar-cube.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Sudden Death Rune",
+              "palavras": "adori gran mort",
+              "icone": "img/magias/sudden-death-rune.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo"
+          ],
+          "druid": [
+            "morte"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Sugar_Daddy",
     "pendencias": [],
     "recorte": [
@@ -23047,6 +23147,109 @@ window.BOSSES = [
       "Depois da luta, saia pelo sul: na sala do familiar, use na porta selada o item da sua vocação (só na quest)."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Crusader Guardian",
+        "peso": 0.5,
+        "dica": "Aparece na luta contra o Sir Leonard.",
+        "hp": "3400",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/crusader-guardian.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Sir_Leonard",
     "pendencias": [
       "quest sem level recomendado na wiki"
@@ -23779,6 +23982,105 @@ window.BOSSES = [
       "Imune a terra; resiste a fogo (50%). Dizziness Bomb deixa lento."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Stone Devourer",
+        "peso": 0,
+        "dica": "Ele é um Stone Devourer gigante; trape num canto e use SD.",
+        "hp": "4200",
+        "elementos": {
+          "fisico": "90%",
+          "terra": "0%",
+          "fogo": "95%",
+          "morte": "70%",
+          "energia": "70%",
+          "sagrado": "70%",
+          "gelo": "70%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/stone-devourer.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Ethereal Barrage",
+              "palavras": "exori dir moe",
+              "icone": "img/magias/ethereal-barrage.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Flame Strike",
+              "palavras": "exori max flam",
+              "icone": "img/magias/ultimate-flame-strike.gif"
+            },
+            {
+              "magia": "Strong Flame Strike",
+              "palavras": "exori gran flam",
+              "icone": "img/magias/strong-flame-strike.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "fogo"
+          ],
+          "druid": [
+            "gelo",
+            "morte"
+          ],
+          "paladin": [
+            "fisico"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Deathstrike",
     "pendencias": [],
     "recorte": [
@@ -25003,6 +25305,237 @@ window.BOSSES = [
       "Gêiseres e Aggressive Lava pela sala: proteção de fogo para todos; blockers com proteção de life drain."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "The Hungry Baron from Below",
+        "peso": 0,
+        "dica": "A cada 15 s ele fica faminto e imune; uma Organic Matter aparece.",
+        "hp": "∞",
+        "elementos": {
+          "fisico": "0%",
+          "terra": "0%",
+          "fogo": "0%",
+          "morte": "0%",
+          "energia": "0%",
+          "sagrado": "0%",
+          "gelo": "0%",
+          "cura": "0%"
+        },
+        "sprite": "img/criaturas/the-hungry-baron-from-below.gif",
+        "ataques": {
+          "knight": [],
+          "paladin": [],
+          "sorcerer": [],
+          "druid": [],
+          "monk": []
+        },
+        "elemento": {
+          "sorcerer": [],
+          "druid": [],
+          "paladin": [],
+          "knight": [],
+          "monk": []
+        }
+      },
+      {
+        "nome": "Organic Matter",
+        "peso": 0.5,
+        "dica": "10 s para matar, senão ele a come e recupera metade da vida.",
+        "hp": "33500",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "0%",
+          "fogo": "0%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/organic-matter.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Aggressive Matter",
+        "peso": 0.5,
+        "dica": "4 nascem após a Organic Matter morrer: dano alto, mate rápido.",
+        "hp": "3000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "0%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "65%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/aggressive-matter.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Flame Strike",
+              "palavras": "exori max flam",
+              "icone": "img/magias/ultimate-flame-strike.gif"
+            },
+            {
+              "magia": "Great Death Beam",
+              "palavras": "exevo max mort",
+              "icone": "img/magias/great-death-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/The_Baron_from_Below",
     "pendencias": [],
     "recorte": [
@@ -25583,6 +26116,107 @@ window.BOSSES = [
       "Fogo cura o boss: não use fogo."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Snail Slime",
+        "peso": 0,
+        "dica": "Invocada quando ele toma dano; ao morrer explode 1.730 de fogo (que cura o boss). Cerque-o a 3 sqm para não invocar.",
+        "hp": "5000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "0%",
+          "fogo": "0%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/snail-slime.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/The_Count_Of_The_Core",
     "pendencias": [
       "HP não informado (ou incerto) na wiki: 50000?"
@@ -26144,6 +26778,237 @@ window.BOSSES = [
       "Quando ele volta ao normal, foque tudo nele. Fogo cura: não use fogo."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "The Fire Empowered Duke",
+        "peso": 0,
+        "dica": "A cada 20 s fica imune e bate muito mais forte se atacado: parem de bater nele.",
+        "hp": "∞",
+        "elementos": {
+          "fisico": "0%",
+          "terra": "0%",
+          "fogo": "0%",
+          "morte": "0%",
+          "energia": "0%",
+          "sagrado": "0%",
+          "gelo": "0%",
+          "cura": "0%"
+        },
+        "sprite": "img/criaturas/the-fire-empowered-duke.gif",
+        "ataques": {
+          "knight": [],
+          "paladin": [],
+          "sorcerer": [],
+          "druid": [],
+          "monk": []
+        },
+        "elemento": {
+          "sorcerer": [],
+          "druid": [],
+          "paladin": [],
+          "knight": [],
+          "monk": []
+        }
+      },
+      {
+        "nome": "Fiery Heart",
+        "peso": 0.5,
+        "dica": "5 corações aparecem: mate rápido, senão viram Fiery Bloods.",
+        "hp": null,
+        "elementos": {
+          "fisico": null,
+          "terra": null,
+          "fogo": null,
+          "morte": null,
+          "energia": null,
+          "sagrado": null,
+          "gelo": null,
+          "cura": null
+        },
+        "sprite": "img/criaturas/fiery-heart.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Fiery Blood",
+        "peso": 0.5,
+        "dica": "Andam pela sala atacando os atiradores.",
+        "hp": "25000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "0%",
+          "morte": "0%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "125%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/fiery-blood.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia"
+          ],
+          "druid": [
+            "gelo"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/The_Duke_Of_The_Depths",
     "pendencias": [],
     "recorte": [
@@ -26937,6 +27802,109 @@ window.BOSSES = [
       "Imune a death."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Fleeting Thought",
+        "peso": 0,
+        "dica": "Quando surge um Mental Nexus, o boss fica invulnerável: leve um ou os dois Fleeting Thoughts para perto do Nexus para destruí-lo, sem ser atingido pela magia do Nexus (ela o cura). Repita 2 vezes.",
+        "hp": "5500",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/fleeting-thought.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/The_Brainstealer",
     "pendencias": [
       "quest não encontrada na wiki: Too Hot to Handle Quest"
@@ -32128,6 +33096,202 @@ window.BOSSES = [
       "Fraca a terra (130%); resiste a holy (65%) e físico (80%)."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Shadow Tentacle",
+        "peso": 0.5,
+        "dica": "Começo da luta: mate os tentáculos. Depois disso ela passa a invocar Shadow Fiends.",
+        "hp": "120000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "0%",
+          "fogo": "50%",
+          "morte": "0%",
+          "energia": "85%",
+          "sagrado": "110%",
+          "gelo": "50%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/shadow-tentacle.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia"
+          ],
+          "druid": [
+            "gelo"
+          ],
+          "paladin": [
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Shadow Fiend",
+        "peso": 0.5,
+        "dica": "Batem pouco mas paralisam: GFB e waves enquanto foca na Lady.",
+        "hp": "3200",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "120%",
+          "morte": "100%",
+          "energia": "110%",
+          "sagrado": "100%",
+          "gelo": "59%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/shadow-fiend.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Terra Strike",
+              "palavras": "exori max tera",
+              "icone": "img/magias/ultimate-terra-strike.gif"
+            },
+            {
+              "magia": "Sudden Death Rune",
+              "palavras": "adori gran mort",
+              "icone": "img/magias/sudden-death-rune.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "fogo"
+          ],
+          "druid": [
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Lady_Tenebris",
     "pendencias": [
       "raridade de loot não disponível na wiki"
@@ -32663,6 +33827,207 @@ window.BOSSES = [
       "Libera os imbuements Powerful de energia. É irmão do Mad Mage."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Lloyd",
+        "peso": 1,
+        "dica": "Mate-o 5 vezes: a cada 'morte' ele cura tudo e vai para o centro dos prismas. Corrente de energia em quem está perto de outro jogador: fiquem separados.",
+        "hp": "65000",
+        "elementos": {
+          "fisico": "90%",
+          "terra": "95%",
+          "fogo": "95%",
+          "morte": "40%",
+          "energia": "100%",
+          "sagrado": "90%",
+          "gelo": "85%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/lloyd.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Terra Strike",
+              "palavras": "exori max tera",
+              "icone": "img/magias/ultimate-terra-strike.gif"
+            },
+            {
+              "magia": "Terra Wave",
+              "palavras": "exevo tera hur",
+              "icone": "img/magias/terra-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia"
+          ],
+          "druid": [
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Cosmic Energy Prism A",
+        "paginaEN": "Cosmic Energy Prism",
+        "peso": 0.5,
+        "dica": "4 prismas parados (A a D). Depois de cada 'morte' do Lloyd, destrua um prisma. Limite de 10 minutos.",
+        "hp": "1000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/cosmic-energy-prism-a.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Lloyd",
     "pendencias": [],
     "recorte": [
@@ -33198,6 +34563,530 @@ window.BOSSES = [
       "Libera Powerful Snake Skin, Venom, Slash, Chop e Bash."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Mounted Thorn Knight",
+        "peso": 1,
+        "dica": "Fase 1: o Thorn Knight montado, invocando Thorn Minions. Fogo funciona; death CURA 10x o dano (nada de SD).",
+        "hp": "90000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "0%",
+          "fogo": "100%",
+          "morte": "-1000%",
+          "energia": "50%",
+          "sagrado": "100%",
+          "gelo": "55%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/mounted-thorn-knight.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Flame Strike",
+              "palavras": "exori max flam",
+              "icone": "img/magias/ultimate-flame-strike.gif"
+            },
+            {
+              "magia": "Strong Flame Strike",
+              "palavras": "exori gran flam",
+              "icone": "img/magias/strong-flame-strike.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "fogo"
+          ],
+          "druid": [
+            "gelo"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Thorn Steed",
+        "peso": 0.5,
+        "dica": "Fase 2: a montaria. Mate o Thorn Steed primeiro.",
+        "hp": "90000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "0%",
+          "fogo": "100%",
+          "morte": "-1000%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/thorn-steed.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo"
+          ],
+          "druid": [
+            "gelo"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "The Shielded Thorn Knight",
+        "peso": 1,
+        "dica": "Fase 2: o cavaleiro com escudo, junto do Thorn Steed. Death cura 10x.",
+        "hp": "∞",
+        "elementos": {
+          "fisico": "0%",
+          "terra": "0%",
+          "fogo": "0%",
+          "morte": "0%",
+          "energia": "0%",
+          "sagrado": "0%",
+          "gelo": "0%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/the-shielded-thorn-knight.gif",
+        "ataques": {
+          "knight": [],
+          "paladin": [],
+          "sorcerer": [],
+          "druid": [],
+          "monk": []
+        },
+        "elemento": {
+          "sorcerer": [],
+          "druid": [],
+          "paladin": [],
+          "knight": [],
+          "monk": []
+        }
+      },
+      {
+        "nome": "The Enraged Thorn Knight",
+        "peso": 1,
+        "dica": "Fase 3: forma final. Use fogo; death cura 10x o dano.",
+        "hp": "90000",
+        "elementos": {
+          "fisico": "84%",
+          "terra": "0%",
+          "fogo": "79%",
+          "morte": "-1000%",
+          "energia": "79%",
+          "sagrado": "93%",
+          "gelo": "41%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/the-enraged-thorn-knight.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo"
+          ],
+          "druid": [
+            "gelo"
+          ],
+          "paladin": [
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Possessed Tree",
+        "peso": 0,
+        "dica": "8 árvores na sala. Mortas viram Unbound Blightwalker/Defiler/Demon Outcast/Demon; matar uma a uma faz o Thorn Knight tomar mais dano (ou fique ao sul e evite-as).",
+        "hp": "2500",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/possessed-tree.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Thorn Minion",
+        "peso": 0.5,
+        "dica": "Invocados na fase 1 (até 4).",
+        "hp": "3600",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "0%",
+          "fogo": "110%",
+          "morte": "90%",
+          "energia": "90%",
+          "sagrado": "100%",
+          "gelo": "90%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/thorn-minion.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Flame Strike",
+              "palavras": "exori max flam",
+              "icone": "img/magias/ultimate-flame-strike.gif"
+            },
+            {
+              "magia": "Strong Flame Strike",
+              "palavras": "exori gran flam",
+              "icone": "img/magias/strong-flame-strike.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "fogo"
+          ],
+          "druid": [
+            "gelo",
+            "morte"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/The_Enraged_Thorn_Knight",
     "pendencias": [],
     "recorte": [
@@ -33763,6 +35652,431 @@ window.BOSSES = [
       "Embaixo enfrenta-se a Soul of Dragonking Zyrtarch. Imune a fogo."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Dragonking Zyrtarch",
+        "peso": 0,
+        "dica": "Forma imortal na sala de cima. O knight segura no centro, longe dos Soulcatchers (eles o curam).",
+        "hp": "∞",
+        "elementos": {
+          "fisico": "0%",
+          "terra": "0%",
+          "fogo": "0%",
+          "morte": "0%",
+          "energia": "0%",
+          "sagrado": "0%",
+          "gelo": "0%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/dragonking-zyrtarch.gif",
+        "ataques": {
+          "knight": [],
+          "paladin": [],
+          "sorcerer": [],
+          "druid": [],
+          "monk": []
+        },
+        "elemento": {
+          "sorcerer": [],
+          "druid": [],
+          "paladin": [],
+          "knight": [],
+          "monk": []
+        }
+      },
+      {
+        "nome": "Soulcatcher",
+        "peso": 0.5,
+        "dica": "4 objetos parados. Use dano contínuo (Soulfire Rune ~50x, Inflict Wound, Curse, Electrify, Envenom, Ignite) para gerar Corrupted Souls.",
+        "hp": "∞",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "130%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/soulcatcher.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Terra Strike",
+              "palavras": "exori max tera",
+              "icone": "img/magias/ultimate-terra-strike.gif"
+            },
+            {
+              "magia": "Terra Wave",
+              "palavras": "exevo tera hur",
+              "icone": "img/magias/terra-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Corrupted Soul",
+        "peso": 0.5,
+        "dica": "Mate as 3 no mesmo sqm para criar o vortex (verde, roxo, vermelho). No vermelho o time desce e o knight leva o boss por ele.",
+        "hp": "1100",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "0%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "40%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/corrupted-soul.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Terra Strike",
+              "palavras": "exori max tera",
+              "icone": "img/magias/ultimate-terra-strike.gif"
+            },
+            {
+              "magia": "Terra Wave",
+              "palavras": "exevo tera hur",
+              "icone": "img/magias/terra-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo"
+          ],
+          "druid": [
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Soul of Dragonking Zyrtarch",
+        "peso": 1,
+        "dica": "Forma mortal na sala de baixo: 30 s para bater (SD), depois todos voltam para cima. Limite de 17 minutos.",
+        "hp": "60000+?",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "0%",
+          "fogo": "0%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/soul-of-dragonking-zyrtarch.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Dragon Wrath",
+        "peso": 0,
+        "dica": "2 na sala de baixo. Fire/Energy Bombs longe do centro criam uma área segura para os atiradores.",
+        "hp": "7800",
+        "elementos": {
+          "fisico": "110%",
+          "terra": "0%",
+          "fogo": "90%",
+          "morte": "0%",
+          "energia": "110%",
+          "sagrado": "115%",
+          "gelo": "50%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/dragon-wrath.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia"
+          ],
+          "druid": [
+            "gelo"
+          ],
+          "paladin": [
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Soul_of_Dragonking_Zyrtarch",
     "pendencias": [
       "HP não informado (ou incerto) na wiki: 60000+?",
@@ -34311,6 +36625,506 @@ window.BOSSES = [
       "Gelo cura o boss. Death é o melhor elemento (130%); físico quase não entra (30%)."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Solid Frozen Horror",
+        "peso": 0,
+        "dica": "Forma imortal. O blocker segura ela longe do ovo (a área dela cancela Magic Wall e solta Ice Wave).",
+        "hp": null,
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/solid-frozen-horror.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Dragon Egg",
+        "peso": 0,
+        "dica": "Cure o ovo com FOGO (GFB, Flame Strike) até a vida cheia; gelo tira vida dele. Cheio, o boss vira Melting por 20 s.",
+        "hp": null,
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "-90%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/dragon-egg.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Icicle (Creature)",
+        "peso": 0,
+        "dica": "2 torres ao lado do ovo que batem gelo nele: Magic Wall na frente de cada uma.",
+        "hp": null,
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/icicle-creature.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Frozen Minion",
+        "peso": 0.5,
+        "dica": "O gelo deles cura o boss e machuca o ovo: um paladin segura/leva os minions. Renascem logo.",
+        "hp": "3725",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "0%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/frozen-minion.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Terra Strike",
+              "palavras": "exori max tera",
+              "icone": "img/magias/ultimate-terra-strike.gif"
+            },
+            {
+              "magia": "Sudden Death Rune",
+              "palavras": "adori gran mort",
+              "icone": "img/magias/sudden-death-rune.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Melting Frozen Horror",
+        "peso": 1,
+        "dica": "Forma vulnerável por 20 s: SD nela. Depois volta a Solid e é preciso aquecer o ovo de novo.",
+        "hp": "70000",
+        "elementos": {
+          "fisico": "30%",
+          "terra": "100%",
+          "fogo": "115%",
+          "morte": "130%",
+          "energia": "105%",
+          "sagrado": "100%",
+          "gelo": "-100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/melting-frozen-horror.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Death Beam",
+              "palavras": "exevo max mort",
+              "icone": "img/magias/great-death-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Terra Strike",
+              "palavras": "exori max tera",
+              "icone": "img/magias/ultimate-terra-strike.gif"
+            },
+            {
+              "magia": "Sudden Death Rune",
+              "palavras": "adori gran mort",
+              "icone": "img/magias/sudden-death-rune.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "morte"
+          ],
+          "druid": [
+            "morte"
+          ],
+          "paladin": [
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Melting_Frozen_Horror",
     "pendencias": [],
     "recorte": [
@@ -34854,6 +37668,429 @@ window.BOSSES = [
       "Proteção física e de fogo para os blockers."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "The Time Guardian",
+        "peso": 1,
+        "dica": "Forma normal: forte contra todos os elementos. Dano FÍSICO (mages: Explosion Rune).",
+        "hp": "290000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "20%",
+          "fogo": "20%",
+          "morte": "100%",
+          "energia": "20%",
+          "sagrado": "30%",
+          "gelo": "30%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/the-time-guardian.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Ethereal Barrage",
+              "palavras": "exori dir moe",
+              "icone": "img/magias/ethereal-barrage.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Great Death Beam",
+              "palavras": "exevo max mort",
+              "icone": "img/magias/great-death-beam.gif"
+            },
+            {
+              "magia": "Sudden Death Rune",
+              "palavras": "adori gran mort",
+              "icone": "img/magias/sudden-death-rune.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Sudden Death Rune",
+              "palavras": "adori gran mort",
+              "icone": "img/magias/sudden-death-rune.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "morte"
+          ],
+          "druid": [
+            "morte"
+          ],
+          "paladin": [
+            "fisico"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "The Freezing Time Guardian",
+        "peso": 1,
+        "dica": "Fraca a FOGO e curada por gelo. Com dano suficiente invoca Lost Time (use o corpo dela num Time Waster). Não bate gelo nesta forma.",
+        "hp": "290000",
+        "elementos": {
+          "fisico": "30%",
+          "terra": "30%",
+          "fogo": "130%",
+          "morte": "30%",
+          "energia": "30%",
+          "sagrado": "30%",
+          "gelo": "30%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/the-freezing-time-guardian.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Flame Strike",
+              "palavras": "exori max flam",
+              "icone": "img/magias/ultimate-flame-strike.gif"
+            },
+            {
+              "magia": "Strong Flame Strike",
+              "palavras": "exori gran flam",
+              "icone": "img/magias/strong-flame-strike.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "fogo"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "The Blazing Time Guardian",
+        "peso": 1,
+        "dica": "Fraca a GELO e curada por fogo. Conforme o dano, invoca Time Wasters (imortais e fortes): pule esta forma se acumularem.",
+        "hp": "290000",
+        "elementos": {
+          "fisico": "30%",
+          "terra": "30%",
+          "fogo": "30%",
+          "morte": "30%",
+          "energia": "30%",
+          "sagrado": "30%",
+          "gelo": "130%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/the-blazing-time-guardian.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Lost Time",
+        "peso": 0.5,
+        "dica": "Mate e use o corpo num Time Waster vivo para se livrar dele.",
+        "hp": "4000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/lost-time.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Time Waster",
+        "peso": 0,
+        "dica": "Imortal; só some com o corpo de um Lost Time.",
+        "hp": "∞",
+        "elementos": {
+          "fisico": "0%",
+          "terra": "0%",
+          "fogo": "0%",
+          "morte": "0%",
+          "energia": "0%",
+          "sagrado": "0%",
+          "gelo": "0%",
+          "cura": "0%"
+        },
+        "sprite": "img/criaturas/time-waster.gif",
+        "ataques": {
+          "knight": [],
+          "paladin": [],
+          "sorcerer": [],
+          "druid": [],
+          "monk": []
+        },
+        "elemento": {
+          "sorcerer": [],
+          "druid": [],
+          "paladin": [],
+          "knight": [],
+          "monk": []
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/The_Time_Guardian",
     "pendencias": [],
     "recorte": [
@@ -35478,6 +38715,632 @@ window.BOSSES = [
       "Todos são fortes contra físico."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Bound Astral Power",
+        "peso": 0.5,
+        "dica": "4 salas: deixe cada Power em vida vermelha com 1 jogador, vá para a próxima e só mate a anterior quando a seguinte chegar a ~40%. A última morre direto.",
+        "hp": "70000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "60%",
+          "fogo": "60%",
+          "morte": "65%",
+          "energia": "70%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/bound-astral-power.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia"
+          ],
+          "druid": [
+            "gelo"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "The Astral Source",
+        "peso": 0.5,
+        "dica": "Depois dos Powers, bata na Source (cuidado com a Drown Wave física). Em vida preta vira Distorted e tira o escudo do Glyph.",
+        "hp": "95000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "80%",
+          "fogo": "85%",
+          "morte": "75%",
+          "energia": "105%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/the-astral-source.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia"
+          ],
+          "druid": [
+            "gelo"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "The Distorted Astral Source",
+        "peso": 0.5,
+        "dica": "Continue batendo nela junto do Glyph para ela não curar.",
+        "hp": null,
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "0%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/the-distorted-astral-source.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Flame Strike",
+              "palavras": "exori max flam",
+              "icone": "img/magias/ultimate-flame-strike.gif"
+            },
+            {
+              "magia": "Great Death Beam",
+              "palavras": "exevo max mort",
+              "icone": "img/magias/great-death-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "A Shielded Astral Glyph",
+        "peso": 0,
+        "dica": "Imune enquanto a Source tem poder.",
+        "hp": "--",
+        "elementos": {
+          "fisico": "0%",
+          "terra": "0%",
+          "fogo": "0%",
+          "morte": "0%",
+          "energia": "0%",
+          "sagrado": "0%",
+          "gelo": "0%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/a-shielded-astral-glyph.gif",
+        "ataques": {
+          "knight": [],
+          "paladin": [],
+          "sorcerer": [],
+          "druid": [],
+          "monk": []
+        },
+        "elemento": {
+          "sorcerer": [],
+          "druid": [],
+          "paladin": [],
+          "knight": [],
+          "monk": []
+        }
+      },
+      {
+        "nome": "An Astral Glyph",
+        "peso": 0.5,
+        "dica": "Sem escudo: mate-o (normalmente no 2º ciclo dos Powers) para o Last Lore Keeper aparecer.",
+        "hp": "300000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "0%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/an-astral-glyph.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Flame Strike",
+              "palavras": "exori max flam",
+              "icone": "img/magias/ultimate-flame-strike.gif"
+            },
+            {
+              "magia": "Great Death Beam",
+              "palavras": "exevo max mort",
+              "icone": "img/magias/great-death-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Animated Sword",
+        "peso": 0.5,
+        "dica": "Muitas espadas na fase final: os mais fracos perto das paredes; mages limpam com UE.",
+        "hp": "7500",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "90%",
+          "morte": "50%",
+          "energia": "10%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/animated-sword.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Flame Strike",
+              "palavras": "exori max flam",
+              "icone": "img/magias/ultimate-flame-strike.gif"
+            },
+            {
+              "magia": "Strong Flame Strike",
+              "palavras": "exori gran flam",
+              "icone": "img/magias/strong-flame-strike.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "fogo"
+          ],
+          "druid": [
+            "gelo",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "The Last Lore Keeper",
+        "peso": 1,
+        "dica": "Fase final: trape (ex.: no Imbuing Shrine) e bata. Cuidado com a Energy Wave.",
+        "hp": "500000",
+        "elementos": {
+          "fisico": "30%",
+          "terra": "30%",
+          "fogo": "30%",
+          "morte": "30%",
+          "energia": "30%",
+          "sagrado": "30%",
+          "gelo": "30%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/the-last-lore-keeper.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/The_Last_Lore_Keeper",
     "pendencias": [
       "XP não informada (ou incerta) na wiki: 45000?"
@@ -36928,6 +40791,39 @@ window.BOSSES = [
       "Derrotá-lo na 2ª, 4ª e 6ª edição dá o outfit Orcsoberfest Garb e os addons."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Angry King Chuck",
+        "peso": 1,
+        "dica": "Se mexer no caldeirão dele, ele fica furioso.",
+        "hp": null,
+        "elementos": {
+          "fisico": "0%",
+          "terra": "0%",
+          "fogo": "0%",
+          "morte": "0%",
+          "energia": "0%",
+          "sagrado": "0%",
+          "gelo": "0%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/angry-king-chuck.gif",
+        "ataques": {
+          "knight": [],
+          "paladin": [],
+          "sorcerer": [],
+          "druid": [],
+          "monk": []
+        },
+        "elemento": {
+          "sorcerer": [],
+          "druid": [],
+          "paladin": [],
+          "knight": [],
+          "monk": []
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/King_Chuck",
     "pendencias": [
       "quest sem level recomendado na wiki",
@@ -37492,6 +41388,337 @@ window.BOSSES = [
       "Cada Silvered Trap em que ela pisa tira 1.000 de vida (dá para empilhar); ela não se cura nessa fase."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Feroxa",
+        "peso": 1,
+        "dica": "Forma humana: ataques normais até ~metade da vida.",
+        "hp": null,
+        "elementos": {
+          "fisico": null,
+          "terra": null,
+          "fogo": null,
+          "morte": null,
+          "energia": null,
+          "sagrado": null,
+          "gelo": null,
+          "cura": null
+        },
+        "sprite": "img/criaturas/feroxa.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Feroxa (Werewolf)",
+        "peso": 0,
+        "dica": "Lobisomem imune a quase tudo: só Silvered Traps (1.000 por armadilha) e life drain. Leve armadilhas suficientes.",
+        "hp": null,
+        "elementos": {
+          "fisico": "0%",
+          "terra": "0%",
+          "fogo": "0%",
+          "morte": "0%",
+          "energia": "0%",
+          "sagrado": "0%",
+          "gelo": "0%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/feroxa-werewolf.gif",
+        "ataques": {
+          "knight": [],
+          "paladin": [],
+          "sorcerer": [],
+          "druid": [],
+          "monk": []
+        },
+        "elemento": {
+          "sorcerer": [],
+          "druid": [],
+          "paladin": [],
+          "knight": [],
+          "monk": []
+        }
+      },
+      {
+        "nome": "Feroxa (Killable Werewolf)",
+        "peso": 1,
+        "dica": "Na metade da vida vira a forma que pode morrer.",
+        "hp": "150000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "0%",
+          "fogo": "80%",
+          "morte": "100%",
+          "energia": "70%",
+          "sagrado": "108%",
+          "gelo": "80%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/feroxa-killable-werewolf.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Great Death Beam",
+              "palavras": "exevo max mort",
+              "icone": "img/magias/great-death-beam.gif"
+            },
+            {
+              "magia": "Sudden Death Rune",
+              "palavras": "adori gran mort",
+              "icone": "img/magias/sudden-death-rune.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Sudden Death Rune",
+              "palavras": "adori gran mort",
+              "icone": "img/magias/sudden-death-rune.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "morte"
+          ],
+          "druid": [
+            "morte"
+          ],
+          "paladin": [
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Feroxa (Gloom Wolf)",
+        "peso": 1,
+        "dica": "Ao zerar, vira Gloom Wolf ou a forma humana fraca: termine com dano bruto.",
+        "hp": "25000?",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/feroxa-gloom-wolf.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Feroxa",
     "pendencias": [
       "HP não informado (ou incerto) na wiki: None",
@@ -42533,6 +46760,206 @@ window.BOSSES = [
       "Depois de 10-15 s ele entra na luta; só ataque o boss quando os Deck Hands morrerem."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Drowned Deck Hand",
+        "peso": 0.5,
+        "dica": "Começam 3: mate-os primeiro — dano no Mariner com eles vivos CURA 5.000. Ele volta ao navio e chama mais a cada ciclo.",
+        "hp": "2000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "0%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/drowned-deck-hand.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo"
+          ],
+          "druid": [
+            "gelo",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Blight Spitter",
+        "peso": 0.5,
+        "dica": "Parados, surgem a partir do 2º ciclo e atiram de longe: posicione-se bem.",
+        "hp": "2800",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "0%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "0%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/blight-spitter.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Flame Strike",
+              "palavras": "exori max flam",
+              "icone": "img/magias/ultimate-flame-strike.gif"
+            },
+            {
+              "magia": "Great Death Beam",
+              "palavras": "exevo max mort",
+              "icone": "img/magias/great-death-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Blight_Mariner",
     "pendencias": [
       "quest sem level recomendado na wiki"
@@ -43396,6 +47823,108 @@ window.BOSSES = [
       "Não fique onde os tentáculos estão saindo: você é jogado de volta ao templo."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Tentacle",
+        "peso": 0.5,
+        "dica": "Quando a cabeça não está à vista, cuide dos tentáculos.",
+        "hp": "2500",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "60%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/tentacle.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Tentugly%27s_Head",
     "pendencias": [
       "quest sem level recomendado na wiki"
@@ -49176,6 +53705,40 @@ window.BOSSES = [
       "No começo ela é imune e toma pouco dano; com os fantasmas eliminados fica fraca e morre fácil."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Red Soul Stealer",
+        "paginaEN": "Red Soul Stealer",
+        "peso": 0,
+        "dica": "Fantasmas vermelhos, verdes e azuis: leve cada um ao vortex da mesma cor para enfraquecer o boss. Cor errada cura o boss ou fere você.",
+        "hp": null,
+        "elementos": {
+          "fisico": "0%",
+          "terra": "0%",
+          "fogo": "0%",
+          "morte": "0%",
+          "energia": "0%",
+          "sagrado": "0%",
+          "gelo": "0%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/red-soul-stealer.gif",
+        "ataques": {
+          "knight": [],
+          "paladin": [],
+          "sorcerer": [],
+          "druid": [],
+          "monk": []
+        },
+        "elemento": {
+          "sorcerer": [],
+          "druid": [],
+          "paladin": [],
+          "knight": [],
+          "monk": []
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/The_Dread_Maiden",
     "pendencias": [
       "XP não informada (ou incerta) na wiki: ?",
@@ -50993,6 +55556,39 @@ window.BOSSES = [
       "Alinhe a Deathgaze com a Concentrated Death: o próprio beam reflete e tira 6.000-8.600 dela. Não ataque a Concentrated Death."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Ghulosh' Deathgaze",
+        "peso": 1,
+        "dica": "Depois de apanhar um tempo, Ghulosh vira esta forma.",
+        "hp": null,
+        "elementos": {
+          "fisico": "0%",
+          "terra": "0%",
+          "fogo": "0%",
+          "morte": "0%",
+          "energia": "0%",
+          "sagrado": "0%",
+          "gelo": "0%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/ghulosh-deathgaze.gif",
+        "ataques": {
+          "knight": [],
+          "paladin": [],
+          "sorcerer": [],
+          "druid": [],
+          "monk": []
+        },
+        "elemento": {
+          "sorcerer": [],
+          "druid": [],
+          "paladin": [],
+          "knight": [],
+          "monk": []
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Ghulosh",
     "pendencias": [
       "HP não informado (ou incerto) na wiki: ?",
@@ -52737,6 +57333,106 @@ window.BOSSES = [
       "Alternativa: 'curar' o Leiden com Mass Healing e UH (fere ele). Ao morrer vira Ravenous Hunger, que dropa Elven Mail."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Mutated Bat",
+        "peso": 0,
+        "dica": "Encha um lado da caverna com Fire Bombs e leve o boss para lá: os summons ficam longe se você não atacá-los.",
+        "hp": "900",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "0%",
+          "fogo": "100%",
+          "morte": "0%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/mutated-bat.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo"
+          ],
+          "druid": [
+            "gelo"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Ravenous_Hunger",
     "pendencias": [
       "sprite do item não encontrado: Blood of the Mountain Charm"
@@ -53199,6 +57895,140 @@ window.BOSSES = [
       "Em cada etapa um miniboss ajuda e some antes de morrer; na última todos voltam. Proteção de life drain; evite os Smelly Cheeses."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Pirat Artillerist",
+        "peso": 0,
+        "dica": "Batem life drain: use proteção de life drain.",
+        "hp": null,
+        "elementos": {
+          "fisico": "0%",
+          "terra": "0%",
+          "fogo": "0%",
+          "morte": "0%",
+          "energia": "0%",
+          "sagrado": "0%",
+          "gelo": "0%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/pirat-artillerist.gif",
+        "ataques": {
+          "knight": [],
+          "paladin": [],
+          "sorcerer": [],
+          "druid": [],
+          "monk": []
+        },
+        "elemento": {
+          "sorcerer": [],
+          "druid": [],
+          "paladin": [],
+          "knight": [],
+          "monk": []
+        }
+      },
+      {
+        "nome": "Elite Pirat",
+        "peso": 0.5,
+        "dica": "Nascem durante a luta: use área para matá-los.",
+        "hp": null,
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/elite-pirat.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Ratmiral_Blackwhiskers",
     "pendencias": [
       "quest sem level recomendado na wiki",
@@ -55440,6 +60270,105 @@ window.BOSSES = [
       "Blocker de level alto. Quem já fez pode pedir a task 'Zztrike' ao Zalamon (ou ao Chartan)."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Lizard Chosen",
+        "peso": 0,
+        "dica": "Vêm junto; você é levado ao Zalamon 1-2 min depois do boss nascer.",
+        "hp": "3050",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "0%",
+          "fogo": "90%",
+          "morte": "100%",
+          "energia": "80%",
+          "sagrado": "100%",
+          "gelo": "90%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/lizard-chosen.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Death Beam",
+              "palavras": "exevo max mort",
+              "icone": "img/magias/great-death-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Sudden Death Rune",
+              "palavras": "adori gran mort",
+              "icone": "img/magias/sudden-death-rune.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "morte"
+          ],
+          "druid": [
+            "morte"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Lizard_Gate_Guardian",
     "pendencias": [
       "raridade de loot não disponível na wiki"
@@ -65188,6 +70117,106 @@ window.BOSSES = [
       "Local: Oramond."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Lesser Death Minion",
+        "peso": 0.5,
+        "dica": "Mate antes que fiquem fortes (viram Greater Death Minion).",
+        "hp": "550",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "110%",
+          "morte": "0%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/lesser-death-minion.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "fogo"
+          ],
+          "druid": [
+            "gelo",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Death_Priest_Shargon",
     "pendencias": [
       "raridade de loot não disponível na wiki",
@@ -65530,6 +70559,107 @@ window.BOSSES = [
       "Local: His lair in the Underground Glooth Factory in Jaccus Maxxen's Dungeon."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Tentacle of the Deep Terror",
+        "peso": 0.5,
+        "dica": "Mate os 4 tentáculos para o Deep Terror aparecer.",
+        "hp": "25000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "50%",
+          "morte": "100%",
+          "energia": "30%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/tentacle-of-the-deep-terror.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Great Death Beam",
+              "palavras": "exevo max mort",
+              "icone": "img/magias/great-death-beam.gif"
+            },
+            {
+              "magia": "Sudden Death Rune",
+              "palavras": "adori gran mort",
+              "icone": "img/magias/sudden-death-rune.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Deep_Terror",
     "pendencias": [
       "raridade de loot não disponível na wiki",
@@ -72886,6 +78016,104 @@ window.BOSSES = [
       "Local: Through the teleport in the Hives in the Inquisition Quest."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Dreadbeast",
+        "peso": 0,
+        "dica": "Convença os Dreadbeasts das torres: são o dano de verdade contra ele.",
+        "hp": "795",
+        "elementos": {
+          "fisico": "70%",
+          "terra": "0%",
+          "fogo": "45%",
+          "morte": "0%",
+          "energia": "85%",
+          "sagrado": "150%",
+          "gelo": "60%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/dreadbeast.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia"
+          ],
+          "druid": [
+            "gelo"
+          ],
+          "paladin": [
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Hellgorak",
     "pendencias": [
       "defesa não preenchida (campo 'defesa')"
@@ -78973,6 +84201,109 @@ window.BOSSES = [
       "Local: Underground Hive, around."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Mindmasher (Weak)",
+        "peso": 0,
+        "dica": "Cópias fracas a dano físico.",
+        "hp": null,
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/mindmasher-weak.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Mindmasher",
     "pendencias": [
       "quest não encontrada na wiki: War Against the Hive Quest",
@@ -86209,6 +91540,109 @@ window.BOSSES = [
       "Local: Oramond, south in the Oramond Catacombs."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Greater Canopic Jar",
+        "peso": 0.5,
+        "dica": "4 no início, parados: atiradores destroem logo. Se ele se afastar, invoca jarros novos perto.",
+        "hp": "7000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/greater-canopic-jar.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/The_Ravager",
     "pendencias": [
       "raridade de loot não disponível na wiki",
@@ -90460,6 +95894,107 @@ window.BOSSES = [
       "Local: Below Draconia, in the Forgotten Crypt."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Bonelords's Phylactery",
+        "peso": 1,
+        "dica": "O loot vem de matar o Phylactery.",
+        "hp": null,
+        "elementos": {
+          "fisico": "100%",
+          "terra": "110%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/bonelordss-phylactery.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Terra Strike",
+              "palavras": "exori max tera",
+              "icone": "img/magias/ultimate-terra-strike.gif"
+            },
+            {
+              "magia": "Sudden Death Rune",
+              "palavras": "adori gran mort",
+              "icone": "img/magias/sudden-death-rune.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Bone_Overlord",
     "pendencias": [
       "defesa não preenchida (campo 'defesa')"
@@ -90872,6 +96407,109 @@ window.BOSSES = [
       "Local: Gloom Pillars."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Pillar of Dark Energy",
+        "peso": 0.5,
+        "dica": "Invocados durante a luta.",
+        "hp": "37500",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/pillar-of-dark-energy.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Chagorz",
     "pendencias": [
       "defesa não preenchida (campo 'defesa')"
@@ -95254,6 +100892,109 @@ window.BOSSES = [
       "Parte de: Make Believe Quest."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Maior Domus (Final)",
+        "peso": 1,
+        "dica": "Forma final, na 2ª fase da batalha.",
+        "hp": null,
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/maior-domus-final.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Maior_Domus",
     "pendencias": [
       "sprite do item não encontrado: Cloud in a Bottle",
@@ -96052,6 +101793,105 @@ window.BOSSES = [
       "Local: Grounds of Fire, a Ferumbras' Ascension Quest area."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Rage of Mazoran",
+        "peso": 0.5,
+        "dica": "Nascem quando o chão vira lava: área de gelo.",
+        "hp": "4500",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "0%",
+          "morte": "100%",
+          "energia": "80%",
+          "sagrado": "100%",
+          "gelo": "125%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/rage-of-mazoran.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Death Beam",
+              "palavras": "exevo max mort",
+              "icone": "img/magias/great-death-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "morte"
+          ],
+          "druid": [
+            "gelo"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Mazoran",
     "pendencias": [
       "quest não encontrada na wiki: Ferumbras' Ascension Quest",
@@ -96498,6 +102338,109 @@ window.BOSSES = [
       "Local: In the Forest of Life through the Sleeping Carnisylvan."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Megasylvan Sapling (Creature)",
+        "peso": 0,
+        "dica": "4 mudas nos cantos: CURE-as (UH ou Mass Healing) para ganhar a Violet Tulip.",
+        "hp": "10000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/megasylvan-sapling-creature.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Megasylvan_Yselda",
     "pendencias": [
       "defesa não preenchida (campo 'defesa')"
@@ -96840,6 +102783,109 @@ window.BOSSES = [
       "Local: Moonstone Crater."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Mimar Haffar (Final)",
+        "peso": 1,
+        "dica": "Forma final, na 2ª fase da batalha.",
+        "hp": null,
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/mimar-haffar-final.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Mimar_Haffar",
     "pendencias": [
       "sprite do item não encontrado: Cloud in a Bottle",
@@ -98099,6 +104145,100 @@ window.BOSSES = [
       "Local: Grounds of Plague, a Ferumbras' Ascension Quest area."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Disgusting Ooze",
+        "peso": 0.5,
+        "dica": "Paralisam forte e renascem pela sala: GFB perto do blocker.",
+        "hp": null,
+        "elementos": {
+          "fisico": "100%",
+          "terra": "0%",
+          "fogo": "85%",
+          "morte": "100%",
+          "energia": "70%",
+          "sagrado": "100%",
+          "gelo": "70%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/disgusting-ooze.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Flame Strike",
+              "palavras": "exori max flam",
+              "icone": "img/magias/ultimate-flame-strike.gif"
+            },
+            {
+              "magia": "Great Death Beam",
+              "palavras": "exevo max mort",
+              "icone": "img/magias/great-death-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Sudden Death Rune",
+              "palavras": "adori gran mort",
+              "icone": "img/magias/sudden-death-rune.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "morte"
+          ],
+          "druid": [
+            "morte"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Plagirath",
     "pendencias": [
       "quest não encontrada na wiki: Ferumbras' Ascension Quest",
@@ -98584,6 +104724,200 @@ window.BOSSES = [
       "Local: Grounds of Undeath, a Ferumbras' Ascension Quest area."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Bone Capsule",
+        "peso": 0.5,
+        "dica": "Depois de certo dano ele vira cápsula e regenera 20-50 mil: destrua rápido.",
+        "hp": "70000",
+        "elementos": {
+          "fisico": "110%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "110%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/bone-capsule.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Ethereal Barrage",
+              "palavras": "exori dir moe",
+              "icone": "img/magias/ethereal-barrage.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Death Beam",
+              "palavras": "exevo max mort",
+              "icone": "img/magias/great-death-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Sudden Death Rune",
+              "palavras": "adori gran mort",
+              "icone": "img/magias/sudden-death-rune.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "morte"
+          ],
+          "druid": [
+            "morte"
+          ],
+          "paladin": [
+            "fisico"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Death Dragon",
+        "peso": 0,
+        "dica": "Mortos antes da fase da cápsula renascem na hora.",
+        "hp": "8350",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "0%",
+          "fogo": "100%",
+          "morte": "0%",
+          "energia": "101%",
+          "sagrado": "101%",
+          "gelo": "99%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/death-dragon.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia"
+          ],
+          "druid": [
+            "gelo"
+          ],
+          "paladin": [
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Ragiaz",
     "pendencias": [
       "quest não encontrada na wiki: Ferumbras' Ascension Quest",
@@ -99062,6 +105396,109 @@ window.BOSSES = [
       "Local: Grounds of Destruction, a Ferumbras' Ascension Quest area."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Eruption of Destruction",
+        "peso": 0.5,
+        "dica": "Mate primeiro, senão Razzagorn fica mais forte.",
+        "hp": "8500",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/eruption-of-destruction.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Razzagorn",
     "pendencias": [
       "quest não encontrada na wiki: Ferumbras' Ascension Quest",
@@ -100959,6 +107396,108 @@ window.BOSSES = [
       "Local: Minotaur Cult hideout near Mintwallin."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Sphere of Wrath",
+        "peso": 0,
+        "dica": "Corra pela sala para fugir dela.",
+        "hp": null,
+        "elementos": {
+          "fisico": "130%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "50%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/sphere-of-wrath.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Ethereal Barrage",
+              "palavras": "exori dir moe",
+              "icone": "img/magias/ethereal-barrage.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/The_False_God",
     "pendencias": [
       "raridade de loot não disponível na wiki",
@@ -102337,6 +108876,109 @@ window.BOSSES = [
       "Local: Below the Dark Pyramid."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Sand Brood",
+        "peso": 0.5,
+        "dica": "Não deixe ele pisar nos corpos (cura).",
+        "hp": "2100",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/sand-brood.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/The_Sandking",
     "pendencias": [
       "HP não informado (ou incerto) na wiki: ?",
@@ -103384,6 +110026,109 @@ window.BOSSES = [
       "Local: The Humans Cult hideout under the Outlaw Camp."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Freed Soul",
+        "peso": 0,
+        "dica": "Deixe perto do boss: a área delas fere ele.",
+        "hp": null,
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/freed-soul.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/The_Souldespoiler",
     "pendencias": [
       "raridade de loot não disponível na wiki",
@@ -103949,6 +110694,109 @@ window.BOSSES = [
       "Local: Feyrist, behind the teleport next to Gerimor."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Soul Reaper",
+        "peso": 0.5,
+        "dica": "Invocados pelo boss.",
+        "hp": "11000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/soul-reaper.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/The_Source_Of_Corruption",
     "pendencias": [
       "HP não informado (ou incerto) na wiki: ?",
@@ -104456,6 +111304,109 @@ window.BOSSES = [
       "Local: The Orc Cult hideout in the Edron Orc Cave."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "The Armored Voidborn",
+        "peso": 1,
+        "dica": "Forma blindada: depois de morta, nasce o Unarmored (fraco a tudo).",
+        "hp": "225000",
+        "elementos": {
+          "fisico": "3%",
+          "terra": "3%",
+          "fogo": "3%",
+          "morte": "3%",
+          "energia": "3%",
+          "sagrado": "3%",
+          "gelo": "3%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/the-armored-voidborn.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/The_Unarmored_Voidborn",
     "pendencias": [
       "raridade de loot não disponível na wiki",
@@ -104884,6 +111835,109 @@ window.BOSSES = [
       "Local: Darklight Core."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Pillar of Dark Energy",
+        "peso": 0.5,
+        "dica": "Invocados durante a luta.",
+        "hp": "37500",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/pillar-of-dark-energy.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Vemiath",
     "pendencias": [
       "defesa não preenchida (campo 'defesa')"
@@ -106359,6 +113413,109 @@ window.BOSSES = [
       "Local: Blood Vestibule."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Pillar of Dark Energy",
+        "peso": 0.5,
+        "dica": "Invocados durante a luta.",
+        "hp": "37500",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/pillar-of-dark-energy.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Bakragore",
     "pendencias": [
       "defesa não preenchida (campo 'defesa')"
@@ -113692,6 +120849,109 @@ window.BOSSES = [
       "Local: Accessed through Zarganash."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Goshnar's Megalomania (Vulnerable)",
+        "peso": 1,
+        "dica": "Forma vulnerável: é a hora de concentrar o dano.",
+        "hp": null,
+        "elementos": {
+          "fisico": null,
+          "terra": null,
+          "fogo": null,
+          "morte": null,
+          "energia": null,
+          "sagrado": null,
+          "gelo": null,
+          "cura": null
+        },
+        "sprite": "img/criaturas/goshnars-megalomania-vulnerable.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Goshnar%27s_Megalomania",
     "pendencias": [
       "HP não informado (ou incerto) na wiki: ?",
@@ -119325,6 +126585,210 @@ window.BOSSES = [
       "Local: Morshabaal appears inside a teleporter that spawns at the stone circle in the northwest of Edron."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Enraged Morshabaal",
+        "peso": 0,
+        "dica": "2ª forma (atacado no contador vermelho): toma menos dano e reflete mais.",
+        "hp": "1000000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/enraged-morshabaal.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Furious Morshabaal",
+        "peso": 0,
+        "dica": "3ª forma: quase não toma dano e reflete muito — evite chegar nela.",
+        "hp": "1000000",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/furious-morshabaal.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Morshabaal",
     "pendencias": [
       "XP não informada (ou incerta) na wiki: ?",
@@ -120100,6 +127564,108 @@ window.BOSSES = [
       "Local: Roshamuul Prison."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Flame of Omrafir",
+        "peso": 0,
+        "dica": "Na estratégia curta, NÃO mate as chamas; ataque só o Omrafir com alvo único.",
+        "hp": "800",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "0%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/flame-of-omrafir.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Omrafir",
     "pendencias": [
       "XP não informada (ou incerta) na wiki: ?",
@@ -121235,6 +128801,109 @@ window.BOSSES = [
       "Local: Radiant Ascendancy."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Phosphorus (Final)",
+        "peso": 1,
+        "dica": "Forma final, na 3ª fase: é a que dá loot.",
+        "hp": null,
+        "elementos": {
+          "fisico": null,
+          "terra": null,
+          "fogo": null,
+          "morte": null,
+          "energia": null,
+          "sagrado": null,
+          "gelo": null,
+          "cura": null
+        },
+        "sprite": "img/criaturas/phosphorus-final.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Phosphorus",
     "pendencias": [
       "sprite do item não encontrado: Cloud in a Bottle",
@@ -121947,6 +129616,210 @@ window.BOSSES = [
       "Local: In Edron area, within the Azzilon Castle."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Rotrender Hexed Horror",
+        "peso": 0,
+        "dica": "Forma inicial, imune a tudo: use os Rifts/Storm para carregar os contadores e deixá-lo vulnerável.",
+        "hp": null,
+        "elementos": {
+          "fisico": null,
+          "terra": null,
+          "fogo": null,
+          "morte": null,
+          "energia": null,
+          "sagrado": null,
+          "gelo": null,
+          "cura": null
+        },
+        "sprite": "img/criaturas/rotrender-hexed-horror.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Rotrender Scourge of Azzilon",
+        "peso": 1,
+        "dica": "Forma com magias novas, mais resistência e mais dano.",
+        "hp": null,
+        "elementos": {
+          "fisico": null,
+          "terra": null,
+          "fogo": null,
+          "morte": null,
+          "energia": null,
+          "sagrado": null,
+          "gelo": null,
+          "cura": null
+        },
+        "sprite": "img/criaturas/rotrender-scourge-of-azzilon.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Rotrender",
     "pendencias": [
       "XP não informada (ou incerta) na wiki: ?",
@@ -122530,23 +130403,34 @@ window.BOSSES = [
     ],
     "ataque": {
       "sorcerer": {
-        "elementos": [],
+        "elementos": [
+          "energia"
+        ],
         "alternativas": []
       },
       "druid": {
-        "elementos": [],
+        "elementos": [
+          "gelo"
+        ],
         "alternativas": []
       },
       "paladin": {
-        "elementos": [],
+        "elementos": [
+          "sagrado",
+          "fisico"
+        ],
         "alternativas": []
       },
       "knight": {
-        "elementos": [],
+        "elementos": [
+          "fisico"
+        ],
         "alternativas": []
       },
       "monk": {
-        "elementos": [],
+        "elementos": [
+          "fisico"
+        ],
         "alternativas": []
       }
     },
@@ -122593,6 +130477,105 @@ window.BOSSES = [
       "Local: Edron Earth Elemental Cave."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Weakened Shlorg",
+        "peso": 1,
+        "dica": "Use Smoking Coal nas bacias para ele virar esta forma, que pode morrer.",
+        "hp": "10000",
+        "elementos": {
+          "fisico": "95%",
+          "terra": "60%",
+          "fogo": "20%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "105%",
+          "gelo": "110%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/weakened-shlorg.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "morte"
+          ],
+          "druid": [
+            "gelo"
+          ],
+          "paladin": [
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Shlorg",
     "pendencias": [
       "level recomendado: boss sem quest associada (campo 'quest')",
@@ -123968,6 +131951,307 @@ window.BOSSES = [
       "Local: The Abomination appears inside his own room under the Ice Islands."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Abominable Spawn",
+        "peso": 0.5,
+        "dica": "Começo da raid: aparecem em 4 de 10 locais com vida compartilhada; precisa de jogadores em todos.",
+        "hp": null,
+        "elementos": {
+          "fisico": "100%",
+          "terra": "0%",
+          "fogo": "125%",
+          "morte": "100%",
+          "energia": "90%",
+          "sagrado": "100%",
+          "gelo": "80%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/abominable-spawn.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Flame Strike",
+              "palavras": "exori max flam",
+              "icone": "img/magias/ultimate-flame-strike.gif"
+            },
+            {
+              "magia": "Strong Flame Strike",
+              "palavras": "exori gran flam",
+              "icone": "img/magias/strong-flame-strike.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Sudden Death Rune",
+              "palavras": "adori gran mort",
+              "icone": "img/magias/sudden-death-rune.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "fogo"
+          ],
+          "druid": [
+            "morte"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Abomination Cultist",
+        "peso": 0.5,
+        "dica": "Mantenha longe: o boss os devora e recupera vida.",
+        "hp": null,
+        "elementos": {
+          "fisico": null,
+          "terra": null,
+          "fogo": null,
+          "morte": null,
+          "energia": null,
+          "sagrado": null,
+          "gelo": null,
+          "cura": null
+        },
+        "sprite": "img/criaturas/abomination-cultist.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Abominable Servant",
+        "peso": 0.5,
+        "dica": "Perto do boss aumentam o dano dele: leve para o lado oposto.",
+        "hp": "8900",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "100%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/abominable-servant.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia",
+            "fogo",
+            "morte"
+          ],
+          "druid": [
+            "gelo",
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/The_Abomination",
     "pendencias": [
       "HP não informado (ou incerto) na wiki: ?",
@@ -128103,6 +136387,197 @@ window.BOSSES = [
       "Local: Hydra Mountain, large spawn."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Egg (Creature)",
+        "peso": 0.5,
+        "dica": "Destrua os ovos antes que chocam.",
+        "hp": "800",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "0%",
+          "energia": "110%",
+          "sagrado": "100%",
+          "gelo": "100%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/egg-creature.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Divine Grenade",
+              "palavras": "exevo tempo mas san",
+              "icone": "img/magias/divine-grenade.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Ice Strike",
+              "palavras": "exori max frigo",
+              "icone": "img/magias/ultimate-ice-strike.gif"
+            },
+            {
+              "magia": "Strong Ice Wave",
+              "palavras": "exevo gran frigo hur",
+              "icone": "img/magias/strong-ice-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia"
+          ],
+          "druid": [
+            "gelo",
+            "terra"
+          ],
+          "paladin": [
+            "fisico",
+            "sagrado"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Spawn of The Welter",
+        "peso": 0,
+        "dica": "Curam muito tudo em volta (inclusive o boss): afaste com challenge.",
+        "hp": "1850",
+        "elementos": {
+          "fisico": "105%",
+          "terra": "0%",
+          "fogo": "100%",
+          "morte": "100%",
+          "energia": "110%",
+          "sagrado": "70%",
+          "gelo": "50%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/spawn-of-the-welter.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Ethereal Barrage",
+              "palavras": "exori dir moe",
+              "icone": "img/magias/ethereal-barrage.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Sudden Death Rune",
+              "palavras": "adori gran mort",
+              "icone": "img/magias/sudden-death-rune.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia"
+          ],
+          "druid": [
+            "morte"
+          ],
+          "paladin": [
+            "fisico"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/The_Welter",
     "pendencias": [
       "level recomendado: boss sem quest associada (campo 'quest')",
@@ -131889,6 +140364,201 @@ window.BOSSES = [
       "Local: Ice Witch Temple (bottom floor)."
     ],
     "spritesMecanica": {},
+    "fases": [
+      {
+        "nome": "Frost Servant",
+        "peso": 0.5,
+        "dica": "Nascem no altar a luta toda.",
+        "hp": "385",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "100%",
+          "morte": "0%",
+          "energia": "120%",
+          "sagrado": "0%",
+          "gelo": "0%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/frost-servant.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Ethereal Barrage",
+              "palavras": "exori dir moe",
+              "icone": "img/magias/ethereal-barrage.gif"
+            },
+            {
+              "magia": "Strong Ethereal Spear",
+              "palavras": "exori gran con",
+              "icone": "img/magias/strong-ethereal-spear.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Terra Strike",
+              "palavras": "exori max tera",
+              "icone": "img/magias/ultimate-terra-strike.gif"
+            },
+            {
+              "magia": "Terra Wave",
+              "palavras": "exevo tera hur",
+              "icone": "img/magias/terra-wave.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia"
+          ],
+          "druid": [
+            "terra"
+          ],
+          "paladin": [
+            "fisico"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      },
+      {
+        "nome": "Frost Spider",
+        "peso": 0.5,
+        "dica": "Nascem na linha central e atrapalham quem leva o Thawing Ice Pick.",
+        "hp": "1250",
+        "elementos": {
+          "fisico": "100%",
+          "terra": "100%",
+          "fogo": "0%",
+          "morte": "100%",
+          "energia": "120%",
+          "sagrado": "80%",
+          "gelo": "0%",
+          "cura": "100%"
+        },
+        "sprite": "img/criaturas/frost-spider.gif",
+        "ataques": {
+          "knight": [
+            {
+              "magia": "Annihilation",
+              "palavras": "exori gran ico",
+              "icone": "img/magias/annihilation.gif"
+            },
+            {
+              "magia": "Fierce Berserk",
+              "palavras": "exori gran",
+              "icone": "img/magias/fierce-berserk.gif"
+            }
+          ],
+          "paladin": [
+            {
+              "magia": "Ethereal Barrage",
+              "palavras": "exori dir moe",
+              "icone": "img/magias/ethereal-barrage.gif"
+            },
+            {
+              "magia": "Divine Barrage",
+              "palavras": "exori dir san",
+              "icone": "img/magias/divine-barrage.gif"
+            }
+          ],
+          "sorcerer": [
+            {
+              "magia": "Ultimate Energy Strike",
+              "palavras": "exori max vis",
+              "icone": "img/magias/ultimate-energy-strike.gif"
+            },
+            {
+              "magia": "Great Energy Beam",
+              "palavras": "exevo gran vis lux",
+              "icone": "img/magias/great-energy-beam.gif"
+            }
+          ],
+          "druid": [
+            {
+              "magia": "Ultimate Terra Strike",
+              "palavras": "exori max tera",
+              "icone": "img/magias/ultimate-terra-strike.gif"
+            },
+            {
+              "magia": "Sudden Death Rune",
+              "palavras": "adori gran mort",
+              "icone": "img/magias/sudden-death-rune.gif"
+            }
+          ],
+          "monk": [
+            {
+              "magia": "Thousand Fist Blows",
+              "palavras": "exori mas amp pug",
+              "icone": "img/magias/thousand-fist-blows.gif"
+            },
+            {
+              "magia": "Mystic Repulse",
+              "palavras": "exori amp pug",
+              "icone": "img/magias/mystic-repulse.gif"
+            }
+          ]
+        },
+        "elemento": {
+          "sorcerer": [
+            "energia"
+          ],
+          "druid": [
+            "morte",
+            "terra"
+          ],
+          "paladin": [
+            "fisico"
+          ],
+          "knight": [
+            "fisico"
+          ],
+          "monk": [
+            "fisico"
+          ]
+        }
+      }
+    ],
     "link": "https://www.tibiawiki.com.br/Zushuka",
     "pendencias": [
       "level recomendado: boss sem quest associada (campo 'quest')",
