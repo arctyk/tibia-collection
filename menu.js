@@ -1,5 +1,5 @@
 /* Menu lateral (estilo tibia.com) compartilhado pelas páginas do painel.
-   Cada página diz quem ela é em <body data-pagina="news|bosses|outfits|bestiario|montarias">. */
+   Cada página diz quem ela é em <body data-pagina="news|bosses|outfits|bestiario|montarias|mapa|calculadoras">. */
 (function () {
   "use strict";
 
@@ -39,6 +39,7 @@
     {
       id: "bestiario", rotulo: "Bestiary", pagina: "bestiario.html", icone: "tema/collection/icone-bestiario.png",
       sub: [
+        ["Filtro avançado", "bestiario.html#filtro"],
         ["Criaturas", "bestiario.html#criaturas"],
         ["Echo Warden Killed", "bestiario.html#echo-warden"],
         ["Soul Core Completed", "bestiario.html#soul-core"],
@@ -59,14 +60,34 @@
         ["Mounts", "montarias.html#montarias"],
         ["Store Mounts", "montarias.html#store"]
       ]
+    },
+    {
+      // ícones provisórios até a arte nova ficar pronta (novo-tema/*Mapa*.png e *Calculadora*.png -> gerar_tema.py)
+      id: "mapa", rotulo: "Map", pagina: "mapa.html", icone: "tema/collection/icone-mapa.png",
+      sub: [
+        ["Mapa e spawns", "mapa.html"]
+      ]
+    },
+    {
+      id: "calculadoras", rotulo: "Calculators", pagina: "calculadoras.html", icone: "tema/collection/icone-calculadoras.png",
+      sub: [
+        ["Loot Split", "calculadoras.html#loot-split"],
+        ["Exercise Weapons", "calculadoras.html#exercise"],
+        ["Imbuements", "calculadoras.html#imbue"],
+        ["Exp Share", "calculadoras.html#exp-share"],
+        ["Stamina", "calculadoras.html#stamina"],
+        ["Blessings", "calculadoras.html#bless"],
+        ["Charm Finder", "calculadoras.html#charm-finder"]
+      ]
     }
   ];
 
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-  function ler() { try { return JSON.parse(localStorage.getItem("menuAbertos2")); } catch (e) { return null; } }
-  function guardar(v) { try { localStorage.setItem("menuAbertos2", JSON.stringify(v)); } catch (e) { /* sem armazenamento */ } }
+  // item do submenu marcado quando a página abre sem âncora (#) que diga onde a pessoa está
+  var PADRAO = { bestiario: "bestiario.html#criaturas", outfits: "outfits.html#por-outfit", montarias: "montarias.html#montarias",
+    calculadoras: "calculadoras.html#loot-split" };
 
   function arquivo() { return location.pathname.split("/").pop() || "index.html"; }
 
@@ -74,8 +95,8 @@
     var el = document.getElementById("MenuItens");
     if (!el) return;
     var atual = document.body.getAttribute("data-pagina");
-    var abertos = ler() || [atual];
-    if (abertos.indexOf(atual) === -1) abertos.push(atual);
+    // como no tibia.com: ao abrir uma página, só a seção dela fica aberta; clicar numa seção abre ou fecha
+    var abertos = [atual];
     el.innerHTML = MENU.map(function (m) {
       var aberto = abertos.indexOf(m.id) !== -1;
       var mesma = m.id === atual;
@@ -91,7 +112,7 @@
           // na própria página o link vira só "#âncora" (rola sem recarregar)
           var arq = s[1].split("#")[0], aqui = arq === arquivo();
           var href = aqui && s[1].indexOf("#") !== -1 ? s[1].slice(s[1].indexOf("#")) : s[1];
-          return '<a class="Submenuitem' + (aqui && s[1].indexOf("#") === -1 ? " ativo" : "") + (s[2] ? " destaque" : "") + '" href="' + esc(href) + '">' +
+          return '<a class="Submenuitem' + (aqui && s[1].indexOf("#") === -1 ? " ativo" : "") + (s[2] ? " destaque" : "") + '" href="' + esc(href) + '" data-alvo="' + esc(s[1]) + '">' +
             '<div class="LeftChain"></div><div class="ActiveSubmenuItemIcon"></div>' +
             '<div class="SubmenuitemLabel">' + (s[2] ? '<img class="sub-destaque-ico" src="' + esc(s[2]) + '" alt="" width="16" height="16">' : "") +
               esc(s[0]) + "</div>" +
@@ -103,14 +124,10 @@
       var bt = e.target.closest(".MenuButton");
       if (!bt) return;
       var item = bt.parentNode;
-      if (!item.classList.contains("atual")) {           // outra página: navega
-        window.location.href = bt.getAttribute("data-pagina");
-        return;
-      }
-      var aberto = !item.classList.contains("aberto");   // página atual: abre/fecha
+      // abre ou fecha a seção, sem sair da página: a pessoa escolhe para onde ir no submenu
+      var aberto = !item.classList.contains("aberto");
       item.classList.toggle("aberto", aberto);
       bt.setAttribute("aria-expanded", aberto);
-      guardar([].map.call(el.querySelectorAll(".menuitem.aberto"), function (m) { return m.getAttribute("data-id"); }));
     });
     el.addEventListener("keydown", function (e) {
       var bt = e.target.closest(".MenuButton");
@@ -118,12 +135,19 @@
     });
     // destaca o item do submenu da seção atual
     function marcar() {
-      var h = location.hash;
+      var h = location.hash, achou = false;
       el.querySelectorAll(".Submenuitem").forEach(function (a) {
         var hr = a.getAttribute("href");
-        if (hr.indexOf("#") === -1) return;                // link de página inteira: marcado no render
-        a.classList.toggle("ativo", !!h && hr.slice(hr.indexOf("#")) === h);
+        if (hr.indexOf("#") !== 0) return;                 // link de outra página ou página inteira: marcado no render
+        var on = !!h && hr === h;
+        a.classList.toggle("ativo", on);
+        if (on) achou = true;
       });
+      // sem âncora conhecida: marca o item padrão da página (ex.: Bestiary abre em Criaturas)
+      if (!achou && PADRAO[atual]) {
+        var p = el.querySelector('.Submenuitem[data-alvo="' + PADRAO[atual] + '"]');
+        if (p) p.classList.add("ativo");
+      }
     }
     window.addEventListener("hashchange", marcar);
     marcar();

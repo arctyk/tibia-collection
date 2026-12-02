@@ -31,12 +31,14 @@
   }
 
   // figura centrada pela área com desenho, no tamanho original (igual aos outfits)
+  // usa a versão só de frente (montarias-frente.js), sem girar pelas 4 direções
   function figura(m) {
     if (!m.sprite) return '<div class="outfit-spr"></div>';
-    var r = m.recorte;
-    if (!r) return '<div class="outfit-spr"><img class="sprite" src="' + esc(m.sprite) + '" alt=""></div>';
+    var fr = window.MONTARIAS_FRENTE && window.MONTARIAS_FRENTE[m.sprite];
+    var src = fr ? fr[0] : m.sprite, r = fr ? fr[1] : m.recorte;
+    if (!r) return '<div class="outfit-spr"><img class="sprite" src="' + esc(src) + '" alt=""></div>';
     return '<div class="outfit-spr"><div class="spr-corte" style="width:' + r[2] + "px;height:" + r[3] + 'px">' +
-      '<img class="sprite" src="' + esc(m.sprite) + '" alt="" style="width:' + r[4] + "px;height:" + r[5] +
+      '<img class="sprite" src="' + esc(src) + '" alt="" style="width:' + r[4] + "px;height:" + r[5] +
       "px;margin-left:-" + r[0] + "px;margin-top:-" + r[1] + 'px"></div></div>';
   }
   function moeda(v) { return '<span class="preco">' + milhar(v) + ' <img class="pixel icone-tc" src="img/icones/tibia-coin-icone.png" alt="" title="Tibia Coins"></span>'; }

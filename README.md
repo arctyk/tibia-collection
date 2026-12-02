@@ -192,3 +192,77 @@ tempo estimado e respawn sugerido, com uma caixa para marcar as já completas (f
 - Cada respawn sugerido tem uma badge com o tipo recomendado pelo TibiaPal: **1x** (respawn normal), **Rapid** (melhor no rapid respawn) ou **Evento** (só em raids/eventos/quests).
 - Respawn e tempo vêm do TibiaPal (tibiapal.com/bestiary). Quando o TibiaPal não tem a criatura, aparecem
   os primeiros locais citados na TibiaWiki, marcados com "wiki".
+
+## Filtro avançado do Bestiary (`filtro-criaturas.js`)
+
+Bloco "Filtro avançado" no topo da página do Bestiary (recolhido por padrão). Filtra por Delivery Task, dificuldade,
+ocorrência, classe, faixa de HP e XP, fraqueza a um elemento, situação no bestiário e Soul Core, e ordena por HP, XP,
+XP/HP, charm points, kills ou fraqueza. Tem atalhos (ex.: "Master por HP") e "Copiar lista".
+
+- **Delivery Task**: a criatura pedida em cada nível do Task Board segue a dificuldade do bestiário
+  (Beginner: Easy · Adept: Easy e Medium · Expert: Medium e Hard · Master: Hard e Challenging). A regra fica em `criaturas-util.js`.
+- `criaturas-util.js`: funções comuns ao filtro, ao mapa e às calculadoras (tiers, elementos, sprites).
+
+## Dados extras (`coletar_extras.py` → `criaturas-extra.js`)
+
+`python coletar_extras.py` (depois do `coletar_bestiario.py`) lê na TibiaWiki em inglês as resistências (`*DmgMod`),
+armadura, mitigação e velocidade de cada criatura do bestiário, e a página "Delivery Task" (itens, quantidade mínima e
+máxima, preço no NPC) com quem dropa cada item (`droppedby`). Imagens dos itens em `img/task-itens/`; as que a wiki recusar
+são carregadas direto da TibiaWiki pelo navegador.
+
+## Map (`mapa.html`, `mapa.js`)
+
+- **Mapa**: `python gerar_mapa.py` baixa as 16 imagens de andar do projeto tibiamaps
+  (https://github.com/tibiamaps/tibia-map-data; 1 pixel = 1 sqm) para `img/mapa/`. Exibido com o Leaflet 1.9.4 (`lib/leaflet/`).
+- **Spawns**: o mesmo script lê a lista do Task Delivery Map do TibiaRoute (https://tibiaroute.com/api/delivery-task-spots,
+  cópia em `img/mapa/tibiaroute-spots.json`, fora do git): cada local com nome da área, free ou premium (cristal vermelho ou
+  verde) e spawns por andar. As criaturas do bestiário que o TibiaRoute não tem vêm do mapa do servidor aberto Canary
+  (https://github.com/opentibiabr/canary, `otservbr-monster.xml`), agrupadas pela distância. HP e XP continuam os do
+  bestiário (TibiaWiki), que estão mais atualizados. `--forcar` baixa tudo de novo.
+- **Agrupamento**: com o mapa afastado, os spawns de cada criatura que ficam perto na tela viram um ícone com o número de
+  monstros; aproximando, os grupos se desfazem até cada spawn ter o seu ícone (zoom máximo). Clicar num grupo aproxima.
+- **Locais**: a aba Locais da criatura lista as áreas da maior para a menor, com o cristal, os andares e os mobs; clicando,
+  o mapa vai até lá e abre a contagem por andar (cada andar também é clicável).
+- Abas: **Monstros** (filtros de quantidade de spawns, HP, Delivery Task, conta free/premium, dificuldade, classe e bestiário), **Itens de Tarefa**
+  e **Minhas** (criaturas e itens marcados com estrela, salvo por personagem na chave `mapaMinhas`).
+- `mapa.html#c=Dragon` abre direto na criatura; `mapa.html#i=Compound Eye` no item. Andar: botões ▲▼ ou PageUp/PageDown.
+
+## Calculators (`calculadoras.html`, `calculadoras.js`)
+
+Uma calculadora por página (`calculadoras.html#id`), com uma barra no topo para trocar. Fórmulas da TibiaWiki.
+
+- **Loot Split** (`#loot-split`): lê o Party Hunt Analyzer, divide o lucro (balance menos gastos extras) em partes iguais e
+  gera os comandos `transfer X to Nome` do banco.
+- **Exercise Weapons** (`#exercise`): pontos para passar do skill s = A × b^(s − c) (A: ML 1600, melee/fist 50, distance 30,
+  shielding 100; c: 0 no ML e 10 nos outros; b pela vocação). Por carga: 7,2 (melee/wraps), 4,32 (bow), 14,4 (shield) ou
+  600 de mana; dummy da casa +10%; double skill ×2. Preços do NPC desde 01/10/2026: 434.028 / 1.562.500 / 12.500.000 gp (25 / 90 / 720 TC). Dois modos: skill desejado ou armas usadas.
+- **Imbuements** (`#imbue`): só Vampirism, Void e Strike, cujos pacotes de material o NPC troca por 2 gold tokens cada.
+  Compara, pacote a pacote, o preço no Market com 2 tokens e diz a melhor mistura em cada nível (com a taxa 7.500 / 60.000 / 250.000).
+- **Exp Share** (`#exp-share`): o menor level precisa ser ≥ 2/3 do maior, arredondado para baixo (level 100 divide com 66 a 151, como na TibiaWiki e no TibiaPal); bônus 20/35/70/100% por vocações diferentes.
+- **Stamina** (`#stamina`): offline, 1 min a cada 3 até 39:00 e a cada 6 acima disso, começando após 10 min.
+- **Blessings** (`#bless`): regular 200 × (level − 20) entre 30 e 120, depois 20.000 + 75/level; enhanced +30% até 120,
+  depois 26.000 + 100/level; Twist of Fate até 50.000; Henricus +10%.
+- **Charm Finder** (`#charm-finder`): lê "Killed Monsters" do Hunt Analyzer e distribui os charms (1 por criatura,
+  1 criatura por charm, até o limite de charms ativos) maximizando kills × vida × dano do charm.
+
+## Ícones de Map e Calculators
+
+A arte fica em `novo-tema/` (arquivos com "Mapa" e "Ábaco"/"Calculadora" no nome). Para trocar, salve a nova lá e rode `python gerar_tema.py`: ele gera `tema/collection/icone-mapa.png`
+e `icone-calculadoras.png` (64×64).
+
+## Imagens da TibiaWiki carregadas direto (`gerar_imagens_wiki.py`)
+
+A wiki recusa o download das imagens por script, mas o navegador carrega o endereço da CDN (static.wikia.nocookie.net)
+quando a página não manda o Referer. `python gerar_imagens_wiki.py` pergunta à API da wiki esses endereços e grava
+`imagens-wiki.js` (itens de Delivery Task sem imagem local, materiais de imbuement e ícones das blessings). As páginas que usam
+(`mapa.html`, `calculadoras.html`) têm `<meta name="referrer" content="no-referrer">`.
+
+## Mounts de frente (`gerar_montarias_frente.py`)
+
+Os GIFs da wiki giram pelas 4 direções. `python gerar_montarias_frente.py` (depois de `coletar_montarias.py`) grava
+`img/montarias-frente/` só com a animação de frente e `montarias-frente.js` com o recorte de cada uma.
+
+## Menu lateral
+
+Como no tibia.com: ao abrir uma página só a seção dela fica aberta; clicar no título de uma seção abre ou fecha (sem sair
+da página) e a setinha marca o item atual (`PADRAO` em `menu.js` diz qual item marcar quando a página abre sem `#`).

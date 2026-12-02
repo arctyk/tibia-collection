@@ -6,3 +6,9 @@ novo-tema/
 
 # pesquisa de bosses (só para consulta local, não vai para o site)
 _pesquisa*
+
+# cópia do arquivo de spawns do Canary (9 MB) usada por gerar_mapa.py; o site usa mapa-spawns.js
+img/mapa/otservbr-monster.xml
+
+# cópia da lista de spots do TibiaRoute (6 MB) usada por gerar_mapa.py
+img/mapa/tibiaroute-spots.json

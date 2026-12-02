@@ -232,9 +232,13 @@ def preparar_imagens_ia():
         im.resize((600, round(600 * im.height / im.width)), Image.LANCZOS).save(os.path.join(SAIDA, "apresentacao.png"), optimize=True)
     # ícones avulsos (uma imagem por ícone): "novo-tema/*Montaria*.png" ou "*Cavalo*.png" -> icone-montarias.png
     for padroes, nome in ((("*ontaria*.png", "*avalo*.png", "*Sela*.png"), "icone-montarias"),
-                          (("*Pergaminho*.png",), "icone-news")):
+                          (("*Pergaminho*.png",), "icone-news"),
+                          (("*Mapa*.png", "*Map*.png", "*Bussola*.png", "*Compass*.png"), "icone-mapa"),
+                          (("*Calculadora*.png", "*Calculator*.png", "*Abaco*.png", "*baco*.png", "*Abacus*.png"), "icone-calculadoras")):
         # se houver mais de uma versão, vale a mais recente
-        achou = sorted({a for p in padroes for a in glob.glob(os.path.join(pasta, p))}, key=os.path.getmtime, reverse=True)
+        # (a folha antiga "Ampulheta, Coroa e Mapa" tem 3 ícones juntos e é tratada acima: não conta como ícone avulso)
+        achou = sorted({a for p in padroes for a in glob.glob(os.path.join(pasta, p)) if "Ampulheta" not in a},
+                       key=os.path.getmtime, reverse=True)
         if achou:
             p = limpa_alfa(tira_fundo(Image.open(achou[0])))
             p = p.crop(p.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())

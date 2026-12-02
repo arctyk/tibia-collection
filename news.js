@@ -8,6 +8,30 @@
 
   // tipo: "novo" (função nova), "melhoria" (ajuste do que já existia), "dados" (revisão de informações)
   var NOVIDADES = [
+    { data: "2026-12-02", tipo: "dados", titulo: "Map com spawns do TibiaRoute e calculadoras conferidas", itens: [
+      "Map: spawns revisados com o TibiaRoute (709 criaturas). Cada local tem o nome da área e um cristal: vermelho = free account, verde = premium.",
+      "Map: com o mapa afastado, as criaturas aparecem agrupadas com o número de monstros; aproximando, os grupos se desfazem.",
+      "Map: na aba Locais, clique num local para ver quantos monstros há em cada andar. Novo filtro de conta (Free/Premium).",
+      "Exercise Weapons: preços novos do NPC (434.028 / 1.562.500 / 12.500.000 gp). Exp Share: faixa de level arredondada como no jogo (100 divide com 66 a 151)."
+    ] },
+    { data: "2026-12-02", tipo: "melhoria", titulo: "Map revisado, menu lateral e calculadoras", itens: [
+      "Map: os ícones das criaturas não mudam mais de lugar ao arrastar o mapa, e todos os itens de tarefa têm imagem.",
+      "Map: ao abrir uma criatura, abas Locais (lugares com mais spawns, região e andares), Loot (itens de Delivery Task que ela dropa) e Status.",
+      "Menu lateral como no tibia.com: só a seção da página atual vem aberta, a setinha mostra onde você está e clicar numa seção abre ou fecha.",
+      "Bestiary: o Filtro avançado ganhou página própria, com botões no topo para trocar entre Criaturas e Filtro avançado.",
+      "Imbuements: agora compara gold tokens e Market para Vampirism, Void e Strike, dizendo o que fazer em cada nível.",
+      "Loot Split: transferências em tabela (quem paga, quem recebe, valor e comando). Blessings: caixa para o Twist of Fate e ícones.",
+      "Mounts: sprite de frente, animado, sem girar. Texto dos botões centralizado em todo o site."
+    ] },
+    { data: "2026-12-02", tipo: "novo", titulo: "Map, Calculators e filtro avançado do Bestiary", itens: [
+      "Nova seção Map: mapa interativo do Tibia com os 16 andares e os spawns de 678 criaturas do bestiário, com o sprite e a quantidade em cada spot.",
+      "No mapa, filtros por quantidade de spawns, faixa de HP, Delivery Task (Beginner, Adept, Expert, Master), dificuldade, classe e bestiário completo ou não; ordene por spawns, HP ou XP/HP.",
+      "Aba Itens de Tarefa: os 487 itens pedidos nas Delivery Tasks, com quem dropa cada um e onde ficam os spawns.",
+      "Aba Minhas: marque com estrela as criaturas e itens das tasks da semana e o mapa mostra só eles (salvo por personagem).",
+      "Nova seção Calculators, uma calculadora por página: Loot Split (cole o Party Hunt Analyzer e veja quem paga quem, com o comando transfer pronto), Exercise Weapons (pelo skill desejado ou pelas armas que você tem), Imbuements (materiais ou gold tokens), Exp Share, Stamina, Blessings e Charm Finder (cole o Hunt Analyzer e veja o melhor charm para cada criatura).",
+      "Filtro avançado no Bestiary: monte o filtro como quiser (Delivery Task, dificuldade, ocorrência, classe, HP, XP, fraqueza a um elemento, situação) e ordene por HP, XP, XP/HP e mais. Ex.: Delivery Task Master do menor HP para o maior.",
+      "Resistências de todas as criaturas do bestiário (TibiaWiki), usadas no filtro, no mapa e nas calculadoras."
+    ] },
     { data: "2026-11-30", tipo: "novo", titulo: "Vários personagens", itens: [
       "Novo quadro Personagem no topo das páginas: cadastre seus personagens e troque entre eles com um clique.",
       "Cada personagem tem as próprias marcações de Bosstiary, Bestiary, Outfits, Mounts e Rotações.",
@@ -90,7 +114,11 @@
     ["outfits.html", "tema/collection/icone-outfits.png", "Outfits",
       "Outfits e addons, com o que cada um pede. Marque o que já tem e veja o que falta."],
     ["montarias.html", "tema/collection/icone-montarias.png", "Mounts",
-      "As montarias do jogo e da Store, com como conseguir cada uma."]
+      "As montarias do jogo e da Store, com como conseguir cada uma."],
+    ["mapa.html", "tema/collection/icone-mapa.png", "Map",
+      "Mapa do Tibia com os spawns das criaturas, filtros de Delivery Task e os itens pedidos nas tasks."],
+    ["calculadoras.html", "tema/collection/icone-calculadoras.png", "Calculators",
+      "Loot Split, Exercise Weapons, Imbuements, Exp Share, Stamina, Blessings e Charm Finder."]
   ];
 
   function esc(s) {
@@ -129,7 +157,7 @@
       '<div class="news-topo"><div class="news-esq">' +
       '<div class="news-intro">' +
         "<p>O <b>Tibia Collection</b> é um painel para acompanhar tudo o que você coleciona no Tibia: os bosses do " +
-        "<b>Bosstiary</b>, as criaturas do <b>Bestiary</b>, os <b>Outfits</b> e as <b>Mounts</b>.</p>" +
+        "<b>Bosstiary</b>, as criaturas do <b>Bestiary</b>, os <b>Outfits</b> e as <b>Mounts</b>. E ainda um <b>Map</b> com os spawns e <b>Calculators</b> para loot, exercise weapons, imbuements, blessings e mais.</p>" +
         "<p>Marque o que já conseguiu e o painel mostra o que falta, com as informações para ir atrás de cada coisa: " +
         "como matar cada boss, onde caçar cada criatura e como conseguir cada outfit e montaria.</p>" +
         "<p>Tudo o que você marca fica salvo <b>neste navegador</b>, sem cadastro. O quadro de estatísticas na direita " +

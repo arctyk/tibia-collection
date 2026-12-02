@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="only light">
+  <title>Calculators · Tibia Collection</title>
+  <script>
+    (function () {
+      // só desliga o tema se a imagem falhar 3 vezes (uma falha passageira do servidor não derruba o visual)
+      var tentativas = 0, raiz = document.documentElement;
+      function testar() {
+        var i = new Image();
+        i.onload = function () { raiz.classList.remove("sem-tema"); };
+        i.onerror = function () {
+          if (++tentativas < 3) setTimeout(testar, 1500);
+          else raiz.classList.add("sem-tema");
+        };
+        i.src = "tema/border-1.gif" + (tentativas ? "?r=" + tentativas : "");
+      }
+      testar();
+    })();
+  </script>
+  <script>document.write('<link rel="stylesheet" href="style.css?v=' + Date.now() + '">');</script>
+</head>
+<body data-pagina="calculadoras">
+  <div class="arte" aria-hidden="true"></div>
+
+  <div id="Pagina">
+    <div id="MenuColumn">
+      <div id="LeftArtwork">
+        <a href="index.html" id="LogoLink" title="Tibia Collection"><img id="TibiaLogoArtworkTop" src="tema/logo-collection.png" alt="Tibia Collection"></a>
+      </div>
+
+      <div class="SmallMenuBox" id="BuscaBox">
+        <div class="SmallBoxTop"></div>
+        <div class="SmallBoxBorder BorderLeft"></div>
+        <div class="SmallBoxBorder BorderRight"></div>
+        <div class="SmallBoxButtonContainer">
+          <label for="busca">Buscar criatura</label>
+          <input id="busca" type="search" placeholder="Nome da criatura..." autocomplete="off">
+        </div>
+        <div class="SmallBoxBottom"></div>
+      </div>
+
+      <div id="Menu">
+        <div id="MenuTop"></div>
+        <div id="MenuItens"></div>
+        <div id="MenuBottom"></div>
+      </div>
+    </div>
+
+    <div id="ContentColumn" class="Content">
+      <div id="conteudo-calc"></div>
+      <div id="Footer">Tibia Collection: fã-site sem vínculo com a CipSoft. Fórmulas: TibiaWiki (tibia.fandom.com) e TibiaPal (tibiapal.com).
+        Visual baseado em tibia.com (CipSoft GmbH).<br>
+        Os valores das calculadoras ficam salvos neste navegador.</div>
+    </div>
+  </div>
+
+  <script>
+    var v = Date.now();
+    document.write('<script src="bestiario-dados.js?v=' + v + '"><\/script>');
+    document.write('<script src="criaturas-extra.js?v=' + v + '"><\/script>');
+    document.write('<script src="imagens-wiki.js?v=' + v + '"><\/script>');
+    document.write('<script src="criaturas-util.js?v=' + v + '"><\/script>');
+    document.write('<script src="calculadoras.js?v=' + v + '"><\/script>');
+    document.write('<script src="personagens.js?v=' + v + '"><\/script>');
+    document.write('<script src="menu.js?v=' + v + '"><\/script>');
+    document.write('<script src="bosstiary.js?v=' + v + '"><\/script>');
+    document.write('<script src="stats.js?v=' + v + '"><\/script>');
+  </script>
+</body>
+</html>

@@ -298,7 +298,16 @@
     var nC = CRIATURAS.filter(function (c) { return cores[c.nome]; }).length;
     var feitasTodas = CRIATURAS.filter(function (c) { return completos[c.nome]; });
 
-    raiz.innerHTML = barra() +
+    var nav = '<div class="calc-nav pag-nav"><a class="seg' + (modoFiltro ? "" : " ativo") + '" href="#criaturas">Criaturas</a>' +
+      '<a class="seg' + (modoFiltro ? " ativo" : "") + '" href="#filtro">Filtro avançado</a></div>';
+    if (modoFiltro) {
+      raiz.innerHTML = barra() + nav + '<div id="filtro-slot"></div>';
+      if (window.TCFiltro) window.TCFiltro.montar();
+      window.scrollTo(0, y);
+      if (window.TCStats) window.TCStats.atualizar();
+      return;
+    }
+    raiz.innerHTML = barra() + nav +
       caixa("criaturas", "Criaturas", controles() +
         '<p class="intro-itens">' + filtradas.length + " criaturas · " + pendentes.length + " faltando (" +
         milhar(soma(pendentes, function (c) { return c.pontos; })) + " pontos). As completas ficam no fim de cada classe.</p>" +
@@ -585,6 +594,21 @@
     document.getElementById("bestiarios-completos").scrollIntoView();
   }
   window.addEventListener("hashchange", abrirPeloLink);
+
+  // o filtro avançado fica sozinho (bestiario.html#filtro); o resto da página fica junto, como antes
+  var modoFiltro = location.hash === "#filtro";
+  window.addEventListener("hashchange", function () {
+    var novo = location.hash === "#filtro";
+    if (novo === modoFiltro) {
+      var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+      if (el && !novo) el.scrollIntoView();
+      return;
+    }
+    modoFiltro = novo;
+    render();
+    var alvo = !novo && location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    if (alvo && location.hash !== "#criaturas") alvo.scrollIntoView(); else window.scrollTo(0, 0);
+  });
 
   render();
   abrirPeloLink();
