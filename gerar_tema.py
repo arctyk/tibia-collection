@@ -320,8 +320,8 @@ def icones_stats():
     img/icones/st-<nome>-<px>.png"""
     from PIL import ImageSequence
     fontes = {
-        "outfit": "img/outfits/citizen-m.gif", "montaria": "img/montarias/war-horse.gif",
-        "addon": "img/itens-outfit/brutus-bloodbeards-hat.gif", "completo": "img/icones/sim.png",
+        "outfit": "img/outfitter/previa/male/mage-0.png", "montaria": "img/montarias/war-horse.gif",
+        "addon": "img/itens-outfit/ferumbras-hat.gif", "completo": "img/icones/sim.png",
         "store": "img/icones/tibia-coin-icone.png", "bestiary": "img/bestiario-icones/bestiary-icon.gif",
         "charm": "img/bestiario-icones/charm-icon.gif", "warden": "img/bestiario-icones/echo-warden.png",
         "core": "img/bestiario-icones/animus-mastery.png",
@@ -342,6 +342,8 @@ def icones_stats():
         for esc in (1, 1.5, 2):
             T = int(base * esc)
             encaixa(q, T).save(os.path.join(pasta, "st-%s-%d.png" % (nome, T)), optimize=True)
+        if nome == "outfit":   # sem reduzir: o stats.js mostra este em telas de 150% e 200% (st-outfit-33.png)
+            q.save(os.path.join(pasta, "st-%s-%d.png" % (nome, max(q.size))), optimize=True)
 
 
 def main():

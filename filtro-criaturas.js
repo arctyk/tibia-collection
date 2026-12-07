@@ -19,7 +19,7 @@
   var CLASSES = Array.from(new Set(T.lista.map(function (c) { return c.classe || "Outras"; }))).sort();
   var ORDENS = [
     ["hp-asc", "Menor HP"], ["hp-desc", "Maior HP"], ["xp-desc", "Maior XP"], ["xphp-desc", "Melhor XP/HP"],
-    ["nome", "Nome (A-Z)"], ["pontos-desc", "Mais charm points"], ["kills-asc", "Menos kills"], ["fraco-desc", "Maior fraqueza ao elemento"]
+    ["nome", "Nome (A-Z)"], ["pontos-desc", "Mais charm points"], ["kills-asc", "Menos kills para completar"], ["kills-desc", "Mais kills para completar"], ["fraco-desc", "Maior fraqueza ao elemento"]
   ];
   // atalhos prontos (o exemplo clássico: Delivery Task Master, do menor HP para o maior)
   var ATALHOS = [
@@ -37,6 +37,14 @@
 
   function salvar() { T.guardar(CHAVE, f); }
   function completos() { return T.ler("bestiarioCompletos", {}); }
+  // kills que faltam para completar: o total do bestiário menos as que você anotou na lista (0 se já completou;
+  // null se a TibiaWiki não tem o total)
+  function faltam(c, comp) {
+    if (!c.kills) return null;
+    if (comp[c.nome]) return 0;
+    var tem = T.ler("bestiarioKills", {})[c.nome] || 0;
+    return Math.max(c.kills - Math.min(tem, c.kills), 0);
+  }
   function idxElemento(id) { for (var i = 0; i < T.ELEMENTOS.length; i++) if (T.ELEMENTOS[i].id === id) return i; return -1; }
   function modFraco(c) { var e = T.elementos(c), i = idxElemento(f.fraco); return e && i >= 0 ? e[i] : null; }
 
@@ -62,13 +70,15 @@
   }
 
   function ordenar(lista) {
-    var o = f.ordem, chave, dir = 1;
+    var o = f.ordem, chave, dir = 1, comp = completos();
     if (o === "hp-asc") chave = function (c) { var v = T.hp(c); return v == null ? 1e12 : v; };
     else if (o === "hp-desc") { chave = function (c) { var v = T.hp(c); return v == null ? -1 : v; }; dir = -1; }
     else if (o === "xp-desc") { chave = function (c) { var v = T.xp(c); return v == null ? -1 : v; }; dir = -1; }
     else if (o === "xphp-desc") { chave = function (c) { var v = T.xpPorHp(c); return v == null ? -1 : v; }; dir = -1; }
     else if (o === "pontos-desc") { chave = function (c) { return c.pontos || 0; }; dir = -1; }
-    else if (o === "kills-asc") chave = function (c) { return c.kills || 1e9; };
+    // as completas (0) e as sem total ficam no fim nos dois sentidos
+    else if (o === "kills-asc") chave = function (c) { var v = faltam(c, comp); return v == null ? 1e12 : v === 0 ? 1e11 : v; };
+    else if (o === "kills-desc") { chave = function (c) { var v = faltam(c, comp); return v == null ? -2 : v === 0 ? -1 : v; }; dir = -1; }
     else if (o === "fraco-desc") { chave = function (c) { var v = modFraco(c); return v == null ? -1 : v; }; dir = -1; }
     else chave = function (c) { return T.nome(c); };
     return lista.slice().sort(function (a, b) {
@@ -125,7 +135,7 @@
   function tabelaResultados(lista, comp) {
     if (!lista.length) return '<p class="vazio-cel">Nenhuma criatura passa nesse filtro.</p>';
     var corpo = lista.slice(0, mostrar).map(function (c, i) {
-      var feito = !!comp[c.nome], xh = T.xpPorHp(c), hp = T.hp(c), xp = T.xp(c);
+      var feito = !!comp[c.nome], hp = T.hp(c), xp = T.xp(c);
       return '<tr class="' + (i % 2 ? "Even" : "Odd") + (feito ? " feito" : "") + '">' +
         '<td class="col-pos">' + (i + 1) + "</td>" +
         '<td class="col-nome"><div class="nome-cel">' + T.sprite(c, 36) + '<div class="nome-txt"><a href="' + esc(T.wiki(c.nome)) + '" target="_blank" rel="noopener"><b>' +
@@ -135,7 +145,7 @@
         '<td class="col-tarefas">' + (T.tarefas(c).map(function (t) { return T.badgeTarefa(t); }).join(" ") || '<span class="sem-dano">—</span>') + "</td>" +
         '<td class="col-num">' + (hp != null ? milhar(hp) : "?") + "</td>" +
         '<td class="col-num">' + (xp != null ? milhar(xp) : "?") + "</td>" +
-        '<td class="col-num">' + (xh != null ? xh.toFixed(2).replace(".", ",") : "—") + "</td>" +
+        '<td class="col-num col-faltam">' + celulaFaltam(c, comp) + "</td>" +
         '<td class="col-fraq">' + T.chipsElementos(c) + "</td>" +
         '<td class="col-respawn">' + (c.respawn ? esc(c.respawn) : '<span class="sem-dano">—</span>') + "</td>" +
         '<td class="col-mapa"><a class="bt-mapa" href="mapa.html#c=' + encodeURIComponent(c.nome) + '" title="Ver os spawns no mapa">Mapa</a></td>' +
@@ -143,15 +153,24 @@
     }).join("");
     return '<div class="tabela-rolagem"><table class="tabela-outfits tabela-filtro"><thead><tr>' +
       '<th class="col-pos">#</th><th>Criatura</th><th>Dificuldade</th><th>Delivery Task</th><th>HP</th><th>XP</th>' +
-      '<th title="Experiência por ponto de vida">XP/HP</th><th>Fraquezas</th><th>Respawn sugerido</th><th></th></tr></thead><tbody>' + corpo + "</tbody></table></div>" +
+      '<th title="Kills que faltam para completar o bestiário (descontando as que você anotou na lista)">Faltam</th><th>Fraquezas</th><th>Respawn sugerido</th><th></th></tr></thead><tbody>' + corpo + "</tbody></table></div>" +
       (lista.length > mostrar ? '<p class="mais-f"><button type="button" class="botao-sec bt-mais-f">Mostrar mais ' +
         Math.min(POR_PAGINA, lista.length - mostrar) + " (de " + (lista.length - mostrar) + " restantes)</button></p>" : "");
   }
 
+  function celulaFaltam(c, comp) {
+    var v = faltam(c, comp);
+    if (v == null) return "?";
+    if (v === 0) return '<span class="sem-dano" title="Bestiário completo">—</span>';
+    return "<b>" + milhar(v) + '</b><div class="sub-f">de ' + milhar(c.kills) + "</div>";
+  }
+
   function textoLista(lista) {
+    var comp = completos();
     return lista.map(function (c, i) {
-      var hp = T.hp(c), xp = T.xp(c);
+      var hp = T.hp(c), xp = T.xp(c), v = faltam(c, comp);
       return (i + 1) + ". " + T.nome(c) + " — HP " + (hp != null ? milhar(hp) : "?") + " · XP " + (xp != null ? milhar(xp) : "?") +
+        (v ? " · faltam " + milhar(v) + " kills" : "") +
         (c.respawn ? " · " + c.respawn : "");
     }).join("\n");
   }

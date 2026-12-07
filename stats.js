@@ -36,9 +36,15 @@
     "bestiario-completo": ["img/icones/bestiario-completo.png", "px-jogo"],      // Task Board: "Bestiary completed"
     "bosstiary-tracker": ["img/icones/bosstiary-tracker.png", "px-jogo"]         // janela "Bosstiary Tracker" do cliente
   };
+  // sprites maiores que 16px (o Mage tem 33x32): em telas de 150% e 200% aparecem no tamanho original, pixel por
+  // pixel (o srcset "1.5x"/"2x" faz o navegador mostrar 33/1,5 = 22px e 33/2 = 16,5px), em vez de reduzidos e borrados;
+  // em 100% fica a versão de 16px
+  var ORIGINAIS = { outfit: "img/icones/st-outfit-33.png" };
   function ico(nome) {
-    var n = NATIVOS[nome];
+    var n = NATIVOS[nome], o = ORIGINAIS[nome];
     if (n) return '<span class="st-ico st-ico-larga ' + n[1] + '"><img class="pixel" src="' + n[0] + '" alt=""></span>';
+    if (o) return '<span class="st-ico st-ico-larga px-jogo"><img class="pixel" src="img/icones/st-' + nome + '-16.png" srcset="img/icones/st-' +
+      nome + '-16.png 1x, ' + o + " 1.5x, " + o + ' 2x" alt=""></span>';
     var t = nome.indexOf("g-") === 0 ? 20 : 16, b = "img/icones/st-" + nome + "-";
     return '<img class="st-ico" src="' + b + t + '.png" srcset="' + b + t + ".png 1x, " + b + (t * 1.5) + ".png 1.5x, " +
       b + (t * 2) + '.png 2x" width="' + t + '" height="' + t + '" alt="">';

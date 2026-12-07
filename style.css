@@ -1740,6 +1740,7 @@ body.sem-rolagem { overflow: hidden; }
 .mapa-lateral { flex-basis: 250px; width: 250px; min-width: 0; }
 .mapa-painel { overflow-x: hidden; }
 .mc-local, .ml-txt { min-width: 0; }
-.mapa-layout { height: clamp(600px, calc(100vh - 120px), 1000px); }
+/* a janela inteira (título "Map" + bordas = 66px) cabe na tela; ao abrir a página, o mapa.js rola até ela */
+.mapa-layout { height: clamp(420px, calc(100vh - 74px), 1000px); }
 @media (max-width: 820px) { .mapa-layout { height: auto; } .mapa-lateral { flex-basis: auto; } }
 #mapa-box.tela-cheia .mapa-layout { height: calc(100vh - 60px); }

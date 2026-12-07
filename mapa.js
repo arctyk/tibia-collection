@@ -135,7 +135,15 @@
   // a coluna do mapa muda de largura depois que o resto da página carrega (quadros laterais, fontes): sem avisar o Leaflet,
   // ele continua achando o tamanho antigo e os ícones saem do lugar ao arrastar
   if (window.ResizeObserver) new ResizeObserver(function () { mapa.invalidateSize({ pan: false }); }).observe(document.getElementById("mapa"));
-  window.addEventListener("load", function () { mapa.invalidateSize({ pan: false }); });
+  window.addEventListener("load", function () {
+    mapa.invalidateSize({ pan: false });
+    // a janela do mapa tem a altura da tela (style.css): ao abrir a página, rola até ela para vê-la inteira.
+    // Não rola se a pessoa já tiver rolado, nem na tela estreita (lá o mapa fica embaixo da lista)
+    if (window.scrollY === 0 && window.innerWidth > 820) {
+      var topo = document.getElementById("mapa-box").getBoundingClientRect().top + window.scrollY;
+      window.scrollTo(0, Math.max(0, topo - 4));
+    }
+  });
 
   // seletor de andar (+ / número / -), como no jogo: 7 é o térreo, números menores ficam acima
   var ControleAndar = L.Control.extend({
