@@ -1496,13 +1496,42 @@ img.news-ico { width: 32px; height: 32px; }
 .resumo-f { display: flex; align-items: center; gap: 8px; margin: 4px 0 6px; font-size: 9pt; }
 .copiado-f { color: #1d7a2c; font-weight: bold; font-size: 8pt; }
 .tabela-filtro td { vertical-align: middle; }
+/* cabeçalho "Fraquezas": o título ordena pela maior fraqueza; cada ícone, pelo dano daquele elemento */
+.tabela-filtro .th-els { display: flex; gap: 2px; margin-top: 3px; }
+.tabela-filtro .th-el { display: inline-flex; align-items: center; gap: 1px; padding: 1px 2px; border: 1px solid transparent; border-radius: 2px;
+  font-size: 7pt; color: #ffd18c; cursor: pointer; opacity: .7; }
+.tabela-filtro .th-el:hover { opacity: 1; border-color: #a08a78; }
+.tabela-filtro .th-el.ativo { opacity: 1; border-color: #ffd18c; background: #2e241c; }
+.tabela-filtro .th-el img { width: 11px; height: 11px; }
+/* elemento escolhido na ordem: vem primeiro e com moldura */
+.tabela-filtro .el-mod.destaque { border: 1px solid #6a3aa8; background: #efe3ff; font-size: 8pt; }
+/* barra de progresso das kills */
+.tabela-filtro .barra-f { width: 52px; height: 4px; margin: 2px auto 0; background: #d8c4a4; border: 1px solid #a08a78; }
+.tabela-filtro .barra-f span { display: block; height: 100%; background: #4a8a2a; }
+.tabela-filtro .col-charm b { color: #3a1a00; }
+/* Echo Warden e Soul Core ao lado do nome: apagados enquanto não marcados */
+.tabela-filtro .ico-extra { height: 13px; vertical-align: -2px; margin-left: 2px; }
+.tabela-filtro .extras-f { display: inline-block; white-space: nowrap; }
+.tabela-filtro .ico-cab { vertical-align: middle; margin-left: 1px; }
+.tabela-filtro th.ordenavel { white-space: nowrap; }
+.tabela-filtro .ico-extra.apagado { opacity: .25; filter: grayscale(1); }
+.resumo-extra img { height: 12px; }
 .tabela-filtro .col-pos { width: 28px; text-align: center; color: #7a5a3a; font-size: 7.5pt; }
-.tabela-filtro .nome-cel { display: flex; align-items: center; gap: 6px; min-width: 170px; }
+.tabela-filtro .nome-cel { display: flex; align-items: center; gap: 6px; min-width: 130px; }
 .tabela-filtro .spr { flex: 0 0 38px; height: 38px; display: flex; align-items: center; justify-content: center; }
 .tabela-filtro .spr-corte { overflow: hidden; flex: none; }
 .tabela-filtro .spr img { display: block; max-width: none; image-rendering: pixelated; }
 .tabela-filtro tr.feito td { background: #d9e6c8 !important; }
 .tabela-filtro td.dif { text-align: center; font-size: 8pt; }
+/* Delivery Task: um nível por linha, para a tabela não precisar de rolagem lateral */
+.tabela-filtro td.col-tarefas { white-space: normal; width: 1%; }
+.tabela-filtro th, .tabela-filtro td { padding-left: 4px; padding-right: 4px; }
+.tabela-filtro th { white-space: normal; }
+.tabela-filtro th.col-pos { white-space: nowrap; }
+.tabela-filtro .th-els { flex-wrap: wrap; }
+.tabela-filtro .col-fraq { min-width: 70px; }   /* as fraquezas quebram em linhas */
+.tabela-filtro .col-respawn .bt-mapa { display: inline-block; margin-top: 2px; }
+.tabela-filtro td.col-tarefas > * { display: block; width: max-content; margin: 1px 0; }
 .sub-f { font-size: 7pt; color: #7a5a3a; }
 .ok-f { color: #1d7a2c; font-weight: bold; }
 .col-tarefas { white-space: nowrap; }

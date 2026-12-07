@@ -26,8 +26,9 @@
     busca: "",
     dificuldade: "",
     soTibiapal: ler("bestiarioSoTibiapal", false),
-    ordem: ler("bestiarioOrdem", { col: "nome", dir: 1 }),
-    ordemCompletas: ler("bestiarioOrdemCompletas", { col: "jogo", dir: 1 })
+    // a página sempre abre na ordem do jogo; o usuário muda depois (a escolha vale só até sair da página)
+    ordem: { col: "jogo", dir: 1 },
+    ordemCompletas: { col: "jogo", dir: 1 }
   };
 
   function esc(s) {
@@ -90,6 +91,7 @@
       warden: function (c) { return wardens[c.nome] ? 1 : 0; },
       core: function (c) { return cores[c.nome] ? 1 : 0; }
     }[o.col];
+    if (!val) { o.col = "nome"; o.dir = 1; val = function (c) { return nome(c); }; }   // ordem salva inválida: volta ao nome
     return lista.slice().sort(function (a, b) {
       var x = val(a), y = val(b);
       var r = typeof x === "number" ? x - y : String(x).localeCompare(String(y));
@@ -344,14 +346,15 @@
   }
 
   raiz.addEventListener("click", function (e) {
+    // os cabeçalhos do Filtro avançado (que mora dentro desta página) têm a ordem deles: o filtro-criaturas.js cuida
     var th = e.target.closest("th.ordenavel");
+    if (th && th.closest(".tabela-filtro")) th = null;
     if (th) {
       var col = th.getAttribute("data-col");
       var daLista = th.getAttribute("data-tab") === "completas";
       var o = daLista ? estado.ordemCompletas : estado.ordem;
       if (o.col === col) o.dir = -o.dir;
       else { o.col = col; o.dir = (col === "nome" || col === "kills" || col === "respawn" || col === "tempo" || col === "dificuldade" || col === "classe") ? 1 : -1; }
-      guardar(daLista ? "bestiarioOrdemCompletas" : "bestiarioOrdem", { col: o.col, dir: o.dir });
       render();
       return;
     }
@@ -399,8 +402,8 @@
     if (t.classList.contains("kills-in")) { salvarKills(t, true); return; }
     if (t.classList.contains("marca")) { marcar(t.getAttribute("data-tipo"), t.getAttribute("data-nome"), t.checked); return; }
     if (t.id === "f-dif") estado.dificuldade = t.value;
-    if (t.id === "f-ordem" && t.value) { estado.ordem = { col: t.value, dir: 1 }; guardar("bestiarioOrdem", estado.ordem); }
-    if (t.id === "f-ordem-c" && t.value) { estado.ordemCompletas = { col: t.value, dir: 1 }; guardar("bestiarioOrdemCompletas", estado.ordemCompletas); }
+    if (t.id === "f-ordem" && t.value) estado.ordem = { col: t.value, dir: 1 };
+    if (t.id === "f-ordem-c" && t.value) estado.ordemCompletas = { col: t.value, dir: 1, porClasse: true };
     if (t.id === "f-tibiapal") { estado.soTibiapal = t.checked; guardar("bestiarioSoTibiapal", t.checked); }
     render();
   });
