@@ -1,9 +1,13 @@
 /* Menu lateral (estilo tibia.com) compartilhado pelas páginas do painel.
-   Cada página diz quem ela é em <body data-pagina="news|bosses|outfits|bestiario|montarias|mapa|calculadoras">. */
+   Cada página diz quem ela é em <body data-pagina="news|bosses|outfits|bestiario|talisma|personagem|montarias|charms|expansoes|mapa|calculadoras">.
+   Uma seção pode reunir várias páginas (paginas: [...]); no submenu, o 3º campo é o ícone de destaque e o 4º, "secao",
+   dá um destaque mais forte (Outfits e Mounts dentro de My Character). */
 (function () {
   "use strict";
 
   var ICONE_NEWS = "tema/collection/icone-news.png";
+  // My Character: usa icone-personagem.png quando existir (gerar_tema.py); até lá, o de Outfits
+  var ICONE_PERSONAGEM = "tema/collection/icone-personagem.png";
 
   var MENU = [
     {
@@ -12,6 +16,18 @@
       sub: [
         ["Página inicial", "index.html"],
         ["Modificações", "novidades.html"]
+      ]
+    },
+    {
+      // ícone: novo-tema/Chapéu de Mago Carmesim com Esmeraldas.png -> gerar_tema.py -> icone-personagem.png
+      id: "personagem", rotulo: "My Character", pagina: "personagem.html", icone: ICONE_PERSONAGEM,
+      paginas: ["outfits", "montarias", "expansoes"],
+      sub: [
+        ["Stats", "personagem.html"],
+        // "secao": destaque mais forte que o de Rotações, com o ícone da coleção
+        ["Outfits", "outfits.html", "tema/collection/icone-outfits.png", "secao"],
+        ["Mounts", "montarias.html", "tema/collection/icone-montarias.png", "secao"],
+        ["Expansões", "expansoes.html"]
       ]
     },
     {
@@ -24,26 +40,21 @@
     },
     {
       id: "bestiario", rotulo: "Bestiary", pagina: "bestiario.html", icone: "tema/collection/icone-bestiario.png",
+      paginas: ["charms"],
       sub: [
         ["Criaturas", "bestiario.html#criaturas"],
         ["Echo Warden Killed", "bestiario.html#echo-warden"],
         ["Soul Core Completed", "bestiario.html#soul-core"],
-        ["Bestiary Completed", "bestiario.html#bestiarios-completos"]
+        ["Bestiary Completed", "bestiario.html#bestiarios-completos"],
+        ["Charms", "charms.html"]
       ]
     },
     {
-      id: "outfits", rotulo: "Outfits", pagina: "outfits.html", icone: "tema/collection/icone-outfits.png",
+      // ícone: novo-tema/Medalhão Dourado das Quatro Gemas.png -> gerar_tema.py -> icone-talisma.png
+      id: "talisma", rotulo: "Bounty Talisman", pagina: "talisma.html", icone: "tema/collection/icone-talisma.png",
       sub: [
-        ["Outfits e addons", "outfits.html#por-outfit"],
-        ["Store Outfits", "outfits.html#store"],
-        ["Itens", "outfits.html#por-item"]
-      ]
-    },
-    {
-      id: "montarias", rotulo: "Mounts", pagina: "montarias.html", icone: "tema/collection/icone-montarias.png",
-      sub: [
-        ["Mounts", "montarias.html#montarias"],
-        ["Store Mounts", "montarias.html#store"]
+        ["Progresso", "talisma.html#progresso"],
+        ["Itens de Task", "talisma.html#itens"]
       ]
     },
     {
@@ -71,8 +82,7 @@
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
   // item do submenu marcado quando a página abre sem âncora (#) que diga onde a pessoa está
-  var PADRAO = { bosses: "bosstiary.html#bosses", bestiario: "bestiario.html#criaturas", outfits: "outfits.html#por-outfit", montarias: "montarias.html#montarias",
-    calculadoras: "calculadoras.html#loot-split" };
+  var PADRAO = { bosses: "bosstiary.html#bosses", bestiario: "bestiario.html#criaturas", calculadoras: "calculadoras.html#loot-split", talisma: "talisma.html#progresso" };
 
   function arquivo() { return location.pathname.split("/").pop() || "index.html"; }
 
@@ -81,25 +91,30 @@
     if (!el) return;
     var atual = document.body.getAttribute("data-pagina");
     // como no tibia.com: ao abrir uma página, só a seção dela fica aberta; clicar numa seção abre ou fecha
-    var abertos = [atual];
+    // a seção da página: a de mesmo id ou a que reúne essa página (Bestiary: charms; My Character: personagem, outfits, montarias, expansoes)
+    var secao = MENU.filter(function (m) { return m.id === atual || (m.paginas || []).indexOf(atual) !== -1; })[0];
+    var abertos = [secao ? secao.id : atual];
     el.innerHTML = MENU.map(function (m) {
       var aberto = abertos.indexOf(m.id) !== -1;
-      var mesma = m.id === atual;
+      var mesma = aberto;
       return '<div class="menuitem' + (aberto ? " aberto" : "") + (mesma ? " atual" : "") + '" data-id="' + m.id + '">' +
         '<div class="MenuButton" role="button" tabindex="0" aria-expanded="' + aberto + '" data-pagina="' + m.pagina + '">' +
           '<div class="Button"></div>' +
           '<span class="Lights"><div class="light_lu"></div><div class="light_ld"></div><div class="light_ru"></div></span>' +
-          '<div class="Icon"><img class="icone-menu" src="' + esc(m.icone) + '" alt=""></div>' +
+          '<div class="Icon"><img class="icone-menu" src="' + esc(m.icone) + '" alt=""' +
+            (m.id === "personagem" ? ' onerror="this.onerror=null;this.src=&quot;tema/collection/icone-outfits.png&quot;"' : "") + "></div>" +
           '<div class="Label">' + esc(m.rotulo) + "</div>" +
           '<div class="Extend"></div>' +
         "</div>" +
         '<div class="Submenu">' + m.sub.map(function (s) {
           // na própria página o link vira só "#âncora" (rola sem recarregar)
-          var arq = s[1].split("#")[0], aqui = arq === arquivo();
-          var href = aqui && s[1].indexOf("#") !== -1 ? s[1].slice(s[1].indexOf("#")) : s[1];
-          return '<a class="Submenuitem' + (aqui && s[1].indexOf("#") === -1 ? " ativo" : "") + (s[2] ? " destaque" : "") + '" href="' + esc(href) + '" data-alvo="' + esc(s[1]) + '">' +
+          var arq = s[1].split("#")[0], aqui = arq === arquivo(), secao = s[3] === "secao";
+          // item em destaque forte ("secao"): leva para a página e fica aceso quando ela está aberta
+          var href = aqui && !secao && s[1].indexOf("#") !== -1 ? s[1].slice(s[1].indexOf("#")) : s[1];
+          return '<a class="Submenuitem' + (aqui && (secao || s[1].indexOf("#") === -1) ? " ativo" : "") + (s[2] ? " destaque" : "") + (secao ? " secao" : "") +
+            '" href="' + esc(href) + '" data-alvo="' + esc(s[1]) + '">' +
             '<div class="LeftChain"></div><div class="ActiveSubmenuItemIcon"></div>' +
-            '<div class="SubmenuitemLabel">' + (s[2] ? '<img class="sub-destaque-ico" src="' + esc(s[2]) + '" alt="" width="16" height="16">' : "") +
+            '<div class="SubmenuitemLabel">' + (s[2] ? '<img class="sub-destaque-ico" src="' + esc(s[2]) + '" alt="" width="' + (secao ? 22 : 16) + '" height="' + (secao ? 22 : 16) + '">' : "") +
               esc(s[0]) + "</div>" +
             '<div class="RightChain"></div></a>';
         }).join("") + "</div></div>";
@@ -123,14 +138,14 @@
       var h = location.hash, achou = false;
       el.querySelectorAll(".Submenuitem").forEach(function (a) {
         var hr = a.getAttribute("href");
-        if (hr.indexOf("#") !== 0) return;                 // link de outra página ou página inteira: marcado no render
+        if (hr.indexOf("#") !== 0 || a.classList.contains("secao")) return;   // outra página, página inteira ou cabeçalho: marcado no render
         var on = !!h && hr === h;
         a.classList.toggle("ativo", on);
         if (on) achou = true;
       });
       // sem âncora conhecida: marca o item padrão da página (ex.: Bestiary abre em Criaturas)
       if (!achou && PADRAO[atual]) {
-        var p = el.querySelector('.Submenuitem[data-alvo="' + PADRAO[atual] + '"]');
+        var p = el.querySelector('.Submenuitem:not(.secao)[data-alvo="' + PADRAO[atual] + '"]');
         if (p) p.classList.add("ativo");
       }
     }

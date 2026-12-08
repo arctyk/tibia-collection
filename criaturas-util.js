@@ -10,8 +10,8 @@
   var TAREFAS = ["Beginner", "Adept", "Expert", "Master"];
   var TAREFA_DIF = { Easy: ["Beginner", "Adept"], Medium: ["Adept", "Expert"], Hard: ["Expert", "Master"], Challenging: ["Master"] };
   var TAREFA_INFO = {
-    Beginner: "Criaturas Fáceis", Adept: "Criaturas Fáceis e Médias",
-    Expert: "Criaturas Médias e Difíceis", Master: "Criaturas Difíceis e Desafiadoras"
+    Beginner: "Criaturas Fáceis (Common e Uncommon)", Adept: "Criaturas Fáceis e Médias · level 30+",
+    Expert: "Criaturas Médias e Difíceis · level 150+", Master: "Criaturas Difíceis e Desafiadoras · level 400+"
   };
 
   var DIFS = ["Harmless", "Trivial", "Easy", "Medium", "Hard", "Challenging", "Unknown"];
@@ -43,7 +43,14 @@
   function hp(c) { return num(c.hp); }
   function xp(c) { return num(c.xp); }
   function xpPorHp(c) { var h = hp(c), x = xp(c); return h && x != null ? x / h : null; }
-  function tarefas(c) { return TAREFA_DIF[c.dificuldade] || []; }
+  // ocorrência também conta (TibiaWiki "Task Board", tibia.gg): Very Rare nunca aparece; Beginner só tem Common e Uncommon
+  function tarefas(c) {
+    if (c.raridade === "Very Rare") return [];
+    var t = TAREFA_DIF[c.dificuldade] || [];
+    return c.raridade === "Rare" ? t.filter(function (x) { return x !== "Beginner"; }) : t;
+  }
+  // level mínimo de cada dificuldade (Weekly Tasks e, desde o Winter Update 2026, Bounty Tasks)
+  var TAREFA_LEVEL = { Beginner: 1, Adept: 30, Expert: 150, Master: 400 };
   function elementos(c) { var e = EXTRA[c.nome]; return e ? e.el : null; }
   function extra(c) { return EXTRA[c.nome] || {}; }
 
@@ -90,7 +97,7 @@
 
   window.TCCriaturas = {
     lista: LISTA, extra: extra, achar: achar,
-    TAREFAS: TAREFAS, TAREFA_INFO: TAREFA_INFO, DIFS: DIFS, DIF_PT: DIF_PT, RARIDADES: RARIDADES, RARIDADE_PT: RARIDADE_PT, ELEMENTOS: ELEMENTOS,
+    TAREFAS: TAREFAS, TAREFA_INFO: TAREFA_INFO, TAREFA_LEVEL: TAREFA_LEVEL, DIFS: DIFS, DIF_PT: DIF_PT, RARIDADES: RARIDADES, RARIDADE_PT: RARIDADE_PT, ELEMENTOS: ELEMENTOS,
     esc: esc, milhar: milhar, num: num, nome: nome, wiki: wiki, ler: ler, guardar: guardar,
     hp: hp, xp: xp, xpPorHp: xpPorHp, tarefas: tarefas, elementos: elementos,
     sprite: sprite, badgeTarefa: badgeTarefa, chipsElementos: chipsElementos, imgItem: imgItem

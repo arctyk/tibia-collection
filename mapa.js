@@ -1,7 +1,8 @@
 /* Página Map: mapa interativo do Tibia com os spawns das criaturas do bestiário.
    Mapa: img/mapa/floor-NN.png (1 pixel = 1 sqm, projeto tibiamaps). Spawns: mapa-spawns.js (gerar_mapa.py).
-   Abas: Monstros (filtros como Delivery Task, HP, quantidade de spawns), Itens de Tarefa (quem dropa cada item
-   das Delivery Tasks) e Minhas (criaturas e itens marcados com estrela, salvos por personagem). */
+   Abas: Monstros (filtros como Delivery Task, dificuldade, classe; no fim, as criaturas do bestiário sem spawn
+   conhecido, com o local aproximado da TibiaWiki) e Minhas (criaturas e itens marcados com estrela, salvos por personagem).
+   Os itens das Delivery Tasks ficam em Bounty Talisman > Itens de Task (talisma.html), que abre o mapa com #i=Item. */
 (function () {
   "use strict";
 
@@ -15,6 +16,7 @@
   }
   var esc = T.esc, milhar = T.milhar;
   var M = window.MAPA, SP = window.SPAWNS, ITENS = window.TASK_ITENS || [];
+  var SEM = window.SEM_SPAWN || {};
   var ANDAR_TERREO = 7;
 
   /* ---------------- dados ---------------- */
@@ -23,23 +25,33 @@
     var s = SP[c.nome];
     // free: tem pelo menos um local de free account; premium: só em área premium; null: não se sabe (dados do Canary)
     var conta = s.s.some(function (x) { return x[6] === 0; }) ? "free" : s.s.some(function (x) { return x[6] === 1; }) ? "premium" : null;
-    return { c: c, nome: c.nome, total: s.p.length / 3, spots: s.s, hp: T.hp(c), xp: T.xp(c), xph: T.xpPorHp(c), tarefas: T.tarefas(c), conta: conta };
+    return { c: c, nome: c.nome, total: s.p.length / 3, spots: s.s, hp: T.hp(c), xp: T.xp(c), tarefas: T.tarefas(c), conta: conta };
   });
   var POR_NOME = {};
   CRIATURAS.forEach(function (k) { POR_NOME[k.nome] = k; });
+  // criaturas do bestiário sem spawn no TibiaRoute nem no Canary: p = locais aproximados (x, y, z, ...), pode ser vazio
+  var SEM_LISTA = T.lista.filter(function (c) { return SEM[c.nome] && !SP[c.nome]; }).map(function (c) {
+    return { c: c, nome: c.nome, p: SEM[c.nome], tarefas: T.tarefas(c), hp: T.hp(c) };
+  }).sort(function (a, b) { return T.nome(a.c).localeCompare(T.nome(b.c)); });
+  var SEM_NOME = {};
+  SEM_LISTA.forEach(function (k) { SEM_NOME[k.nome] = k; });
   ITENS.forEach(function (it) {
     it.criaturas = (it.drop || []).map(function (n) { var c = T.achar(n); return c && POR_NOME[c.nome]; }).filter(Boolean);
   });
 
-  var FAIXAS_SPAWN = [["1-20", 1, 20], ["21-50", 21, 50], ["51-100", 51, 100], ["100+", 101, 1e9]];
-  var FAIXAS_HP = [["Low", 0, 999, "até 999"], ["Medium", 1000, 4999, "1.000 a 4.999"], ["High", 5000, 14999, "5.000 a 14.999"], ["Very High", 15000, 1e12, "15.000 ou mais"]];
-  var ORDENS = [["spawns-desc", "Mais spawns"], ["spawns-asc", "Menos spawns"], ["xphp-desc", "Melhor XP/HP"], ["hp-asc", "Menor HP"], ["hp-desc", "Maior HP"], ["nome", "Nome A-Z"]];
+  var ORDENS = [["spawns-desc", "Mais spawns"], ["spawns-asc", "Menos spawns"], ["hp-asc", "Menor HP"], ["hp-desc", "Maior HP"], ["nome", "Nome A-Z"]];
 
-  var PADRAO = { aba: "monstros", spawns: [], hp: [], tarefas: [], difs: [], conta: [], classe: "", situacao: "", ordem: "spawns-desc", filtrosAbertos: true, cat: "" };
-  var f = Object.assign({}, PADRAO, T.ler("mapaFiltro", {}));
+  var PADRAO = { aba: "monstros", semAberto: false, tarefas: [], difs: [], conta: [], classe: "", situacao: "", ordem: "spawns-desc", filtrosAbertos: true, cat: "" };
+  function padrao() { return JSON.parse(JSON.stringify(PADRAO)); }   // cópia: os chips mexem nos arrays
+  var f = Object.assign(padrao(), T.ler("mapaFiltro", {}));
+  if (f.ordem === "xphp-desc") f.ordem = PADRAO.ordem;   // a ordem por XP/HP saiu
+  delete f.spawns; delete f.hp;   // filtros de contagem de spawns e faixa de HP saíram
+  if (f.aba !== "minhas") f.aba = "monstros";   // a aba "itens" saiu do mapa (foi para o Bounty Talisman)
   var minhas = Object.assign({ criaturas: [], itens: [] }, T.ler("mapaMinhas", {}));
   var busca = "";
-  var sel = { criatura: null, item: null };
+  var sel = { criatura: null, item: null, sem: null, grupo: null };   // grupo: várias criaturas juntas no mapa, cada uma de uma cor
+  var escolhendo = false;   // a lista está aberta para escolher a próxima criatura do grupo
+  var CORES = ["#e8412e", "#2f7fe0", "#2aa04a", "#d98a00"];   // no máximo 4 criaturas juntas
   var andar = ANDAR_TERREO;
 
   function salvarFiltro() { T.guardar("mapaFiltro", f); }
@@ -49,8 +61,6 @@
   function passa(k, comp) {
     var c = k.c;
     if (busca && T.nome(c).toLowerCase().indexOf(busca) === -1) return false;
-    if (f.spawns.length && !FAIXAS_SPAWN.some(function (x) { return f.spawns.indexOf(x[0]) !== -1 && k.total >= x[1] && k.total <= x[2]; })) return false;
-    if (f.hp.length && !FAIXAS_HP.some(function (x) { return f.hp.indexOf(x[0]) !== -1 && k.hp != null && k.hp >= x[1] && k.hp <= x[2]; })) return false;
     if (f.tarefas.length && !k.tarefas.some(function (t) { return f.tarefas.indexOf(t) !== -1; })) return false;
     if (f.difs.length && f.difs.indexOf(c.dificuldade) === -1) return false;
     if (f.conta.length && f.conta.indexOf(k.conta) === -1) return false;
@@ -64,7 +74,6 @@
     var fn = {
       "spawns-desc": function (a, b) { return b.total - a.total; },
       "spawns-asc": function (a, b) { return a.total - b.total; },
-      "xphp-desc": function (a, b) { return (b.xph || 0) - (a.xph || 0); },
       "hp-asc": function (a, b) { return (a.hp == null ? 1e12 : a.hp) - (b.hp == null ? 1e12 : b.hp); },
       "hp-desc": function (a, b) { return (b.hp || 0) - (a.hp || 0); },
       "nome": function () { return 0; }
@@ -74,6 +83,8 @@
 
   // criaturas cujos spots aparecem no mapa agora
   function criaturasNoMapa() {
+    if (sel.sem) return [];
+    if (sel.grupo) return sel.grupo;
     if (sel.criatura) return [sel.criatura];
     if (sel.item) return sel.item.criaturas;
     if (f.aba === "minhas") {
@@ -84,7 +95,6 @@
       });
       return l;
     }
-    if (f.aba === "itens") return [];
     var comp = completos();
     return CRIATURAS.filter(function (k) { return passa(k, comp); });
   }
@@ -99,7 +109,6 @@
         '<aside class="mapa-lateral">' +
           '<div class="mapa-abas" role="tablist">' +
             '<button type="button" class="seg aba-m" data-aba="monstros">Monstros</button>' +
-            '<button type="button" class="seg aba-m" data-aba="itens">Itens de Tarefa</button>' +
             '<button type="button" class="seg aba-m" data-aba="minhas">Minhas</button>' +
           "</div>" +
           '<div class="mapa-painel"></div>' +
@@ -131,19 +140,37 @@
   var camadaAndar = L.imageOverlay("img/mapa/floor-07.png", limites, { className: "mapa-andar" }).addTo(mapa);
   var camadaSpots = L.layerGroup().addTo(mapa);
   var camadaPontos = L.layerGroup().addTo(mapa);
-  mapa.setView(ll(32369 - M.x0, 32241 - M.y0), 0);   // Thais
+  var camadaAprox = L.layerGroup().addTo(mapa);
+  mapa.setView(ll(32369 - M.x0, 32241 - M.y0), 0);   // Thais (visão inicial; voltar() repete esta mesma chamada)
   // a coluna do mapa muda de largura depois que o resto da página carrega (quadros laterais, fontes): sem avisar o Leaflet,
   // ele continua achando o tamanho antigo e os ícones saem do lugar ao arrastar
   if (window.ResizeObserver) new ResizeObserver(function () { mapa.invalidateSize({ pan: false }); }).observe(document.getElementById("mapa"));
-  window.addEventListener("load", function () {
-    mapa.invalidateSize({ pan: false });
-    // a janela do mapa tem a altura da tela (style.css): ao abrir a página, rola até ela para vê-la inteira.
-    // Não rola se a pessoa já tiver rolado, nem na tela estreita (lá o mapa fica embaixo da lista)
-    if (window.scrollY === 0 && window.innerWidth > 820) {
-      var topo = document.getElementById("mapa-box").getBoundingClientRect().top + window.scrollY;
-      window.scrollTo(0, Math.max(0, topo - 4));
+  // A janela do mapa cabe na tela sem rolar a página: a altura é o que sobra entre o topo do quadro e o fim da tela,
+  // e a área do mapa fica quadrada (lado = o menor entre essa altura e a largura disponível); a lista lateral fica com o resto.
+  // Na tela estreita (≤ 820px) e na tela cheia vale o style.css.
+  var layoutEl = raiz.querySelector(".mapa-layout"), areaEl = raiz.querySelector(".mapa-area"), latEl = raiz.querySelector(".mapa-lateral"), ultimoTam = "";
+  function ajustarTamanho() {
+    if (box.classList.contains("tela-cheia") || window.innerWidth <= 820) {
+      layoutEl.style.height = ""; areaEl.style.flex = ""; latEl.style.flex = ""; latEl.style.width = ""; ultimoTam = ""; return;
     }
-  });
+    var topo = layoutEl.getBoundingClientRect().top + window.scrollY;
+    var baixo = 20;                                   // borda de baixo do quadro e um respiro
+    var alt = Math.max(360, Math.floor(window.innerHeight - topo - baixo));
+    var larg = layoutEl.clientWidth - 250 - 8;       // menos a lista lateral (mínimo 250px) e o espaço entre elas
+    var lado = Math.max(300, Math.min(alt, larg));
+    var tam = lado + "|" + window.innerWidth;
+    if (tam === ultimoTam) return;
+    ultimoTam = tam;
+    layoutEl.style.height = lado + "px";
+    areaEl.style.flex = "0 0 " + lado + "px";
+    latEl.style.flex = "1 1 250px"; latEl.style.width = "auto";
+    mapa.invalidateSize({ pan: false });
+  }
+  ajustarTamanho();
+  window.addEventListener("resize", ajustarTamanho);
+  window.addEventListener("load", ajustarTamanho);
+  // o quadro Personagem e as fontes entram depois e empurram o mapa para baixo: refaz a conta quando a coluna muda
+  if (window.ResizeObserver) new ResizeObserver(function () { ajustarTamanho(); }).observe(document.getElementById("ContentColumn"));
 
   // seletor de andar (+ / número / -), como no jogo: 7 é o térreo, números menores ficam acima
   var ControleAndar = L.Control.extend({
@@ -189,11 +216,14 @@
     else if (e.key === "Escape" && box.classList.contains("tela-cheia")) telaCheia(false);
   });
 
+  function corDe(k) { var i = sel.grupo ? sel.grupo.indexOf(k) : -1; return i === -1 ? null : CORES[i]; }
   function iconeSprite(k, n, ativo) {
+    var cor = corDe(k);
     return L.divIcon({
-      className: "spot-ic" + (ativo ? " ativo" : "") + (n > 1 ? "" : " solo"),
+      className: "spot-ic" + (ativo ? " ativo" : "") + (n > 1 ? "" : " solo") + (cor ? " com-cor" : ""),
       iconSize: [34, 34], iconAnchor: [17, 17],
-      html: T.sprite(k.c, 32) + (n > 1 ? '<span class="spot-n">' + milhar(n) + "</span>" : "")
+      html: (cor ? '<span class="spot-anel" style="border-color:' + cor + '"></span>' : "") + T.sprite(k.c, 32) +
+        (n > 1 ? '<span class="spot-n"' + (cor ? ' style="background:' + cor + ';color:#fff"' : "") + ">" + milhar(n) + "</span>" : "")
     });
   }
 
@@ -273,7 +303,7 @@
   function desenharSpots() {
     camadaSpots.clearLayers();
     var lista = criaturasNoMapa(), z = mapa.getZoom(), vis = mapa.getBounds().pad(0.3);
-    var selecionado = !!(sel.criatura || sel.item || f.aba === "minhas");
+    var selecionado = !!(sel.criatura || sel.item || sel.grupo || f.aba === "minhas");
     var n = 0;
     gruposVisiveis(lista, z, selecionado).forEach(function (g) {
       if (!vis.contains(g.p) || n++ > 1500) return;
@@ -284,6 +314,7 @@
           (s ? "<br>" + cristal(s) + esc(nomeLocal(s)) : "") + "<br>HP " + (g.k.hp != null ? milhar(g.k.hp) : "?");
       }, { direction: "top", offset: [0, -14] });
       m.on("click", function () {
+        if (sel.grupo) { if (g.n > 1 && mapa.getZoom() < ZOOM_MAX) mapa.setView(g.p, Math.min(ZOOM_MAX, mapa.getZoom() + 2)); return; }
         if (sel.criatura !== g.k) selecionarCriatura(g.k, false);
         // grupo: aproxima até ele se desfazer
         if (g.n > 1 && mapa.getZoom() < ZOOM_MAX) mapa.setView(g.p, Math.min(ZOOM_MAX, mapa.getZoom() + 2));
@@ -313,34 +344,71 @@
   var LOCAIS = window.MAPA_LOCAIS || [];
   function nomeLocal(s) { return s[7] != null && s[7] >= 0 && LOCAIS[s[7]] ? LOCAIS[s[7]] : regiao(s); }
 
+  // cidade com depot mais perto do spot, em linha reta (não conta barco nem caminho): ajuda a decidir para onde viajar
+  var COM_DEPOT = ["Thais", "Carlin", "Venore", "Ab'Dendriel", "Kazordoon", "Edron", "Darashia", "Ankrahmun", "Port Hope", "Liberty Bay",
+    "Svargrond", "Yalahar", "Farmine", "Gray Beach", "Roshamuul", "Rathleton", "Krailos", "Issavi", "Marapur", "Rookgaard", "Dawnport"];
+  var DEPOTS = CIDADES.filter(function (c) { return COM_DEPOT.indexOf(c[0]) !== -1; });
+  function depotPerto(s) {
+    var x = s[0] + M.x0, y = s[1] + M.y0, melhor = null, d = 1e12;
+    DEPOTS.forEach(function (c) { var a = c[1] - x, b = c[2] - y, q = a * a + b * b; if (q < d) { d = q; melhor = c; } });
+    return { nome: melhor[0], d: Math.round(Math.sqrt(d) / 10) * 10 };
+  }
+  function txtDepot(s) {
+    var dp = depotPerto(s);
+    return '<span class="ml-dep" title="Cidade com depot mais perto, em linha reta">' + '<span class="ml-rot">Depot</span> ' + esc(dp.nome) +
+      " <i>~" + milhar(Math.max(10, dp.d)) + " sqm</i></span>";
+  }
+
   // cada spawn da criatura escolhida, como ponto, no andar atual
   function desenharPontos() {
     camadaPontos.clearLayers();
-    var k = sel.criatura;
-    if (!k || mapa.getZoom() >= 1) return;     // de perto os grupos já se desfazem e cada spawn aparece
-    var p = SP[k.nome].p;
-    for (var i = 0; i < p.length; i += 3) {
-      if (p[i + 2] !== andar) continue;
-      camadaPontos.addLayer(L.circleMarker(ll(p[i], p[i + 1]), { radius: 4, weight: 1, color: "#000", fillColor: "#ff3b2f", fillOpacity: 0.9, interactive: false }));
-    }
+    var lista = sel.grupo || (sel.criatura ? [sel.criatura] : []);
+    if (!lista.length || mapa.getZoom() >= 1) return;     // de perto os grupos já se desfazem e cada spawn aparece
+    lista.forEach(function (k) {
+      var p = SP[k.nome].p, cor = corDe(k) || "#ff3b2f";
+      for (var i = 0; i < p.length; i += 3) {
+        if (p[i + 2] !== andar) continue;
+        camadaPontos.addLayer(L.circleMarker(ll(p[i], p[i + 1]), { radius: 4, weight: 1, color: "#000", fillColor: cor, fillOpacity: 0.9, interactive: false }));
+      }
+    });
   }
-  function desenhar() { desenharSpots(); desenharPontos(); }
+  // criatura sem spawn: um ícone tracejado em cada local aproximado (TibiaWiki), no andar atual
+  function desenharAprox() {
+    camadaAprox.clearLayers();
+    var k = sel.sem;
+    if (!k) return;
+    for (var i = 0; i < k.p.length; i += 3) {
+      if (k.p[i + 2] !== andar) continue;
+      var m = L.marker(ll(k.p[i], k.p[i + 1]), { keyboard: false, icon: L.divIcon({ className: "spot-ic aprox ativo solo", iconSize: [34, 34], iconAnchor: [17, 17], html: T.sprite(k.c, 32) }) });
+      m.bindTooltip("<b>" + esc(T.nome(k.c)) + "</b><br>Local aproximado (TibiaWiki)", { direction: "top", offset: [0, -14] });
+      camadaAprox.addLayer(m);
+    }
+    statusEl.textContent = T.nome(k.c) + " | sem spawn conhecido" + (k.p.length ? " · " + k.p.length / 3 + (k.p.length === 3 ? " local aproximado" : " locais aproximados") : "");
+  }
+  function desenhar() { desenharSpots(); desenharPontos(); desenharAprox(); }
 
   /* ---------------- seleção ---------------- */
-  function irPara(s) {
+  function irPara(s, zMin) {
     if (andar !== s[2]) trocarAndar(s[2]);
-    mapa.setView(ll(s[0], s[1]), Math.max(mapa.getZoom(), 1));
+    mapa.setView(ll(s[0], s[1]), Math.max(mapa.getZoom(), zMin || 1));
+  }
+  function selecionarSem(k) {
+    sel.sem = k; sel.criatura = null;   // o item fica: "voltar" volta para ele
+    if (k.p.length) irPara([k.p[0], k.p[1], k.p[2]]);
+    location.replace("#s=" + encodeURIComponent(k.nome));
+    desenhar();
+    renderPainel();
   }
   function selecionarCriatura(k, centralizar) {
     if (sel.criatura !== k) { abaCriatura = "locais"; localAberto = -1; }
-    sel.criatura = k;
+    sel.criatura = k; sel.sem = null; sel.grupo = null; escolhendo = false;
     if (centralizar !== false && k.spots.length) irPara(k.spots[0]);
     location.replace("#c=" + encodeURIComponent(k.nome));
     desenhar();
     renderPainel();
   }
   function selecionarItem(it) {
-    sel.item = it; sel.criatura = null;
+    sel.item = it; sel.criatura = null; sel.sem = null;
     // vai para o maior spot entre as criaturas que dropam (muitos ficam no subsolo)
     var melhor = null;
     it.criaturas.forEach(function (k) { if (k.spots[0] && (!melhor || k.spots[0][3] > melhor[3])) melhor = k.spots[0]; });
@@ -350,11 +418,89 @@
     renderPainel();
   }
   function voltar() {
-    if (sel.criatura && sel.item) sel.criatura = null;
-    else { sel.criatura = null; sel.item = null; }
+    if ((sel.criatura || sel.sem) && sel.item) { sel.criatura = null; sel.sem = null; }
+    else {
+      // de volta à lista geral: o mapa volta para a visão inicial (Thais, térreo, zoom 0)
+      sel.criatura = null; sel.item = null; sel.sem = null; sel.grupo = null; escolhendo = false;
+      if (andar !== ANDAR_TERREO) trocarAndar(ANDAR_TERREO);
+      mapa.setView(ll(32369 - M.x0, 32241 - M.y0), 0);
+    }
     location.replace("#");
     desenhar();
     renderPainel();
+  }
+
+  // link que abre o mapa direto num spawn: #c=Criatura&spot=N (N começa em 1, na ordem da lista de locais)
+  function linkSpot(k, i) { return location.href.split("#")[0] + "#c=" + encodeURIComponent(k.nome) + "&spot=" + (i + 1); }
+  function copiarLink(bt, url) {
+    var rot = bt.querySelector("span"), antes = rot.textContent;
+    function ok() { rot.textContent = "Link copiado!"; setTimeout(function () { rot.textContent = antes; }, 1600); }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(ok, function () { window.prompt("Copie o link:", url); });
+    else window.prompt("Copie o link:", url);
+  }
+
+  /* várias criaturas juntas: cada uma com uma cor, e a lista dos lugares onde duas ou mais caçam perto uma da outra */
+  function hashGrupo() { return "#g=" + sel.grupo.map(function (k) { return encodeURIComponent(k.nome); }).join(","); }
+  var cacheComuns = { chave: "", lista: [] };
+  // um "lugar em comum" é um spot de uma criatura com spots de outra(s) a até RAIO sqm, com andares que se cruzam
+  function lugaresComuns() {
+    var chave = sel.grupo.map(function (k) { return k.nome; }).join(",");
+    if (cacheComuns.chave === chave) return cacheComuns.lista;
+    var RAIO2 = 50 * 50, todos = [];
+    sel.grupo.forEach(function (k, ci) { k.spots.forEach(function (s) { todos.push({ s: s, ci: ci }); }); });
+    function perto(a, b) {
+      var dx = a.s[0] - b.s[0], dy = a.s[1] - b.s[1];
+      return dx * dx + dy * dy <= RAIO2 && a.s[4] <= b.s[5] && b.s[4] <= a.s[5];
+    }
+    var cands = todos.map(function (a) {
+      var por = {};
+      todos.forEach(function (b) { if (perto(a, b)) por[b.ci] = (por[b.ci] || 0) + b.s[3]; });
+      var cis = Object.keys(por);
+      return { a: a, s: a.s, por: por, n: cis.length, mobs: cis.reduce(function (t, c) { return t + por[c]; }, 0) };
+    }).filter(function (c) { return c.n >= 2; }).sort(function (x, y) { return y.n - x.n || y.mobs - x.mobs; });
+    var usados = [], res = [];
+    cands.forEach(function (c) {
+      if (usados.some(function (u) { return perto(u, c.a); })) return;
+      usados.push(c.a); res.push(c);
+    });
+    cacheComuns = { chave: chave, lista: res };
+    return res;
+  }
+  function atualizarGrupo(centralizar) {
+    location.replace(hashGrupo());
+    var com = lugaresComuns();
+    if (centralizar && com.length) irPara(com[0].s, 1);
+    desenhar(); renderPainel(); painel.scrollTop = 0;
+  }
+  function desfazerGrupo() {   // sobrou uma criatura: volta para o painel dela
+    var k = sel.grupo[0];
+    sel.grupo = null; escolhendo = false;
+    selecionarCriatura(k, false);
+  }
+  function bolinha(k) { return '<span class="mg-cor" style="background:' + corDe(k) + '"></span>'; }
+  function painelGrupo() {
+    var g = sel.grupo, com = lugaresComuns();
+    return '<div class="mc-cab compacto"><button type="button" class="bt-voltar" title="Voltar" aria-label="Voltar">‹</button>' +
+        '<div class="mc-cab-txt"><div class="mc-linha1"><b class="mc-nome">Criaturas juntas</b></div>' +
+        '<div class="mc-num"><span><b>' + g.length + "</b> criaturas</span><span><b>" + milhar(g.reduce(function (t, k) { return t + k.total; }, 0)) + "</b> spawns</span></div></div></div>" +
+      '<ul class="lista-m mg-lista">' + g.map(function (k) {
+        return '<li class="lm">' + bolinha(k) + T.sprite(k.c, 28) + '<span class="lm-txt"><b>' + esc(T.nome(k.c)) + "</b><small>" +
+          k.tarefas.map(function (t) { return T.badgeTarefa(t, true); }).join("") + " " + milhar(k.total) + " spawns</small></span>" +
+          '<button type="button" class="mg-tirar" data-tirar="' + esc(k.nome) + '" title="Tirar do mapa" aria-label="Tirar ' + esc(T.nome(k.c)) + '">×</button></li>';
+      }).join("") + "</ul>" +
+      (g.length < CORES.length ? '<button type="button" class="botao-sec bt-add-grupo">+ Adicionar criatura</button>' : "") +
+      '<div class="mc-sec">Lugares com mais de uma delas (' + com.length + ")</div>" +
+      (com.length ? '<ol class="mc-locais">' + com.slice(0, 60).map(function (c, i) {
+        var andaresTxt = c.s[4] === c.s[5] ? nomeAndar(c.s[4]) : nomeAndar(c.s[4]) + " a " + nomeAndar(c.s[5]);
+        return '<li class="ml-item"><button type="button" class="mc-local' + (andar >= c.s[4] && andar <= c.s[5] ? " aqui" : "") + '" data-comum="' + i + '">' +
+          '<span class="ml-n">#' + (i + 1) + "</span>" +
+          '<span class="ml-txt"><b>' + esc(nomeLocal(c.s)) + cristal(c.s) + '</b><small class="mg-pts">' + g.map(function (k, ci) {
+            return c.por[ci] ? '<span title="' + esc(T.nome(k.c)) + '">' + bolinha(k) + milhar(c.por[ci]) + "</span>" : "";
+          }).join("") + '</small><small><span class="ml-rot">Andar</span> ' + andaresTxt + " " + txtDepot(c.s) + "</small></span>" +
+          '<span class="ml-mobs">' + milhar(c.mobs) + "<small>mobs</small></span></button></li>";
+      }).join("") + "</ol>" : '<p class="vazio-cel">Nenhum lugar com duas delas perto uma da outra.</p>') +
+      '<p class="ctrl-dica">Lugares onde os spawns de duas ou mais ficam a até 50 sqm um do outro, em andares que se cruzam. ' +
+        "Bom para fazer duas tasks ou dois bestiários na mesma caçada.</p>";
   }
 
   /* ---------------- painel lateral ---------------- */
@@ -386,8 +532,6 @@
     return '<div class="mapa-filtros">' +
       '<button type="button" class="bt-filtros" aria-expanded="' + f.filtrosAbertos + '"><span class="seta-bt' + (f.filtrosAbertos ? " aberta" : "") + '"></span>Filtros</button>' +
       (f.filtrosAbertos ?
-        '<div class="mf-grupo"><span class="mf-rot">Contagem de spawns</span>' + FAIXAS_SPAWN.map(function (x) { return chip("spawns", x[0], x[0]); }).join("") + "</div>" +
-        '<div class="mf-grupo"><span class="mf-rot">Faixa de HP</span>' + FAIXAS_HP.map(function (x) { return chip("hp", x[0], x[0], "HP " + x[3]); }).join("") + "</div>" +
         '<div class="mf-grupo"><span class="mf-rot">Delivery Task</span>' + T.TAREFAS.map(function (t) { return chip("tarefas", t, t, T.TAREFA_INFO[t]); }).join("") + "</div>" +
         '<div class="mf-grupo"><span class="mf-rot">Conta</span>' + chip("conta", "free", "Free", "Tem spawn em área de free account") +
           chip("conta", "premium", "Premium", "Só em área premium") + "</div>" +
@@ -436,16 +580,18 @@
         for (var j = 0; j < por.length; j += 2) linhas.push([por[j], por[j + 1]]);
         return '<li class="ml-item' + (aberto ? " aberto" : "") + '"><button type="button" class="mc-local' + (aqui ? " aqui" : "") + '" data-spot="' + i + '" aria-expanded="' + aberto + '">' +
           '<span class="ml-n">#' + (i + 1) + "</span>" +
-          '<span class="ml-txt"><b>' + esc(nomeLocal(sp)) + cristal(sp) + '</b><small><span class="ml-rot">Andar</span> ' + andaresTxt + "</small></span>" +
+          '<span class="ml-txt"><b>' + esc(nomeLocal(sp)) + cristal(sp) + '</b><small><span class="ml-rot">Andar</span> ' + andaresTxt + " " + txtDepot(sp) + "</small></span>" +
           '<span class="ml-mobs">' + milhar(sp[3]) + "<small>mobs</small></span>" +
-          (linhas.length > 1 ? '<span class="ml-seta" aria-hidden="true"></span>' : "") + "</button>" +
-          (aberto && linhas.length > 1 ? '<div class="ml-andares">' + linhas.map(function (l) {
+          '<span class="ml-seta" aria-hidden="true"></span></button>' +
+          (aberto ? '<div class="ml-andares">' + (linhas.length > 1 ? linhas.map(function (l) {
             return '<button type="button" class="ml-andar' + (l[0] === andar ? " ativo" : "") + '" data-spot-andar="' + i + ":" + l[0] + '"><span>' + nomeAndar(l[0]) + "</span><span>" +
               milhar(l[1]) + (l[1] === 1 ? " mob" : " mobs") + "</span></button>";
-          }).join("") + "</div>" : "") + "</li>";
+          }).join("") : "") +
+          '<button type="button" class="ml-andar ml-link" data-link="' + i + '" title="Copia um link que abre o mapa direto neste spawn">' +
+            "<span>Copiar link deste spawn</span><span>🔗</span></button></div>" : "") + "</li>";
       }).join("") + "</ol>" +
       '<p class="ctrl-dica"><span class="cristal free"></span> free account · <span class="cristal premium"></span> premium account. ' +
-      "Clique num local para ir até ele e ver os monstros por andar.</p>";
+      "Clique num local para ir até ele, ver os monstros por andar e copiar o link do spawn. Depot: cidade com depot mais perto, em linha reta.</p>";
     }
     // cabeçalho compacto (uma linha de nome e uma de números) para sobrar espaço para a lista de locais
     var num = function (v, rot) { return '<span><b>' + v + "</b> " + rot + "</span>"; };
@@ -453,7 +599,8 @@
         '<div class="mc-cab-txt"><div class="mc-linha1"><b class="mc-nome">' + esc(T.nome(c)) + "</b>" + estrela("criatura", k.nome) +
           k.tarefas.map(function (t) { return T.badgeTarefa(t, true); }).join("") + "</div>" +
         '<div class="mc-num">' + num(k.hp != null ? milhar(k.hp) : "?", "HP") + num(k.xp != null ? milhar(k.xp) : "?", "XP") +
-          num(k.xph != null ? k.xph.toFixed(2).replace(".", ",") : "—", "XP/HP") + num(milhar(k.total), "spawns") + "</div></div></div>" +
+          num(milhar(k.total), "spawns") + "</div></div></div>" +
+      '<button type="button" class="bt-juntar" title="Mostra os spawns desta e de outras criaturas ao mesmo tempo, cada uma de uma cor">+ Ver junto com outra criatura</button>' +
       '<div class="mapa-abas mc-abas">' + [["locais", "Locais (" + ls.length + ")"], ["loot", "Loot (" + its.length + ")"], ["status", "Status"]].map(function (a) {
         return '<button type="button" class="seg aba-c' + (abaCriatura === a[0] ? " ativo" : "") + '" data-aba-c="' + a[0] + '">' + a[1] + "</button>";
       }).join("") + "</div>" + corpo;
@@ -462,6 +609,9 @@
   function painelItem(it) {
     var lista = it.criaturas.slice().sort(function (a, b) { return b.total - a.total; });
     var sem = (it.drop || []).filter(function (n) { var c = T.achar(n); return !(c && POR_NOME[c.nome]); });
+    // as do bestiário sem spawn conhecido viram linhas clicáveis (local aproximado); o resto (bosses etc.) fica só no texto
+    var semB = sem.map(function (n) { var c = T.achar(n); return c && SEM_NOME[c.nome]; }).filter(Boolean);
+    sem = sem.filter(function (n) { var c = T.achar(n); return !(c && SEM_NOME[c.nome]); });
     return '<div class="mc-cab compacto"><button type="button" class="bt-voltar" title="Voltar" aria-label="Voltar">‹</button>' +
         '<span class="lm-item"><img src="' + esc(T.imgItem(it)) + '" alt=""></span>' +
         '<div class="mc-cab-txt"><div class="mc-linha1"><b class="mc-nome">' + esc(it.nome) + "</b>" + estrela("item", it.nome) + "</div>" +
@@ -469,42 +619,79 @@
         (it.npc ? "<span>NPC <b>" + milhar(it.npc) + "</b> gp</span>" : "") + "</div></div></div>" +
       '<div class="mc-sec">Criaturas que dropam (' + lista.length + ")</div>" +
       (lista.length ? '<ul class="lista-m">' + lista.map(function (k) { return linhaCriatura(k); }).join("") + "</ul>" : '<p class="vazio-cel">Nenhuma criatura com spawn no mapa.</p>') +
-      (sem.length ? '<p class="ctrl-dica">Também dropam (sem spawn no mapa): ' + esc(sem.join(", ")) + ".</p>" : "");
+      (semB.length ? '<div class="mc-sec">Sem spawn conhecido (' + semB.length + ')</div><ul class="lista-m">' + semB.map(linhaSem).join("") + "</ul>" : "") +
+      (sem.length ? '<p class="ctrl-dica">Também dropam (fora do bestiário, como bosses): ' + esc(sem.join(", ")) + ".</p>" : "") +
+      '<p class="mc-links"><a href="talisma.html#itens">Todos os Itens de Task</a> · <a href="' + esc(T.wiki(it.nome)) + '" target="_blank" rel="noopener">Ver na TibiaWiki</a></p>';
+  }
+
+  function linhaSem(k) {
+    return '<li class="lm"><button type="button" class="lm-bt" data-sem="' + esc(k.nome) + '">' + T.sprite(k.c, 28) +
+      '<span class="lm-txt"><b>' + esc(T.nome(k.c)) + "</b><small>" + k.tarefas.map(function (t) { return T.badgeTarefa(t, true); }).join("") +
+      " HP " + (k.hp != null ? milhar(k.hp) : "?") + " · " + (k.p.length ? "local aproximado" : "sem local no mapa") + "</small></span></button>" +
+      estrela("criatura", k.nome) + "</li>";
+  }
+  function painelSem(k) {
+    var c = k.c, locs = [];
+    for (var i = 0; i < k.p.length; i += 3) locs.push([k.p[i], k.p[i + 1], k.p[i + 2]]);
+    return '<div class="mc-cab compacto"><button type="button" class="bt-voltar" title="Voltar" aria-label="Voltar">‹</button>' + T.sprite(c, 32) +
+        '<div class="mc-cab-txt"><div class="mc-linha1"><b class="mc-nome">' + esc(T.nome(c)) + "</b>" +
+          k.tarefas.map(function (t) { return T.badgeTarefa(t, true); }).join("") + "</div>" +
+        '<div class="mc-num"><span><b>' + (k.hp != null ? milhar(k.hp) : "?") + "</b> HP</span><span><b>" + (T.xp(c) != null ? milhar(T.xp(c)) : "?") + "</b> XP</span></div></div></div>" +
+      '<p class="ctrl-dica">Sem spawn conhecido no mapa: as fontes de spawns (TibiaRoute e Canary) não têm esta criatura. ' +
+        "Costuma ser criatura de área nova, de quest, de raid ou de evento.</p>" +
+      (c.locais ? '<div class="mc-sec">Onde fica (TibiaWiki)</div><p class="mc-resp">' + esc(c.locais) + "</p>" : "") +
+      (locs.length ? '<div class="mc-sec">Locais aproximados</div><ol class="mc-locais">' + locs.map(function (l, i) {
+        return '<li class="ml-item"><button type="button" class="mc-local' + (l[2] === andar ? " aqui" : "") + '" data-aprox="' + i + '"><span class="ml-n">#' + (i + 1) + "</span>" +
+          '<span class="ml-txt"><b>' + esc(regiao(l)) + '</b><small><span class="ml-rot">Andar</span> ' + nomeAndar(l[2]) + "</small></span></button></li>";
+      }).join("") + "</ol>" : '<p class="vazio-cel">A TibiaWiki não dá coordenadas para esta criatura.</p>') +
+      '<p class="mc-links"><a href="' + esc(T.wiki(c.nome)) + '" target="_blank" rel="noopener">Ver na TibiaWiki</a></p>';
   }
 
   var mostrarN = 80;
   function renderPainel() {
     raiz.querySelectorAll(".aba-m").forEach(function (b) { b.classList.toggle("ativo", b.getAttribute("data-aba") === f.aba); });
     var h;
-    if (sel.criatura) h = painelCriatura(sel.criatura);
+    if (escolhendo) h = '<div class="mg-escolha">Escolha a criatura para ver junto com ' +
+      sel.grupo.map(function (k) { return bolinha(k) + "<b>" + esc(T.nome(k.c)) + "</b>"; }).join(", ") +
+      '. <button type="button" class="botao-sec bt-cancelar-escolha">Cancelar</button></div>' + listaMonstros();
+    else if (sel.sem) h = painelSem(sel.sem);
+    else if (sel.criatura) h = painelCriatura(sel.criatura);
+    else if (sel.grupo) h = painelGrupo();
     else if (sel.item) h = painelItem(sel.item);
-    else if (f.aba === "itens") {
-      var cats = Array.from(new Set(ITENS.map(function (i) { return i.cat; })));
-      var its = ITENS.filter(function (i) { return (!f.cat || i.cat === f.cat) && (!busca || i.nome.toLowerCase().indexOf(busca) !== -1 ||
-        i.criaturas.some(function (k) { return T.nome(k.c).toLowerCase().indexOf(busca) !== -1; })); })
-        .sort(function (a, b) { return a.nome.localeCompare(b.nome); });
-      h = '<p class="ctrl-dica">Itens pedidos nas Delivery Tasks (TibiaWiki). Clique para ver quem dropa e onde.</p>' +
-        '<div class="mf-grupo"><label class="mf-rot" for="mf-cat">Tipo</label><select id="mf-cat" data-campo="cat"><option value="">Todos</option>' +
-        cats.map(function (c) { return "<option" + (c === f.cat ? " selected" : "") + ">" + esc(c) + "</option>"; }).join("") + "</select></div>" +
-        '<div class="mf-conta">' + its.length + " itens</div>" +
-        '<ul class="lista-m">' + its.slice(0, mostrarN).map(linhaItem).join("") + "</ul>" +
-        (its.length > mostrarN ? '<button type="button" class="botao-sec bt-mais-m">Mostrar mais</button>' : "");
-    } else if (f.aba === "minhas") {
-      var cs = minhas.criaturas.map(function (n) { return POR_NOME[n]; }).filter(Boolean);
+    else if (f.aba === "minhas") {
+      var cs = minhas.criaturas.map(function (n) { return POR_NOME[n] || SEM_NOME[n]; }).filter(Boolean);
       var is = minhas.itens.map(function (n) { return ITENS.filter(function (x) { return x.nome === n; })[0]; }).filter(Boolean);
       h = '<p class="ctrl-dica">Marque ☆ nas criaturas e itens das suas tasks da semana. O mapa mostra só eles. Fica salvo por personagem.</p>' +
         (cs.length || is.length ? "" : '<p class="vazio-cel">Nada marcado ainda.</p>') +
-        (cs.length ? '<div class="mc-sec">Criaturas</div><ul class="lista-m">' + cs.map(function (k) { return linhaCriatura(k); }).join("") + "</ul>" : "") +
+        (cs.length ? '<div class="mc-sec">Criaturas</div><ul class="lista-m">' + cs.map(function (k) { return k.spots ? linhaCriatura(k) : linhaSem(k); }).join("") + "</ul>" : "") +
         (is.length ? '<div class="mc-sec">Itens</div><ul class="lista-m">' + is.map(linhaItem).join("") + "</ul>" : "") +
         (cs.length || is.length ? '<button type="button" class="botao-sec bt-limpar-minhas">Limpar Minhas</button>' : "");
-    } else {
-      var comp = completos();
-      var lista = ordenar(CRIATURAS.filter(function (k) { return passa(k, comp); }));
+    } else h = listaMonstros();
+    painel.innerHTML = h;
+  }
+  function listaMonstros() {
+      var h, comp = completos();
+      var lista = ordenar(CRIATURAS.filter(function (k) { return passa(k, comp) && !(escolhendo && sel.grupo.indexOf(k) !== -1); }));
       h = filtros() + '<div class="mf-conta">' + lista.length + " monstros</div>" +
         '<ul class="lista-m">' + lista.slice(0, mostrarN).map(function (k) { return linhaCriatura(k); }).join("") + "</ul>" +
         (lista.length > mostrarN ? '<button type="button" class="botao-sec bt-mais-m">Mostrar mais (' + (lista.length - mostrarN) + ")</button>" : "");
-    }
-    painel.innerHTML = h;
+      // no fim: as criaturas sem spawn conhecido (só a busca e os filtros de Delivery Task, dificuldade e classe valem para elas)
+      var sem = SEM_LISTA.filter(function (k) {
+        var c = k.c;
+        if (busca && T.nome(c).toLowerCase().indexOf(busca) === -1) return false;
+        if (f.tarefas.length && !k.tarefas.some(function (t) { return f.tarefas.indexOf(t) !== -1; })) return false;
+        if (f.difs.length && f.difs.indexOf(c.dificuldade) === -1) return false;
+        if (f.classe && (c.classe || "Outras") !== f.classe) return false;
+        if (f.situacao === "faltando" && comp[c.nome]) return false;
+        if (f.situacao === "completas" && !comp[c.nome]) return false;
+        return !f.conta.length;
+      });
+      // escolhendo a próxima criatura do grupo, as sem spawn não entram (não têm o que mostrar junto)
+      if (sem.length && !escolhendo) h += '<button type="button" class="bt-filtros bt-sem" aria-expanded="' + (f.semAberto || !!busca) + '"><span class="seta-bt' + (f.semAberto || busca ? " aberta" : "") + '"></span>' +
+        "Sem spawn no mapa (" + sem.length + ")</button>" +
+        (f.semAberto || busca ? '<p class="ctrl-dica">Criaturas do bestiário que as fontes de spawns não têm (área nova, quest, raid ou evento). Clique para ver o local pela TibiaWiki.</p>' +
+          '<ul class="lista-m">' + sem.map(linhaSem).join("") + "</ul>" : "");
+      return h;
   }
 
   /* ---------------- eventos ---------------- */
@@ -512,7 +699,7 @@
     var b = e.target.closest("button");
     if (!b || !raiz.contains(b) || b.closest(".leaflet-control")) return;
     if (b.classList.contains("aba-m")) {
-      f.aba = b.getAttribute("data-aba"); sel.criatura = null; sel.item = null; mostrarN = 80;
+      f.aba = b.getAttribute("data-aba"); sel.criatura = null; sel.item = null; sel.sem = null; sel.grupo = null; escolhendo = false; mostrarN = 80;
       location.replace("#"); salvarFiltro(); desenhar(); renderPainel(); painel.scrollTop = 0; return;
     }
     if (b.classList.contains("estrela")) {
@@ -520,7 +707,20 @@
       if (i === -1) lista.push(n); else lista.splice(i, 1);
       salvarMinhas(); renderPainel(); if (f.aba === "minhas") desenhar(); return;
     }
-    if (b.hasAttribute("data-criatura")) { selecionarCriatura(POR_NOME[b.getAttribute("data-criatura")]); painel.scrollTop = 0; return; }
+    if (b.hasAttribute("data-sem")) { selecionarSem(SEM_NOME[b.getAttribute("data-sem")]); painel.scrollTop = 0; return; }
+    if (b.hasAttribute("data-aprox")) {
+      var ai = 3 * +b.getAttribute("data-aprox"), pk = sel.sem.p;
+      irPara([pk[ai], pk[ai + 1], pk[ai + 2]]); renderPainel(); return;
+    }
+    if (b.classList.contains("bt-sem")) { f.semAberto = !f.semAberto; salvarFiltro(); renderPainel(); return; }
+    if (b.hasAttribute("data-criatura")) {
+      var kc = POR_NOME[b.getAttribute("data-criatura")];
+      if (escolhendo) {
+        if (sel.grupo.indexOf(kc) === -1 && sel.grupo.length < CORES.length) sel.grupo.push(kc);
+        escolhendo = false; buscaEl.value = ""; busca = ""; atualizarGrupo(true); return;
+      }
+      selecionarCriatura(kc); painel.scrollTop = 0; return;
+    }
     if (b.hasAttribute("data-item")) {
       var nome = b.getAttribute("data-item");
       selecionarItem(ITENS.filter(function (x) { return x.nome === nome; })[0]); painel.scrollTop = 0; return;
@@ -529,9 +729,25 @@
     if (b.hasAttribute("data-andar")) { trocarAndar(+b.getAttribute("data-andar")); renderPainel(); return; }
     if (b.hasAttribute("data-spot")) {
       var si = +b.getAttribute("data-spot");
-      localAberto = localAberto === si && (sel.criatura.spots[si][8] || []).length > 2 ? -1 : si;
+      localAberto = localAberto === si ? -1 : si;
+      location.replace("#c=" + encodeURIComponent(sel.criatura.nome) + (localAberto === si ? "&spot=" + (si + 1) : ""));
       irPara(sel.criatura.spots[si]); renderPainel(); return;
     }
+    if (b.hasAttribute("data-link")) { copiarLink(b, linkSpot(sel.criatura, +b.getAttribute("data-link"))); return; }
+    // várias criaturas juntas
+    if (b.classList.contains("bt-juntar")) {
+      sel.grupo = [sel.criatura]; sel.criatura = null; escolhendo = true; f.aba = "monstros"; mostrarN = 80;
+      location.replace(hashGrupo()); desenhar(); renderPainel(); painel.scrollTop = 0; return;
+    }
+    if (b.classList.contains("bt-add-grupo")) { escolhendo = true; mostrarN = 80; renderPainel(); painel.scrollTop = 0; return; }
+    if (b.classList.contains("bt-cancelar-escolha")) { escolhendo = false; if (sel.grupo.length === 1) desfazerGrupo(); else renderPainel(); return; }
+    if (b.hasAttribute("data-tirar")) {
+      var ti = sel.grupo.indexOf(POR_NOME[b.getAttribute("data-tirar")]);
+      if (ti !== -1) sel.grupo.splice(ti, 1);
+      if (sel.grupo.length === 1) desfazerGrupo(); else atualizarGrupo(false);
+      return;
+    }
+    if (b.hasAttribute("data-comum")) { irPara(lugaresComuns()[+b.getAttribute("data-comum")].s, 2); return; }
     if (b.hasAttribute("data-spot-andar")) {
       var pa = b.getAttribute("data-spot-andar").split(":"), sp = sel.criatura.spots[+pa[0]];
       trocarAndar(+pa[1]); mapa.setView(ll(sp[0], sp[1]), Math.max(mapa.getZoom(), 1)); renderPainel(); return;
@@ -540,7 +756,7 @@
       var g = b.getAttribute("data-grupo"), v = b.getAttribute("data-valor"), j = f[g].indexOf(v);
       if (j === -1) f[g].push(v); else f[g].splice(j, 1);
     } else if (b.classList.contains("bt-filtros")) f.filtrosAbertos = !f.filtrosAbertos;
-    else if (b.classList.contains("bt-limpar-m")) f = Object.assign({}, PADRAO, { aba: f.aba });
+    else if (b.classList.contains("bt-limpar-m")) f = Object.assign(padrao(), { aba: f.aba });
     else if (b.classList.contains("bt-voltar")) { voltar(); return; }
     else if (b.classList.contains("bt-mais-m")) { mostrarN += 80; renderPainel(); return; }
     else if (b.classList.contains("bt-limpar-minhas")) { if (window.confirm("Tirar todas as criaturas e itens de Minhas?")) { minhas = { criaturas: [], itens: [] }; salvarMinhas(); } }
@@ -556,7 +772,8 @@
   });
   buscaEl.addEventListener("input", function () {
     busca = buscaEl.value.trim().toLowerCase();
-    if (sel.criatura || sel.item) { sel.criatura = null; sel.item = null; location.replace("#"); }
+    // escolhendo a próxima criatura do grupo, a busca só filtra a lista
+    if (!escolhendo && (sel.criatura || sel.item || sel.sem || sel.grupo)) { sel.criatura = null; sel.item = null; sel.sem = null; sel.grupo = null; location.replace("#"); }
     if (f.aba === "minhas") f.aba = "monstros";
     mostrarN = 80; desenhar(); renderPainel();
   });
@@ -565,15 +782,31 @@
     box.classList.toggle("tela-cheia", on);
     document.body.classList.toggle("sem-rolagem", on);
     raiz.querySelector(".bt-tela-cheia").textContent = on ? "Sair da tela cheia" : "Tela cheia";
+    ajustarTamanho();
     setTimeout(function () { mapa.invalidateSize(); desenharSpots(); }, 50);
   }
 
   /* ---------------- início: #c=Criatura ou #i=Item abre direto ---------------- */
   trocarAndar(ANDAR_TERREO);
-  var h = decodeURIComponent(location.hash.slice(1));
-  if (h.indexOf("c=") === 0 && POR_NOME[h.slice(2)]) { f.aba = "monstros"; selecionarCriatura(POR_NOME[h.slice(2)]); }
+  // #c=Criatura&spot=N abre num spawn; #g=A,B,C abre várias criaturas juntas
+  var cru = location.hash.slice(1), partes = cru.split("&"), h = decodeURIComponent(partes[0] || "");
+  var spotN = 0;
+  partes.slice(1).forEach(function (p) { var m = /^spot=(\d+)$/.exec(p); if (m) spotN = +m[1]; });
+  var doGrupo = cru.indexOf("g=") === 0 ? partes[0].slice(2).split(",").map(function (n) { return POR_NOME[decodeURIComponent(n)]; }).filter(Boolean) : [];
+  if (doGrupo.length > 1) { f.aba = "monstros"; sel.grupo = doGrupo.slice(0, CORES.length); atualizarGrupo(true); }
+  else if (doGrupo.length === 1) { f.aba = "monstros"; selecionarCriatura(doGrupo[0]); }
+  else if (h.indexOf("c=") === 0 && POR_NOME[h.slice(2)]) {
+    var kh = POR_NOME[h.slice(2)];
+    f.aba = "monstros"; selecionarCriatura(kh);
+    if (spotN >= 1 && spotN <= kh.spots.length) {
+      localAberto = spotN - 1;
+      location.replace("#c=" + encodeURIComponent(kh.nome) + "&spot=" + spotN);
+      irPara(kh.spots[spotN - 1], 2); renderPainel();
+    }
+  }
+  else if ((h.indexOf("c=") === 0 || h.indexOf("s=") === 0) && SEM_NOME[h.slice(2)]) { f.aba = "monstros"; selecionarSem(SEM_NOME[h.slice(2)]); }
   else if (h.indexOf("i=") === 0) {
     var it = ITENS.filter(function (x) { return x.nome === h.slice(2); })[0];
-    if (it) { f.aba = "itens"; selecionarItem(it); } else renderPainel();
+    if (it) { f.aba = "monstros"; selecionarItem(it); } else renderPainel();
   } else renderPainel();
 })();

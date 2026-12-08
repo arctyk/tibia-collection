@@ -234,7 +234,10 @@ def preparar_imagens_ia():
     for padroes, nome in ((("*ontaria*.png", "*avalo*.png", "*Sela*.png"), "icone-montarias"),
                           (("*Pergaminho*.png",), "icone-news"),
                           (("*Mapa*.png", "*Map*.png", "*Bussola*.png", "*Compass*.png"), "icone-mapa"),
-                          (("*Calculadora*.png", "*Calculator*.png", "*Abaco*.png", "*baco*.png", "*Abacus*.png"), "icone-calculadoras")):
+                          (("*Calculadora*.png", "*Calculator*.png", "*Abaco*.png", "*baco*.png", "*Abacus*.png"), "icone-calculadoras"),
+                          (("*alism*.png", "*Bounty*.png", "*Medalh*.png"), "icone-talisma"),
+                          # My Character: chapéu de mago (inspirado no Ferumbras' Hat)
+                          (("*Chap*u*.png", "*Hat*.png", "*Ferumbras*.png", "*My Character*.png", "*Personagem*.png"), "icone-personagem")):
         # se houver mais de uma versão, vale a mais recente
         # (a folha antiga "Ampulheta, Coroa e Mapa" tem 3 ícones juntos e é tratada acima: não conta como ícone avulso)
         achou = sorted({a for p in padroes for a in glob.glob(os.path.join(pasta, p)) if "Ampulheta" not in a},
@@ -328,8 +331,19 @@ def icones_stats():
         "g-outfits": "tema/collection/icone-outfits.png", "g-montarias": "tema/collection/icone-montarias.png",
         "g-bestiario": "tema/collection/icone-bestiario.png",
         "g-bosses": "tema/collection/icone-bosses.png",
+        "g-talisma": "tema/collection/icone-talisma.png", "talisma": "tema/collection/icone-talisma.png",
         "prowess": "img/icones/bt-prowess.png", "expertise": "img/icones/bt-expertise.png",
         "mastery": "img/icones/bt-mastery.png", "slots": "img/icones/bt-slots.gif", "bosstiary": "img/icones/bt-bosstiary.gif",
+        # ícones do jogo (TibiaWiki) usados no quadro: Charms, bônus do Bounty Talisman e expansões
+        "g-charms": "img/charms/Charms_Icon.gif",
+        "bonus-dano": "img/talisma/Bounty_Talisman_Damage_Boost.png", "bonus-leech": "img/talisma/Bounty_Talisman_Life_Leech.png",
+        "bonus-loot": "img/talisma/Bounty_Talisman_Loot_Boost.png", "bonus-bestiario": "img/talisma/Bounty_Talisman_Bestiary_Boost.png",
+        "exp-charm": "img/charms/Charm_Expansion.png", "exp-prey": "img/charms/Permanent_Prey_Slot.png",
+        "exp-weekly": "img/charms/Weekly_Tasks_(Icon).png",
+        # grupo Expansões e compras do Hunting Task Shop
+        "g-expansoes": "img/icones/tibia-coin.gif", "loja": "img/talisma/Hunting_Task_Shop_(Icon).png",
+        "loja-promo": "img/talisma/Promotion_Points.png", "loja-promo-elite": "img/talisma/Promotion_Points_Elite.png",
+        "loja-weekly": "img/talisma/Bounty_Talisman_Weekly.png", "loja-reroll": "img/talisma/Bounty_Reroll_Token_Increase.png",
     }
     pasta = os.path.join(BASE, "img", "icones")
     for nome, arq in fontes.items():

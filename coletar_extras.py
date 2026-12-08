@@ -38,8 +38,7 @@ def bestiario():
     return json.loads(txt[txt.index("["):txt.rindex("]") + 1])
 
 
-def criaturas_extra(nomes):
-    boxes = cb.infoboxes(nomes)
+def criaturas_extra(nomes, boxes):
     res = {}
     for n in nomes:
         b = boxes.get(n)
@@ -74,12 +73,19 @@ def itens_delivery():
     return itens
 
 
-def dropado_por(itens):
+def dropado_por(itens, criaturas):
     boxes = cb.infoboxes([i["nome"] for i in itens])
+    # reserva: a tabela de loot de cada criatura (itens novos costumam ficar sem o campo droppedby por um tempo)
+    no_loot = {}
+    for n, b in criaturas.items():
+        for item in re.findall(r"\{\{Loot Item\|(?:[\d-]+\|)?([^|}]+)", b.get("loot", "")):
+            no_loot.setdefault(item.strip().lower(), []).append(n)
     for i in itens:
         b = boxes.get(i["nome"], {})
         m = re.search(r"\{\{Dropped By\|([^}]*)\}\}", b.get("droppedby", ""))
         i["drop"] = [x.strip() for x in m.group(1).split("|") if x.strip() and "=" not in x] if m else []
+        if not i["drop"]:
+            i["drop"] = sorted(no_loot.get(i["nome"].lower(), []))
 
 
 def imagens_itens(itens, forcar):
@@ -123,11 +129,12 @@ def main():
     forcar = "--forcar-img" in sys.argv
     nomes = [c["nome"] for c in bestiario()]
     print("Resistências de", len(nomes), "criaturas...")
-    extra = criaturas_extra(nomes)
+    boxes = cb.infoboxes(nomes)
+    extra = criaturas_extra(nomes, boxes)
     print("Itens das Delivery Tasks...")
     itens = itens_delivery()
     print(" ", len(itens), "itens")
-    dropado_por(itens)
+    dropado_por(itens, boxes)
     imagens_itens(itens, forcar)
     with open(SAIDA, "w", encoding="utf-8") as f:
         f.write("// Gerado por coletar_extras.py (TibiaWiki). Não edite à mão: rode o script.\n")

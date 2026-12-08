@@ -213,8 +213,11 @@
     if (b.levelEstimado) txt = '<span title="A wiki não informa: estimado pela vida do boss">' + "~" + txt + " <small>(estimado)</small></span>";
     var rd = RAIDS[b.nome];
     return '<div class="mec-cel"><div class="dv"><span class="dv-voc">Level</span><span class="mec-lv">' + txt + "</span>" +
-        '<span class="mec-cd" title="Cooldown (tempo de espera para matar de novo)"><span class="dv-voc">CD</span>' + textoCooldown(ex.cooldown) + "</span></div>" +
-      (ex.resumo ? '<div class="dv mec-txt">' + esc(ex.resumo) + "</div>" : "") +
+        '<span class="mec-cd" title="Cooldown (tempo de espera para matar de novo)"><span class="dv-voc">CD</span>' + textoCooldown(ex.cooldown) + "</span>" +
+        (textoGrupo(b) ? '<span class="mec-quest" title="Quest"><span class="dv-voc">Quest</span>' + linkQuest(b, textoGrupo(b)) + "</span>" : "") + "</div>" +
+      (ex.acesso ? '<div class="mec-acesso" title="Como se entra na sala do boss e quantos jogadores cabem"><b>Acesso:</b> ' + esc(ex.acesso) + "</div>" : "") +
+      (ex.spawn ? '<div class="mec-acesso" title="Onde o boss aparece e o que fazer para ele nascer"><b>Onde:</b> ' + esc(ex.spawn) + "</div>" : "") +
+      (ex.resumo ?'<div class="dv mec-txt">' + esc(ex.resumo) + "</div>" : "") +
       (rd && !rd.msgs.length ? '<div class="mec-raid" title="' + esc(rd.raid) + '"><b>Invasão:</b> nasce sem aviso no jogo (raid silenciosa).</div>' : "") +
       (rd && rd.msgs.length ? '<div class="mec-raid" title="' + esc(rd.raid + ": " + rd.msgs.join(" / ")) + '"><b>Invasão:</b> <q>' + esc(rd.msgs[0]) + "</q>" +
         (rd.msgs.length > 1 ? ' <small>(+' + (rd.msgs.length - 1) + " em Detalhes)</small>" : "") + "</div>" : "") +
@@ -371,7 +374,6 @@
   function linhaBoss(b, i, n) {
     var ex = EXTRA[b.nome] || {};
     var nivelBt = BT ? BT.nivel(chaveBt(b)) : 0;
-    var gr = textoGrupo(b), loc = textoLocal(b, gr);
     var tipo = b.tipo && TIPOS[b.tipo] ? '<div class="boss-tipo">' + icone(b.tipo, TIPOS[b.tipo]) + " " + TIPOS[b.tipo] + "</div>" : "";
     return '<tr class="boss-linha ' + (n % 2 ? "Even" : "Odd") + (nivelBt >= 3 ? " bt-mastery" : "") + '" data-i="' + i +
         '" data-k="' + esc(chaveBt(b)) + '" data-busca="' +
@@ -381,7 +383,7 @@
       '<td class="col-kills">' + celulaKills(b) + "</td>" +
       '<td class="col-boss"><div class="boss-cel"><div class="boss-spr">' + spriteBoss(b) + "</div>" +
         '<div><b class="boss-nome">' + esc(b.nome) + "</b>" + tipo +
-        (loc ? '<div class="boss-local">' + esc(loc) + "</div>" : "") + (gr ? '<div class="boss-grupo">' + esc(gr) + "</div>" : "") + seletorRotacao(b) + "</div></div></td>" +
+        seletorRotacao(b) + "</div></div></td>" +
       '<td class="col-dano">' + celulaDano(b) + "</td>" +
       '<td class="col-resumo">' + celulaMecanica(b, ex) + "</td>" +
       '<td class="col-det"><button type="button" class="botao-sec bt-detalhes" aria-expanded="false" ' +
@@ -448,7 +450,8 @@
 
   var CHAVE_F = "filtroBosses", POR_PAGINA = 40;
   var PADRAO_F = { tipos: [], grupo: "", situacao: "", busca: "" };
-  var fb = Object.assign({}, PADRAO_F, ler(CHAVE_F, {}));
+  function padraoF() { return JSON.parse(JSON.stringify(PADRAO_F)); }   // cópia: os filtros mexem nos arrays
+  var fb = Object.assign(padraoF(), ler(CHAVE_F, {}));
   if (!/^[tqw]:/.test(fb.grupo || "")) fb.grupo = "";   // filtro salvo do antigo "Quest / grupo"
   var ord = { col: "jogo", dir: 1 };   // a página sempre abre na ordem do jogo
   var DIR_INICIAL = { jogo: 1, nome: 1, level: 1, cd: 1, kills: -1 };
@@ -475,40 +478,25 @@
     if (t === "spawn") return !questDe(b) && !temTipoQ(b, "raid") && !temTipoQ(b, "wc") && !temTipoQ(b, "evento");
     return false;
   }
+  // quest do boss, ao lado do CD (e a missão, em Grimvale); world change e evento têm o bloco deles
   function textoGrupo(b) {
-    var q = questDe(b);   // a world change aparece na coluna Mecânica
-    var sub = b.subgrupo || "", partes = [];
-    if (!q && b.grupo === "Evento") q = sub === "Eventos sazonais" ? "Evento sazonal" : "Evento";
-    if (!q && b.grupo !== "Outros bosses do Bosstiary" && !/^Bosses (Solo|Team)$|^Cooldown Longo$/.test(b.grupo)) q = b.grupo;
-    // world change e evento aparecem na coluna Mecânica: não repete aqui
-    var ex = EXTRA[b.nome] || {};
-    var repete = q === ex.wc || (ex.evento && (q === ex.evento || q === "World Quests" || !questDe(b)));
-    if (q && !repete) partes.push(q);
-    var missao = /^Grimvale · (.+)$/.exec(sub);
-    if (missao) partes.push(missao[1]);
-    if (/^Last |^Boss final$/.test(sub)) partes.push("boss final");
-    if ((EXTRA[b.nome] || {}).solo) partes.push("solo");
-    return partes.join(" · ");
+    var q = questDe(b), ex = EXTRA[b.nome] || {};
+    if (!q || q === ex.wc || q === ex.evento || q === "World Quests") return "";
+    var missao = /^Grimvale · (.+)$/.exec(b.subgrupo || "");
+    return q + (missao ? " · " + missao[1] : "");
   }
-  function simples(s) { return (s || "").toLowerCase().replace(/\bquest\b|\bthe\b|[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim(); }
-  // local sem o que já aparece na linha da quest: "Netherworld (Feaster of Souls)" → "Netherworld"
-  function textoLocal(b, g) {
-    var l = b.local || "", gs = simples(g);
-    if (!l || !gs) return l;
-    l = l.replace(/\s*\(([^)]*)\)/g, function (m, dentro) { var d = simples(dentro); return d && gs.indexOf(d) !== -1 ? "" : m; })
-      .replace(/, an? [^,]*? Quest( area)?(…)?$/, "");   // ", a Ferumbras' Ascension Quest area": a quest já aparece embaixo
-    var base = simples(l.replace(/\s*\([^)]*\)/g, ""));
-    if (!base || gs.indexOf(base) === -1) return l;
-    // "Kilmaresh (Ruins of Nuur)" com a quest Kilmaresh: fica só "Ruins of Nuur"
-    var resto = (l.match(/\(([^)]*)\)/g) || []).map(function (p) { return p.slice(1, -1); }).join(", ");
-    if (/^[a-zà-ú]/.test(resto)) return l;   // "Asura Palace (topo)": "topo" sozinho não diz nada
-    return resto;
+  function linkQuest(b, texto) {
+    var lv = b.level || {}, ex = EXTRA[b.nome] || {};
+    var pag = ex.questPagina || lv.quest || b.quest;
+    var link = (!ex.questPagina && lv.link) || (/^https?:/.test(pag || "") ? pag : "") || (pag ?"https://tibia.fandom.com/wiki/" + encodeURIComponent(pag.replace(/ /g, "_")) : "");
+    return link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(texto) + "</a>" : esc(texto);
   }
   // tudo o que a busca procura: nome, local, quest, grupo, raid
   var TEXTO_BUSCA = bosses.map(function (b) {
     var rd = RAIDS[b.nome];
     var ex = EXTRA[b.nome] || {};
-    return [b.nome, b.bosstiary, b.local, b.grupo, b.subgrupo, b.quest, b.level && b.level.quest, ex.quest, ex.wc, ex.evento, rd && rd.raid]
+    // ex.quest corrige a quest da wiki: a busca não acha mais o boss pela quest antiga
+    return [b.nome, b.bosstiary, b.local, !ex.quest && b.grupo, !ex.quest && b.subgrupo, !ex.quest && b.quest, !ex.quest && b.level && b.level.quest, ex.quest, ex.wc, ex.evento, ex.spawn, rd && rd.raid]
       .filter(Boolean).join(" ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   });
   function passa(b, i) {
@@ -928,7 +916,7 @@
       return;
     }
     if (e.target.closest(".bt-limpar-b")) {
-      fb = Object.assign({}, PADRAO_F); buscaEl.value = ""; mostrar = POR_PAGINA; salvarF(); renderConteudo();
+      fb = padraoF(); buscaEl.value = ""; mostrar = POR_PAGINA; salvarF(); renderConteudo();
       return;
     }
     if (e.target.closest(".bt-mais-b")) { mostrar += POR_PAGINA; renderResultados(); return; }
@@ -962,7 +950,7 @@
     if (!doGrupo.length) return false;
     var qs = doGrupo.map(questDe).filter(function (q, i, a) { return q && a.indexOf(q) === i; });
     var g = qs.length === 1 ? "q:" + qs[0] : "";
-    fb = Object.assign({}, PADRAO_F, { grupo: g }); buscaEl.value = ""; mostrar = POR_PAGINA; salvarF();
+    fb = Object.assign(padraoF(), { grupo: g }); buscaEl.value = ""; mostrar = POR_PAGINA; salvarF();
     history.replaceState(null, "", "#bosses");
     return true;
   }

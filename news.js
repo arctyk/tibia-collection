@@ -8,6 +8,39 @@
 
   // tipo: "novo" (função nova), "melhoria" (ajuste do que já existia), "dados" (revisão de informações)
   var NOVIDADES = [
+    { data: "2026-12-08", tipo: "novo", titulo: "Bounty Talisman e revisão do Map", itens: [
+      "Nova seção Bounty Talisman: anote onde está cada bônus do talismã (dano, life leech, loot e Bestiary em dobro) e veja o custo do próximo upgrade, quanto falta para uma meta e quantas tasks isso dá.",
+      "Bounty Talisman: Bounty Points (quantos upgrades dá para comprar), slots de criaturas preferidas/evitadas, compras com Elite Bounty Points e a tabela das Bounty Tasks (com Silver, Gold e Platinum).",
+      "Itens de Task: os 493 itens das Delivery Tasks numa tabela, com filtro por Delivery Task e pelo seu level, tipo, preço NPC, criaturas que dropam e link para o mapa. Saíram do mapa.",
+      "Delivery Task revisada: Beginner só tem criaturas Common e Uncommon, Very Rare não aparece em nenhuma, e cada dificuldade mostra o level mínimo (Adept 30, Expert 150, Master 400).",
+      "Map: as 134 criaturas do bestiário sem spawn conhecido aparecem no fim da lista, com o local pela TibiaWiki e, quando há coordenadas, o ponto aproximado no mapa. Northern Pike e Sabretooth ganharam spawns.",
+      "Filtros: “Limpar filtro” não guarda mais os chips marcados antes (Map, Bestiary e Bosstiary).",
+      "Map: ver várias criaturas juntas (até 4, cada uma de uma cor) e a lista dos lugares onde dá para caçar duas ou mais na mesma caçada.",
+      "Map: cada local mostra o depot mais perto e tem “Copiar link deste spawn”, que abre o mapa direto nele.",
+      "Map: o mapa cabe na tela, quadrado, sem a página rolar; voltar para a lista recentraliza o mapa. Saíram os filtros de contagem de spawns e HP e o XP/HP.",
+      "Estatísticas: novo quadro do Bounty Talisman, e o backup inclui o talismã e as marcações do mapa."
+    ] },
+    { data: "2026-12-08", tipo: "melhoria", titulo: "Sprites nítidos e quadro de estatísticas", itens: [
+      "Ícones do jogo no Bounty Talisman, nos Charms e nas Expansões no tamanho original, sem esticar (nítidos também em telas com escala de 150%). Barras de título mais altas para os ícones.",
+      "Quadro de estatísticas: ícones dos Charms, dos bônus do talismã e das expansões refeitos para cada escala de tela.",
+      "Quadro de estatísticas: em telas mais baixas a parte de baixo (Outfits e Mounts) ficava escondida; agora o quadro rola junto com a página até o fim.",
+      "Bosstiary: a seta de ordenação da coluna # não fica mais em cima da borda.",
+      "Bounty Talisman: novo bloco Hunting Task Shop com as compras que ficam no personagem: Bonus Promotion Points (Hunting Task Points e Elite, até 50 de cada, com o custo do próximo e o que falta), Talisman Weekly Upgrade e Increased Reroll Token Limit.",
+      "Estatísticas: novo grupo Expansões (Charm Expansion, Prey Slot e Weekly Task Expansion); as compras do Hunting Task Shop aparecem no grupo Bounty Talisman."
+    ] },
+    { data: "2026-12-08", tipo: "novo", titulo: "My Character: ficha completa do personagem", itens: [
+      "Menu My Character logo depois de News, com Stats, Outfits, Mounts e Expansões. Outfits e Mounts ficam em destaque, com os ícones. Charms foi para a seção Bestiary.",
+      "Nova página Stats: a ficha do tibia.com (nomes e mundos anteriores, título e títulos desbloqueados, houses, guild, último login, comentário), a conta (criação, idade tibiana, loyalty title, outros personagens online/offline), mortes recentes e achievements exibidos.",
+      "Experiência: posição no ranking do mundo, experiência exata e quanto falta para o próximo level (para quem está no top 1.000), e um gráfico de experiência por dia, montado com os registros guardados ao abrir a página.",
+      "Outfits: a store fica na mesma página e saiu a seção Itens. Clique num item dentro do outfit para ver quais criaturas o dropam e em quais outfits ele é usado.",
+      "Mounts: nova coluna com o sprite do item usado para conseguir cada montaria (72 montarias)."
+    ] },
+    { data: "2026-12-08", tipo: "novo", titulo: "Charms, Expansões e ícones do jogo", itens: [
+      "Nova página Charms (Bestiary > Charms): os 14 Major e os 11 Minor Charms com o efeito de cada nível. Marque até onde subiu e veja os Charm Points gastos e quantos sobram.",
+      "Expansões (My Character > Expansões, página própria): marque se o personagem tem Charm Expansion, Permanent Prey Slot e Permanent Weekly Task Expansion. A de Weekly também aparece no Bounty Talisman.",
+      "Estatísticas: novo quadro de Charms, com as expansões; os bônus do talismã ganharam os ícones do jogo.",
+      "Bounty Talisman: sprites do jogo no talismã, nos bônus, nos Bounty Points e nas Bounty Tasks. Saíram as etiquetas de confirmado, relatado e estimado."
+    ] },
     { data: "2026-12-02", tipo: "dados", titulo: "Map com spawns do TibiaRoute e calculadoras conferidas", itens: [
       "Map: spawns revisados com o TibiaRoute (709 criaturas). Cada local tem o nome da área e um cristal: vermelho = free account, verde = premium.",
       "Map: com o mapa afastado, as criaturas aparecem agrupadas com o número de monstros; aproximando, os grupos se desfazem.",
@@ -111,12 +144,18 @@
       "Todos os bosses do Bosstiary com dano por vocação, mecânica, fases, level recomendado e cooldown. Marque Prowess, Expertise e Mastery."],
     ["bestiario.html", "tema/collection/icone-bestiario.png", "Bestiary",
       "As criaturas por classe com respawn sugerido, kills que faltam, Echo Wardens, Soul Cores e listas para o rapid respawn."],
+    ["personagem.html", "tema/collection/icone-personagem.png", "My Character",
+      "A ficha completa do seu personagem: dados do tibia.com, conta, mortes, ranking de experiência do mundo e o ganho de experiência por dia."],
+    ["charms.html", "tema/collection/icone-bestiario.png", "Charms",
+      "Os Major e Minor Charms com o efeito de cada nível. Marque os seus e as expansões da Store (Charm, Prey e Weekly)."],
+    ["talisma.html", "tema/collection/icone-talisma.png", "Bounty Talisman",
+      "O progresso do seu Bounty Talisman, custos dos upgrades e os itens das Delivery Tasks com quem dropa e onde."],
     ["outfits.html", "tema/collection/icone-outfits.png", "Outfits",
       "Outfits e addons, com o que cada um pede. Marque o que já tem e veja o que falta."],
     ["montarias.html", "tema/collection/icone-montarias.png", "Mounts",
       "As montarias do jogo e da Store, com como conseguir cada uma."],
     ["mapa.html", "tema/collection/icone-mapa.png", "Map",
-      "Mapa do Tibia com os spawns das criaturas, filtros de Delivery Task e os itens pedidos nas tasks."],
+      "Mapa do Tibia com os spawns das criaturas, filtros de Delivery Task e o local das criaturas sem spawn conhecido."],
     ["calculadoras.html", "tema/collection/icone-calculadoras.png", "Calculators",
       "Loot Split, Exercise Weapons, Imbuements, Exp Share, Stamina, Blessings e Charm Finder."]
   ];

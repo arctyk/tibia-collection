@@ -222,10 +222,59 @@ são carregadas direto da TibiaWiki pelo navegador.
 - **Agrupamento**: com o mapa afastado, os spawns de cada criatura que ficam perto na tela viram um ícone com o número de
   monstros; aproximando, os grupos se desfazem até cada spawn ter o seu ícone (zoom máximo). Clicar num grupo aproxima.
 - **Locais**: a aba Locais da criatura lista as áreas da maior para a menor, com o cristal, os andares e os mobs; clicando,
-  o mapa vai até lá e abre a contagem por andar (cada andar também é clicável).
-- Abas: **Monstros** (filtros de quantidade de spawns, HP, Delivery Task, conta free/premium, dificuldade, classe e bestiário), **Itens de Tarefa**
-  e **Minhas** (criaturas e itens marcados com estrela, salvo por personagem na chave `mapaMinhas`).
-- `mapa.html#c=Dragon` abre direto na criatura; `mapa.html#i=Compound Eye` no item. Andar: botões ▲▼ ou PageUp/PageDown.
+  o mapa vai até lá e abre a contagem por andar (cada andar também é clicável) e o botão "Copiar link deste spawn". Cada local
+  mostra o **Depot** mais perto (cidade com depot, em linha reta; lista `COM_DEPOT` em `mapa.js`).
+- **Criaturas juntas**: "+ Ver junto com outra criatura" mostra até 4 criaturas ao mesmo tempo, cada uma com um anel de uma
+  cor, e lista os lugares onde duas ou mais têm spawns a até 50 sqm um do outro, em andares que se cruzam.
+- Abas: **Monstros** (filtros de Delivery Task, conta free/premium, dificuldade, classe e bestiário)
+  e **Minhas** (criaturas e itens marcados com estrela, salvo por personagem na chave `mapaMinhas`). Os itens das Delivery
+  Tasks ficam em Bounty Talisman > Itens de Task.
+- **Sem spawn no mapa**: no fim da lista, as criaturas do bestiário que nem o TibiaRoute nem o Canary têm (áreas novas, quests,
+  raids, eventos). `gerar_mapa.py` grava em `window.SEM_SPAWN` o local aproximado pela TibiaWiki ({{Mapper Coords}} da criatura
+  ou, se o texto citar no máximo dois lugares, da página da área; cache em `img/mapa/wiki-locais.json`). O mapa mostra um ícone
+  tracejado nesses pontos.
+- `mapa.html#c=Dragon` abre direto na criatura (`#c=Dragon&spot=3` já no 3º local da lista); `mapa.html#g=Dragon,Wyrm`
+  com várias criaturas juntas; `mapa.html#i=Compound Eye` no item; `mapa.html#s=Radiant Acolyte` numa criatura
+  sem spawn. Andar: botões ▲▼ ou PageUp/PageDown. Voltar para a lista recentraliza o mapa em Thais.
+
+## Bounty Talisman (`talisma.html`, `talisma.js`)
+
+- **Progresso** (`#progresso`): os quatro bônus do talismã (dano, life leech, loot: 2,5% a 50%; Bestiary em dobro: 5% a 100%).
+  Até 10% (20% no Bestiary) o passo é 0,5% e o upgrade n custa 12n − 7 Bounty Points (TibiaWiki, tibia.gg). Depois, segundo
+  jogadores (TibiaQA), o passo cai para 0,25% até 20% e 0,1% até 30%, e o custo sobe +2 por upgrade; acima de 20% o custo é
+  estimativa e acima de 30% a página não calcula. Também: Bounty Points disponíveis, slots de criaturas preferidas
+  (300/600/900/1.200), a Permanent Weekly Task Expansion (chave `expansoes`, a mesma da página Charms), compras com Elite
+  Bounty Points e a tabela das Bounty Tasks. Salvo por personagem em `bountyTalisma`.
+- Ícones do jogo em `img/talisma/`: talismã, Bounty Points, Reroll Token e Bounty Tasks da TibiaWiki EN; os quatro bônus,
+  talismã semanal, reroll, Silver/Gold/Platinum e Elite da TibiaWiki BR (salvos pelo navegador: o site recusa download por script).
+- **Itens de Task** (`#itens`): `TASK_ITENS` de `coletar_extras.py` (página "Delivery Task" da TibiaWiki; quem dropa vem do
+  item ou, se faltar, da tabela de loot das criaturas). A Delivery Task do item é a das criaturas que o dropam; o filtro de
+  level esconde as que só caem em tasks acima do level (Adept 30, Expert 150, Master 400). A estrela usa `mapaMinhas.itens`
+  (aparece em Minhas, no mapa).
+- Tasks por dificuldade (`criaturas-util.js`): Beginner = fáceis Common/Uncommon; Adept = fáceis e médias; Expert = médias e
+  difíceis; Master = difíceis e desafiadoras; Very Rare nunca.
+
+## My Character (`personagem.html`, `outfits.html`, `montarias.html`, `expansoes.html`)
+
+- Seção **My Character** do menu, logo depois de News (`menu.js`, `paginas: [...]` reúne várias páginas numa seção):
+  Stats, Outfits, Mounts e Expansões (Charms fica na seção Bestiary, `paginas: ["charms"]`). Outfits e Mounts têm o destaque forte (4º campo "secao" no submenu, com ícone).
+  Ícone da seção: `tema/collection/icone-personagem.png` (gerar_tema.py, a partir de `novo-tema/*Chapéu*.png`).
+- **Stats** (`personagem.js`): ficha completa do personagem ativo pela API do TibiaData (`/v4/character/NOME`): dados do
+  tibia.com, conta (`account_information`, `other_characters` com online/offline), mortes e achievements exibidos. Ranking:
+  percorre `/v4/highscores/MUNDO/experience/all/N` (até 20 páginas = top 1.000) e para quando os levels ficam abaixo do dele;
+  dele vem a experiência exata, e o % do level usa a fórmula 50/3 × (L³ − 6L² + 17L − 12). Guardado por personagem em
+  `personagemFicha` (ficha + ranking, renova após 15 min / 1 h) e `personagemExp` (um registro [level, exp] por dia, que
+  monta o gráfico de experiência por dia). Se o TibiaData cair, mostra os últimos dados guardados.
+- **Outfits**: outfits e Store Outfits na mesma página; clicar num item dentro do outfit aberto mostra quem dropa e onde é usado.
+- **Mounts**: coluna Item com o sprite do item de domar (`montarias-itens.js`, do campo `taming_method` da TibiaWiki;
+  sprites em `img/montarias/itens/`).
+- Charms: os 14 Major Charms (Charm Points) e os 11 Minor Charms (Minor Charm Echoes) da categoria
+  "Charms" da TibiaWiki, com efeito por nível e custo de cada nível (desbloquear / II / III). Marque o nível de cada um:
+  a página soma os gastos e compara com os Charm Points ganhos pelo que está marcado no Bestiary (completos + Echo Wardens).
+- Bounty Talisman > Hunting Task Shop (`talisma.js`, `#loja`): Bonus Promotion Points (`promoHunt`/`promoElite` em `bountyTalisma`, 0 a 50; custo do n-ésimo = 100 + 50·n·(n−1), igual nos dois), Weekly Upgrade e Reroll Token Limit. O quadro de estatísticas mostra essas compras no grupo Bounty Talisman (as expansões da Store ficam no grupo Expansões).
+- Expansões (`expansoes.html`, mesmo `charms.js`): Charm Expansion, Permanent Prey Slot e Permanent Weekly Task Expansion (Store).
+- Salvo por personagem em `charms` ({ nome: nível }) e `expansoes`. Ícones em `img/charms/` (TibiaWiki EN).
+- `window.TCCharms` (dados e `resumo()`) é usado pelo quadro de estatísticas, que carrega `charms.js` sozinho nas outras páginas.
 
 ## Calculators (`calculadoras.html`, `calculadoras.js`)
 
@@ -247,8 +296,8 @@ Uma calculadora por página (`calculadoras.html#id`), com uma barra no topo para
 
 ## Ícones de Map e Calculators
 
-A arte fica em `novo-tema/` (arquivos com "Mapa" e "Ábaco"/"Calculadora" no nome). Para trocar, salve a nova lá e rode `python gerar_tema.py`: ele gera `tema/collection/icone-mapa.png`
-e `icone-calculadoras.png` (64×64).
+A arte fica em `novo-tema/` (arquivos com "Mapa", "Ábaco"/"Calculadora" e "Talisman"/"Bounty"/"Medalhão" no nome). Para trocar, salve a nova lá e rode `python gerar_tema.py`: ele gera `tema/collection/icone-mapa.png`,
+`icone-calculadoras.png` e `icone-talisma.png` (64×64).
 
 ## Imagens da TibiaWiki carregadas direto (`gerar_imagens_wiki.py`)
 

@@ -15,11 +15,12 @@
   // marcações salvas neste navegador: { "Nome": { o: 1, a1: 1, a2: 1 } }
   var tenho = ler("outfitsTenho", {});
   var abertos = {};                              // linhas com os detalhes abertos (só nesta visita)
+  var chipAberto = {};                           // item escolhido dentro de cada outfit aberto (mostra onde dropa)
   var PARTE = { 0: "Outfit", 1: "Addon 1", 2: "Addon 2" };
   var CHAVE_PARTE = { 0: "o", 1: "a1", 2: "a2" };
   var TIPO_PT = { Quest: "Quest", Basic: "Básico", Premium: "Premium", Special: "Especial" };
 
-  // Tabela "Itens": só itens que vêm de criaturas (drop) e gold. Itens de quest/troca ficam de fora.
+  // Itens de drop e gold (detalhe "Dropado por" ao clicar num item dentro do outfit).
   var SEMPRE_NA_TABELA = { "Gold Coin": "" };
   var OBTIDO_DE_CRIATURA = { "Vampire Dust": "Blessed Wooden Stake no corpo de vampiros" };
   function entraNaTabela(nome) {
@@ -112,11 +113,13 @@
     var d = ITENS[nome] || {};
     return d.sprite ? '<img class="sprite" src="' + esc(d.sprite) + '" alt="" title="' + esc(nome) + '">' : '<span class="sem-img">?</span>';
   }
-  function chipItem(it) {
+  function chipItem(it, outfit) {
     var d = ITENS[it.item] || {};
     var dica = it.item + (it.obs ? " (" + it.obs + ")" : "") +
       ((d.dropadoPor || []).length ? "\nDropado por: " + d.dropadoPor.join(", ") : "");
-    return '<button type="button" class="item-chip" data-item="' + esc(it.item) + '" title="' + esc(dica) + '">' +
+    var ativo = outfit && chipAberto[outfit] === it.item;
+    return '<button type="button" class="item-chip' + (ativo ? " ativo" : "") + '" data-item="' + esc(it.item) + '"' +
+      (outfit ? ' data-outfit="' + esc(outfit) + '"' : "") + ' title="' + esc(dica) + '">' +
       '<span class="slot-item">' + spriteItem(it.item) + "</span>" +
       '<span class="item-chip-txt"><b>' + milhar(it.qtd) + "×</b> " + esc(it.item) + "</span></button>";
   }
@@ -187,7 +190,7 @@
       var ps = partes.filter(function (p) { return p.parte === n; });
       var conteudo = ps.length ? ps.map(function (p) {
         return (ps.length > 1 || (p.secao && p.secao !== PARTE[n]) ? '<div class="secao-nome">' + esc(p.secao) + "</div>" : "") +
-          '<div class="chips">' + p.itens.map(chipItem).join("") + "</div>" +
+          '<div class="chips">' + p.itens.map(function (it) { return chipItem(it, o.nome); }).join("") + "</div>" +
           p.itens.filter(function (it) { return it.obs; }).map(function (it) {
             return '<div class="obs">' + esc(it.item) + ": " + esc(it.obs) + "</div>";
           }).join("");
@@ -198,7 +201,10 @@
       o.conquista && o.conquista !== "None" ? "<b>Conquista:</b> " + link(o.conquista) : "",
       o.lancado ? "<b>Lançado na versão:</b> " + esc(o.lancado) : ""
     ].filter(Boolean).join(" · ");
-    return '<div class="det-partes">' + blocos + "</div>" + (extra ? '<div class="det-extra">' + extra + "</div>" : "");
+    var item = chipAberto[o.nome], agg = item && agregarItens(true).filter(function (a) { return a.nome === item; })[0];
+    var detItem = agg ? '<div class="det-item-tit">' + spriteItem(item) + " <b>" + esc(item) + "</b>" +
+      ' <a href="' + esc((ITENS[item] || {}).link || wiki(item)) + '" target="_blank" rel="noopener">wiki ↗</a></div>' + detalhesItem(agg) : "";
+    return '<div class="det-partes">' + blocos + "</div>" + detItem + (extra ? '<div class="det-extra">' + extra + "</div>" : "");
   }
 
   function tabelaOutfits() {
@@ -242,7 +248,7 @@
   }
 
   // ---------- 3) Itens ----------
-  function agregarItens() {
+  function agregarItens(todos) {
     var mapa = {};
     OUTFITS.forEach(function (o) {
       partesDe(o).forEach(function (p) {
@@ -255,10 +261,7 @@
         });
       });
     });
-    return Object.keys(mapa).map(function (k) { return mapa[k]; }).filter(function (a) { return entraNaTabela(a.nome); });
-  }
-  function itemCasa(a) {
-    return casa(a.nome) || a.usos.some(function (u) { return casa(u.outfit); }) || ((ITENS[a.nome] || {}).dropadoPor || []).some(casa);
+    return Object.keys(mapa).map(function (k) { return mapa[k]; }).filter(function (a) { return todos || entraNaTabela(a.nome); });
   }
 
   function detalhesItem(a) {
@@ -270,36 +273,11 @@
     }).join("");
     var dropsHtml = OBTIDO_DE_CRIATURA[a.nome] ? '<span class="obs">' + esc(OBTIDO_DE_CRIATURA[a.nome]) + "</span>"
       : a.nome in SEMPRE_NA_TABELA ? '<span class="sem-dano">dinheiro</span>'
-      : drops.map(function (m) { return '<a class="monstro" href="' + esc(wiki(m)) + '" target="_blank" rel="noopener">' + esc(m) + "</a>"; }).join(", ");
+      : drops.map(function (m) { return '<a class="monstro" href="' + esc(wiki(m)) + '" target="_blank" rel="noopener">' + esc(m) + "</a>"; }).join(", ") || '<span class="sem-dano">não é dropado por criaturas (quest, NPC ou troca)</span>';
     return '<div class="det-partes det-item">' +
       '<div class="det-parte"><div class="det-parte-tit">Usado em</div><ul class="lista-usos">' + usos + "</ul></div>" +
       '<div class="det-parte"><div class="det-parte-tit">Dropado por' + (drops.length ? " (" + drops.length + ")" : "") + "</div>" +
         '<div class="lista-drops">' + dropsHtml + "</div></div></div>";
-  }
-
-  function tabelaItens() {
-    var lista = agregarItens().filter(itemCasa).sort(function (a, b) { return b.falta - a.falta || a.nome.localeCompare(b.nome); });
-    var corpo = lista.map(function (a, i) {
-      var d = ITENS[a.nome] || {};
-      var id = "i:" + a.nome, ab = !!abertos[id];
-      var nDrops = (d.dropadoPor || []).length;
-      return '<tr class="' + (i % 2 ? "Even" : "Odd") + (a.falta ? "" : " ja-tenho") + (ab ? " aberta" : "") + '">' +
-        '<td class="col-item"><div class="outfit-cel"><span class="slot-item">' + spriteItem(a.nome) + "</span>" +
-          '<a href="' + esc(d.link || wiki(a.nome)) + '" target="_blank" rel="noopener"><b>' + esc(a.nome) + "</b></a></div></td>" +
-        '<td class="col-num" title="' + milhar(a.falta) + '"><b>' + curto(a.falta) + "</b></td>" +
-        '<td class="col-num" title="' + milhar(a.total) + '">' + curto(a.total) + "</td>" +
-        '<td class="col-num">' + a.usos.length + "</td>" +
-        '<td class="col-num">' + (nDrops || '<span class="sem-dano">—</span>') + "</td>" +
-        '<td class="col-det">' + botaoSeta(id, ab) + "</td></tr>" +
-        '<tr class="det-linha"' + (ab ? "" : " hidden") + '><td colspan="6">' + (ab ? detalhesItem(a) : "") + "</td></tr>";
-    }).join("");
-    return '<p class="intro-itens">Itens de drop (e gold) para todos os outfits e addons (' +
-      (estado.genero === "m" ? "personagem masculino" : "personagem feminino") + '). <b>Falta</b> desconta o que você já marcou como "tenho". ' +
-      "Abra a linha para ver em quais outfits o item é usado e quais criaturas o dropam.</p>" +
-      tabelaSimples('<th>Item</th><th class="col-num" title="Quantidade que ainda falta (sem os outfits/addons que você já tem)">Falta</th>' +
-        '<th class="col-num" title="Quantidade para todos os outfits e addons">Total</th><th class="col-num" title="Em quantos outfits/addons o item é usado">Usos</th>' +
-        '<th class="col-num" title="Quantas criaturas dropam o item">Criaturas</th><th class="col-det"></th>',
-        corpo || '<tr><td colspan="6" class="vazio-cel">Nada encontrado.</td></tr>', "tabela-itens");
   }
 
   // ---------- página ----------
@@ -330,7 +308,7 @@
       '<button type="button" class="seg' + (estado.genero === "f" ? " ativo" : "") + '" data-genero="f">Feminino</button>' +
       '<span class="ctrl-rotulo ctrl-espaco">Mostrar:</span>' + op("todos", "Todos") + op("faltando", "Faltando") + op("tenho", "Completos") +
       '<span class="ctrl-dica">Marque O / A1 / A2 quando tiver o outfit e cada addon (fica salvo neste navegador). ' +
-      "Abra a linha (▾) para ver os itens de cada parte. Clique num item para ver onde ele dropa.</span>" +
+      "Abra a linha (▾) para ver os itens de cada parte. Clique num item para ver onde ele dropa e em quais outfits é usado.</span>" +
       "</div>";
   }
 
@@ -338,8 +316,7 @@
     var y = window.scrollY;
     raiz.innerHTML = barra() +
       caixa("por-outfit", "Outfits e addons", controles() + tabelaOutfits()) +
-      caixa("store", "Store Outfits", tabelaStore()) +
-      caixa("por-item", "Itens", tabelaItens());
+      caixa("store", "Store Outfits", tabelaStore());
     window.scrollTo(0, y);
     if (window.TCStats) window.TCStats.atualizar();
   }
@@ -354,12 +331,10 @@
     if (m) { estado.mostrar = m.getAttribute("data-mostrar"); guardar("outfitMostrar", estado.mostrar); render(); return; }
     var chip = e.target.closest(".item-chip");
     if (chip) {
-      var nome = chip.getAttribute("data-item");
-      buscaEl.value = nome;
-      estado.busca = nome.toLowerCase();
-      abertos["i:" + nome] = true;
+      var nome = chip.getAttribute("data-item"), dono = chip.getAttribute("data-outfit");
+      if (!dono) return;
+      chipAberto[dono] = chipAberto[dono] === nome ? null : nome;
       render();
-      document.getElementById("por-item").scrollIntoView({ behavior: "smooth" });
     }
   });
   raiz.addEventListener("change", function (e) {
@@ -379,7 +354,7 @@
   });
 
   render();
-  // vai para a seção do link (#store, #por-item) de novo depois que as imagens carregam e a altura se acerta
+  // vai para a seção do link (#store) de novo depois que as imagens carregam e a altura se acerta
   function irParaHash() { var alvo = location.hash && document.querySelector(location.hash); if (alvo) alvo.scrollIntoView(); }
   irParaHash();
   window.addEventListener("load", irParaHash);

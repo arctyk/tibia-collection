@@ -41,6 +41,15 @@
       '<img class="sprite" src="' + esc(src) + '" alt="" style="width:' + r[4] + "px;height:" + r[5] +
       "px;margin-left:-" + r[0] + "px;margin-top:-" + r[1] + 'px"></div></div>';
   }
+  // item usado para conseguir a montaria (montarias-itens.js)
+  function itensDe(m) {
+    var its = (window.MONTARIAS_ITENS || {})[m.nome] || [];
+    if (!its.length) return '<span class="sem-dano">—</span>';
+    return '<div class="mt-itens">' + its.map(function (it) {
+      return '<a class="mt-item" href="' + esc(wiki(it[0])) + '" target="_blank" rel="noopener" title="' + esc(it[0]) + '">' +
+        '<img class="sprite" src="' + esc(it[1]) + '" alt="" onerror="this.remove()"><span>' + esc(it[0]) + "</span></a>";
+    }).join("") + "</div>";
+  }
   function moeda(v) { return '<span class="preco">' + milhar(v) + ' <img class="pixel icone-tc" src="img/icones/tibia-coin-icone.png" alt="" title="Tibia Coins"></span>'; }
 
   function casa(m) {
@@ -62,11 +71,11 @@
   function tabelaMontarias() {
     var lista = MONTARIAS.filter(function (m) { return !m.loja && casa(m); });
     var corpo = lista.map(function (m, i) {
-      return linha(m, i, '<td class="col-como">' + esc(m.como || "—") +
+      return linha(m, i, '<td class="col-mt-item">' + itensDe(m) + "</td>" + '<td class="col-como">' + esc(m.como || "—") +
         (m.conquista ? '<div class="obs">Conquista: ' + esc(m.conquista) + "</div>" : "") + "</td>");
     }).join("");
-    return tabelaSimples('<th class="col-tenho" title="Marque as montarias que você já tem">Tenho</th><th>Montaria</th><th>Como obter</th>',
-      corpo || '<tr><td colspan="3" class="vazio-cel">Nada encontrado.</td></tr>', "tabela-montarias");
+    return tabelaSimples('<th class="col-tenho" title="Marque as montarias que você já tem">Tenho</th><th>Montaria</th><th class="col-mt-item">Item</th><th>Como obter</th>',
+      corpo || '<tr><td colspan="4" class="vazio-cel">Nada encontrado.</td></tr>', "tabela-montarias");
   }
 
   // ---------- 2) Store Mounts ----------

@@ -13,7 +13,8 @@
   var CHAVE = "filtroCriaturas", POR_PAGINA = 50;
 
   var PADRAO = { tarefas: [], difs: [], classe: "", raridades: [], situacao: "", busca: "", col: "hp", dir: 1, aberto: false };
-  var f = Object.assign({}, PADRAO, T.ler(CHAVE, {}));
+  function padrao() { return JSON.parse(JSON.stringify(PADRAO)); }   // cópia: os chips mexem nos arrays
+  var f = Object.assign(padrao(), T.ler(CHAVE, {}));
   // campos que saíram do filtro (faixa de HP/XP, "Fraca a", "Só com Soul Core", "Ordenar por")
   ["hpMin", "hpMax", "xpMin", "xpMax", "fraco", "soCore", "ordem"].forEach(function (k) { delete f[k]; });
   f.col = "jogo"; f.dir = 1;   // o filtro sempre abre na ordem do jogo; o usuário muda clicando no cabeçalho
@@ -117,7 +118,8 @@
         '<a class="BigButton bt-extrair" href="#" role="button"><span class="BigButtonText">Extrair Lista</span></a>' +
       "</div>" +
       '<p class="ctrl-dica">Delivery Task: as criaturas pedidas em cada nível do Task Board seguem a dificuldade do bestiário ' +
-        "(Beginner: fáceis · Adept: fáceis e médias · Expert: médias e difíceis · Master: difíceis e desafiadoras). " +
+        "(Beginner: fáceis Common e Uncommon · Adept: fáceis e médias, level 30+ · Expert: médias e difíceis, level 150+ · Master: difíceis e desafiadoras, level 400+); " +
+        "criaturas Very Rare não aparecem nas tasks. " +
         "Marque mais de uma opção no mesmo grupo para somar. Clique no cabeçalho da tabela para ordenar (de novo para inverter); " +
         "em Fraquezas, clique num elemento para ordenar pelo dano que a criatura recebe dele (TibiaWiki). " +
         "Marque ✓ quando completar o bestiário da criatura e anote na coluna Kills quantas você já tem (ao chegar no total, ela é marcada como completa). " +
@@ -292,7 +294,7 @@
       var g = b.getAttribute("data-grupo"), v = b.getAttribute("data-valor"), i = f[g].indexOf(v);
       if (i === -1) f[g].push(v); else f[g].splice(i, 1);
     } else if (b.classList.contains("bt-limpar-f")) {
-      f = Object.assign({}, PADRAO, { aberto: true, col: f.col, dir: f.dir });   // limpa o filtro, mantém a ordem
+      f = Object.assign(padrao(), { aberto: true, col: f.col, dir: f.dir });   // limpa o filtro, mantém a ordem
     } else if (b.classList.contains("bt-recolher-f")) {
       f.aberto = !f.aberto;
     } else if (b.classList.contains("bt-mais-f")) {

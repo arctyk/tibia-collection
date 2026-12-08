@@ -9,7 +9,8 @@
     ["OUTFITS", "outfits-dados.js"],
     ["BESTIARIO", "bestiario-dados.js"],
     ["MONTARIAS", "montarias-dados.js"],
-    ["BOSSTIARY_LISTA", "bosstiary-lista.js"]
+    ["BOSSTIARY_LISTA", "bosstiary-lista.js"],
+    ["TCCharms", "charms.js"]
   ];
   var ICONES = "img/bestiario-icones/";
   var coluna = null;
@@ -22,7 +23,7 @@
   // ícones (os mesmos do site e do jogo), gerados por gerar_tema.py em img/icones/st-<nome>-<px>.png:
   // todos com 16px (20px nos títulos dos grupos) e um arquivo por escala de tela, para não serem esticados
   var ICO = {
-    outfits: "g-outfits", montarias: "g-montarias", bestiario: "g-bestiario", bosses: "g-bosses",
+    outfits: "g-outfits", montarias: "g-montarias", bestiario: "g-bestiario", bosses: "g-bosses", talisma: "g-talisma", bonus: "talisma",
     bosstiary: "bosstiary", slots: "slots",
     outfit: "outfit", montaria: "montaria", addon: "addon", completo: "completo", store: "store",
     bestiary: "bestiary", charm: "charm", warden: "warden", core: "core"
@@ -34,15 +35,22 @@
     prowess: ["img/icones/bt-prowess.png", "st-estrelas"], expertise: ["img/icones/bt-expertise.png", "st-estrelas"],
     mastery: ["img/icones/bt-mastery.png", "st-estrelas"],
     "bestiario-completo": ["img/icones/bestiario-completo.png", "px-jogo"],      // Task Board: "Bestiary completed"
-    "bosstiary-tracker": ["img/icones/bosstiary-tracker.png", "px-jogo"]         // janela "Bosstiary Tracker" do cliente
+    "bosstiary-tracker": ["img/icones/bosstiary-tracker.png", "px-jogo"],        // janela "Bosstiary Tracker" do cliente
+    // 3º campo: "px" = cada pixel do ícone vira um número inteiro de pixels da tela (style.css, img.px)
+    "bounty-points": ["img/talisma/pontos.png", "px-jogo", "px"],                // ícone dos Bounty Points (Task Board), 9x9
+    "charm-major": ["img/charms/Major_Charm_Points_Icon.png", "px-jogo", "px"],  // Charm Points, 12x12
+    "charm-minor": ["img/charms/Minor_Charm_Points_Icon.png", "px-jogo", "px"]   // Minor Charm Echoes, 12x12
   };
+  // ícones oficiais dos bônus do Bounty Talisman (32px, TibiaWiki BR): gerar_tema.py faz as versões de 16/24/32px
+  // (img/icones/st-bonus-*.png), uma para cada escala de tela
+  function icoBonus(id) { return ico("bonus-" + id); }
   // sprites maiores que 16px (o Mage tem 33x32): em telas de 150% e 200% aparecem no tamanho original, pixel por
   // pixel (o srcset "1.5x"/"2x" faz o navegador mostrar 33/1,5 = 22px e 33/2 = 16,5px), em vez de reduzidos e borrados;
   // em 100% fica a versão de 16px
   var ORIGINAIS = { outfit: "img/icones/st-outfit-33.png" };
   function ico(nome) {
     var n = NATIVOS[nome], o = ORIGINAIS[nome];
-    if (n) return '<span class="st-ico st-ico-larga ' + n[1] + '"><img class="pixel" src="' + n[0] + '" alt=""></span>';
+    if (n) return '<span class="st-ico st-ico-larga ' + n[1] + '"><img class="pixel' + (n[2] ? " " + n[2] : "") + '" src="' + n[0] + '" alt=""></span>';
     if (o) return '<span class="st-ico st-ico-larga px-jogo"><img class="pixel" src="img/icones/st-' + nome + '-16.png" srcset="img/icones/st-' +
       nome + '-16.png 1x, ' + o + " 1.5x, " + o + ' 2x" alt=""></span>';
     var t = nome.indexOf("g-") === 0 ? 20 : 16, b = "img/icones/st-" + nome + "-";
@@ -133,6 +141,70 @@
       '<div class="st-total">' + ico(ICO.charm) + "<span>Total de charm points: <b>" + milhar(pts + wPts) + "</b></span></div>");
   }
 
+  // Charms (charms.js, chave "charms"): quantos Major e Minor estão desbloqueados e os Charm Points gastos
+  function blocoCharms() {
+    var C = window.TCCharms;
+    if (!C) return "";
+    var r = C.resumo();
+    return grupo("g-charms", "Charms", "charms.html",
+      linha("charm-major", "Major Charms", r.major, r.majorTot, r.majorIII ? r.majorIII + " no nível III" : "") +
+      linha("charm-minor", "Minor Charms", r.minor, r.minorTot, r.minorIII ? r.minorIII + " no nível III" : "") +
+      '<div class="st-total">' + ico("charm-major") + '<span title="Charm Points gastos nos Major Charms / ganhos com o que está marcado no Bestiary">Charm points gastos: <b>' +
+        milhar(r.pontos) + "</b>/" + milhar(r.ganhos) + "</span></div>");
+  }
+
+  // Expansões da Store (chave "expansoes", página expansoes.html)
+  function linhaSim(icone, rotulo, tem, dica) {
+    return '<div class="st-linha' + (tem ? " st-completa" : "") + '"><div class="st-rot" title="' + (dica || rotulo) + '">' + ico(icone) +
+      "<span>" + rotulo + '</span><span class="st-val st-sim' + (tem ? " on" : "") + '">' + (tem ? "<b>tem</b>" : "não") + "</span></div></div>";
+  }
+  function blocoExpansoes() {
+    var ex = ler("expansoes", {});
+    return grupo("g-expansoes", "Expansões", "expansoes.html",
+      linhaSim("exp-charm", "Charm Expansion", ex.charm, "Charm Expansion: todos os charms desbloqueados ficam ativos") +
+      linhaSim("exp-prey", "Permanent Prey Slot", ex.prey) +
+      linhaSim("exp-weekly", "Weekly Task Expansion", ex.weekly, "Permanent Weekly Task Expansion: 9 Kill Tasks e 9 Delivery Tasks por semana"));
+  }
+
+  // Bounty Talisman (talisma.js, chave "bountyTalisma"): a % de cada bônus e os Bounty Points gastos até ali.
+  // Passos: 0,5% até 10%, 0,25% até 20%, 0,1% até 30% (o dobro no Bestiary); custo do upgrade n: 12n - 7 até o 15º, depois +2 por upgrade.
+  function upgradesTalisma(p) {
+    var faixas = [[2.5, 10, 0.5, 0], [10, 20, 0.25, 15], [20, 30, 0.1, 55]];
+    if (p <= 2.5) return 0;
+    for (var i = 0; i < faixas.length; i++) {
+      if (p <= faixas[i][1] + 1e-9) { var k = (p - faixas[i][0]) / faixas[i][2], r = Math.round(k); return Math.abs(k - r) < 1e-6 ? faixas[i][3] + r : null; }
+    }
+    return null;
+  }
+  function blocoTalisma() {
+    var t = Object.assign({ dano: 2.5, leech: 2.5, loot: 2.5, bestiario: 5 }, ler("bountyTalisma", {}));
+    var bonus = [["dano", "Dano", 1], ["leech", "Life Leech", 1], ["loot", "Mais loot", 1], ["bestiario", "Bestiary em dobro", 2]];
+    var gastos = 0, certo = true;
+    bonus.forEach(function (b) {
+      var n = upgradesTalisma((+t[b[0]] || 0) / b[2]);
+      if (n == null) { certo = false; return; }
+      for (var k = 1; k <= n; k++) gastos += k <= 15 ? 12 * k - 7 : 173 + 2 * (k - 15);
+    });
+    // a barra vai do valor inicial (2,5% / 5%) ao máximo (50% / 100%)
+    return grupo(ICO.talisma, "Bounty Talisman", "talisma.html#progresso",
+      bonus.map(function (b) {
+        var v = +t[b[0]] || 0, ini = 2.5 * b[2], max = 50 * b[2];
+        var p = Math.max(0, Math.min(100, Math.round((v - ini) * 100 / (max - ini))));
+        return '<div class="st-linha' + (v >= max ? " st-completa" : "") + '">' +
+          '<div class="st-rot" title="' + b[1] + '">' + icoBonus(b[0]) + "<span>" + b[1] + "</span>" +
+          '<span class="st-val"><b>' + milhar(v) + "%</b>/" + max + "%</span></div>" +
+          '<div class="st-progresso"><div class="st-barra" title="' + p + '% do caminho até o máximo"><div style="width:' + p + '%"></div></div></div></div>';
+      }).join("") +
+      '<div class="st-total">' + ico("bounty-points") + '<span title="Soma dos custos dos upgrades feitos">Bounty Points gastos: <b>' +
+        (certo ? milhar(gastos) : "?") + "</b></span></div>" +
+      // compras do Hunting Task Shop que ficam no personagem (promoHunt / promoElite de 0 a 50, eliteWeekly, eliteReroll)
+      '<a class="st-sub" href="talisma.html#loja">' + ico("loja") + "<span>Hunting Task Shop</span></a>" +
+      linha("loja-promo", "Promotion Points", +t.promoHunt || 0, 50) +
+      linha("loja-promo-elite", "Promotion Points (Elite)", +t.promoElite || 0, 50) +
+      linhaSim("loja-weekly", "Talismã nas Weekly Tasks", t.eliteWeekly, "Bounty Talisman Weekly Upgrade (2.500 Elite Bounty Points)") +
+      linhaSim("loja-reroll", "20 Reroll Tokens", t.eliteReroll, "Increased Reroll Token Limit (1.000 Elite Bounty Points)"));
+  }
+
   function caixa(conteudo) {
     return '<div class="Box caixa-stats"><div class="Corner-tl"></div><div class="Corner-tr"></div>' +
       '<div class="Border_1"></div><div class="BorderTitleText"><div class="Title">Estatísticas</div></div>' +
@@ -149,11 +221,13 @@
     if (!pag || !box) return;
     var topo = box.getBoundingClientRect().top - pag.getBoundingClientRect().top;
     coluna.style.paddingTop = Math.max(0, Math.round(topo - 4)) + "px";   // -4: margem de cima da Box
+    // mais alto que a tela: fica preso pelo fim (rola com a página até o fim do quadro aparecer)
+    coluna.style.top = Math.min(0, window.innerHeight - coluna.offsetHeight) + "px";
   }
 
   // ---------- exportar / importar as marcações (backup, outro navegador ou outro endereço do site) ----------
   // só as chaves do Tibia Collection (o localStorage é dividido com outros sites do mesmo domínio)
-  var NOSSAS = /^(bestiario|bosstiary|outfit|montaria|menuAbertos|rotacao|personage)/;   // personagens e as marcações de cada um
+  var NOSSAS = /^(bestiario|bosstiary|outfit|montaria|menuAbertos|rotacao|personage|bountyTalisma|mapaMinhas|charms|expansoes)/;   // personagens e as marcações de cada um
   function msg(t, erro) {
     var m = document.getElementById("st-msg");
     if (m) { m.textContent = t; m.classList.toggle("st-erro", !!erro); }
@@ -197,10 +271,10 @@
 
   function atualizar() {
     if (!coluna) return;
-    coluna.innerHTML = caixa(blocoBosstiary() + blocoBestiario() + blocoOutfits() + blocoMontarias() +
+    coluna.innerHTML = caixa(blocoBosstiary() + blocoBestiario() + blocoCharms() + blocoTalisma() + blocoExpansoes() + blocoOutfits() + blocoMontarias() +
       '<div class="st-backup" title="Suas marcações ficam salvas neste navegador. Exporte um backup para levar a outro navegador ou computador.">' +
         '<span class="st-nota">Marcações:</span>' +
-        '<button type="button" class="botao-sec st-bk" data-acao="exportar" title="Baixa um arquivo com todas as suas marcações (bosses, bestiário, outfits e mounts)">Exportar</button>' +
+        '<button type="button" class="botao-sec st-bk" data-acao="exportar" title="Baixa um arquivo com todas as suas marcações (bosses, bestiário, charms, expansões, talismã, outfits, mounts e mapa)">Exportar</button>' +
         '<button type="button" class="botao-sec st-bk" data-acao="importar" title="Carrega um arquivo exportado antes (substitui as marcações deste navegador)">Importar</button>' +
         '<input type="file" id="st-arquivo" accept=".json,application/json" hidden>' +
       "</div>" + '<p class="st-msg" id="st-msg" role="status"></p>');

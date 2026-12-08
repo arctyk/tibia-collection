@@ -278,6 +278,7 @@ window.BOSSES_JOGO = {
 "Horestis": 713,
 "Izcandar Champion of Summer": 1700,
 "Izcandar Champion of Winter": 1701,
+"Izcandar the Banished": 1699,
 "Jesse the Wicked": 763,
 "Mahatheb": 1133,
 "Man In The Cave": 338,
