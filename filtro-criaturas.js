@@ -29,7 +29,7 @@
       (a.raceId || 9e5) - (b.raceId || 9e5) || T.nome(a).localeCompare(T.nome(b));
   }).forEach(function (c, i) { NUM_JOGO[c.nome] = i + 1; });   // elementos: -1 (mais fraca primeiro)
   var el = document.createElement("div");
-  el.id = "filtro";
+  el.id = "criaturas";   // a tabela de criaturas da página do Bestiary (juntou com o antigo "Filtro avançado")
   el.className = "Box secao-separada";
 
   function salvar() { T.guardar(CHAVE, f); }
@@ -114,12 +114,14 @@
         '<label class="ctrl"><span class="ctrl-rotulo">Situação:</span>' + sel("situacao", [["", "Todas"], ["faltando", "Não completas"], ["completas", "Completas"]], f.situacao) + "</label>" +
         '<label class="ctrl"><span class="ctrl-rotulo">Nome ou local:</span><input type="search" class="txt-f" data-campo="busca" value="' + esc(f.busca) + '" placeholder="ex.: Issavi"></label>' +
         '<button type="button" class="botao-sec bt-limpar-f">Limpar filtro</button>' +
+        '<a class="BigButton bt-extrair" href="#" role="button"><span class="BigButtonText">Extrair Lista</span></a>' +
       "</div>" +
       '<p class="ctrl-dica">Delivery Task: as criaturas pedidas em cada nível do Task Board seguem a dificuldade do bestiário ' +
         "(Beginner: fáceis · Adept: fáceis e médias · Expert: médias e difíceis · Master: difíceis e desafiadoras). " +
         "Marque mais de uma opção no mesmo grupo para somar. Clique no cabeçalho da tabela para ordenar (de novo para inverter); " +
         "em Fraquezas, clique num elemento para ordenar pelo dano que a criatura recebe dele (TibiaWiki). " +
-        "Ao lado do nome, os ícones de Echo Warden e Soul Core ficam acesos quando você já os marcou no Bestiary.</p>" +
+        "Marque ✓ quando completar o bestiário da criatura e anote na coluna Kills quantas você já tem (ao chegar no total, ela é marcada como completa). " +
+        "Clique nos ícones ao lado do nome para marcar o Echo Warden morto e o Soul Core feito (Soulpit, Animus Mastery). Tudo fica salvo neste navegador.</p>" +
       "</div>";
   }
 
@@ -129,15 +131,18 @@
     var corpo = lista.slice(0, mostrar).map(function (c, i) {
       var feito = !!comp[c.nome], hp = T.hp(c), xp = T.xp(c);
       return '<tr class="' + (i % 2 ? "Even" : "Odd") + (feito ? " feito" : "") + '">' +
+        '<td class="col-check"><input type="checkbox" class="marca" data-tipo="completo" data-nome="' + esc(c.nome) + '"' + (feito ? " checked" : "") +
+          ' title="Bestiário completo" aria-label="Completo: ' + esc(T.nome(c)) + '"></td>' +
         '<td class="col-pos">' + (NUM_JOGO[c.nome] || "") + "</td>" +
         '<td class="col-nome"><div class="nome-cel">' + T.sprite(c, 36) + '<div class="nome-txt"><a href="' + esc(T.wiki(c.nome)) + '" target="_blank" rel="noopener"><b>' +
-          esc(T.nome(c)) + "</b></a>" + (feito ? ' <span class="ok-f" title="Bestiário completo">✓</span>' : "") + extras(c, wardens, cores) +
+          esc(T.nome(c)) + "</b></a>" + extras(c, wardens, cores) +
           '<div class="sub-f">' + esc(c.classe || "Outras") + " · " + esc(T.RARIDADE_PT[c.raridade] || c.raridade) + "</div></div></div></td>" +
-        '<td class="dif dif-' + c.dificuldade.toLowerCase() + '">' + esc(T.DIF_PT[c.dificuldade]) + "</td>" +
+        '<td class="dif dif-' + c.dificuldade.toLowerCase() + '">' + (c.dificuldade !== "Unknown" ? '<img class="pixel estrelas" src="img/bestiario-icones/bestiary-level-' +
+          c.dificuldade.toLowerCase() + '.gif" alt="">' : "") + "<div>" + esc(T.DIF_PT[c.dificuldade]) + "</div></td>" +
         '<td class="col-tarefas">' + (T.tarefas(c).map(function (t) { return T.badgeTarefa(t); }).join(" ") || '<span class="sem-dano">—</span>') + "</td>" +
         '<td class="col-num">' + (hp != null ? milhar(hp) : "?") + "</td>" +
         '<td class="col-num">' + (xp != null ? milhar(xp) : "?") + "</td>" +
-        '<td class="col-num col-faltam">' + celulaFaltam(c, comp) + "</td>" +
+        '<td class="col-num col-faltam">' + celulaKills(c, comp) + "</td>" +
         '<td class="col-num col-charm">' + (c.pontos ? (feito ? '<span class="sem-dano" title="Já ganhos">' + c.pontos + "</span>" : "<b>" + c.pontos + "</b>") : "?") + "</td>" +
         '<td class="col-fraq">' + celulaFraquezas(c) + "</td>" +
         '<td class="col-respawn">' + (c.respawn ? esc(c.respawn) : '<span class="sem-dano">—</span>') +
@@ -145,10 +150,11 @@
         "</tr>";
     }).join("");
     return '<div class="tabela-rolagem"><table class="tabela-outfits tabela-filtro"><thead><tr>' +
+      '<th class="col-check" title="Bestiário completo">✓</th>' +
       cab("jogo", "#", "Número no bestiário do jogo (clique para ordenar pela ordem do jogo)", "col-pos") + cab("nome", "Criatura" + icoCab("img/icones/st-bestiary-16.png", 16)) + cab("dif", "Dif." + icoCab("img/icones/estrela.png", 10), "Dificuldade") +
       "<th title=\"Delivery Task\">Del. Task</th>" + cab("hp", "HP" + icoCab("img/icones/hp.png", 13)) + cab("xp", "XP" + icoCab("img/icones/xp.png", 9)) +
-      cab("faltam", "Kills" + icoCab("img/icones/bestiario-completo.png", 16), "Kills que faltam para completar o bestiário (descontando as que você anotou na lista)") +
-      cab("pontos", "Charm" + icoCab(ICO_CHARM, 12), "Charm points que o bestiário completo dá") +
+      cab("faltam", "Kills" + icoCab("img/icones/bestiario-completo.png", 16), "Anote quantas kills você já tem; ordena pelas que faltam para completar o bestiário") +
+      cab("pontos", "Charm" + icoCab(ICO_CHARM, 12) + "<br>Points", "Charm points que o bestiário completo dá") +
       cabFraquezas() + "<th>Respawn sugerido</th></tr></thead><tbody>" + corpo + "</tbody></table></div>" +
       (lista.length > mostrar ? '<p class="mais-f"><button type="button" class="botao-sec bt-mais-f">Mostrar mais ' +
         Math.min(POR_PAGINA, lista.length - mostrar) + " (de " + (lista.length - mostrar) + " restantes)</button></p>" : "");
@@ -172,23 +178,34 @@
       }).join("") + "</span></th>";
   }
 
-  function celulaFaltam(c, comp) {
-    var v = faltam(c, comp);
-    if (v == null) return "?";
-    if (v === 0) return '<span class="sem-dano" title="Bestiário completo">—</span>';
-    var feito = Math.round((c.kills - v) / c.kills * 100);
-    return "<b>" + milhar(v) + '</b><div class="sub-f">de ' + milhar(c.kills) + "</div>" +
-      '<div class="barra-f" title="' + milhar(c.kills - v) + " de " + milhar(c.kills) + " kills (" + feito + '%)"><span style="width:' + feito + '%"></span></div>';
+  // kills: completa mostra só o total; senão, campo para anotar as que você já tem (o bestiario.js salva),
+  // a barra de progresso e quantas faltam
+  function celulaKills(c, comp) {
+    if (!c.kills) return "?";
+    if (comp[c.nome]) return '<span class="sem-dano" title="Bestiário completo">' + milhar(c.kills) + "</span>";
+    var tem = Math.min(T.ler("bestiarioKills", {})[c.nome] || 0, c.kills);
+    return '<div class="kills-ed"><input type="number" class="kills-in" min="0" max="' + c.kills + '" step="1" inputmode="numeric" value="' + (tem || "") +
+        '" data-nome="' + esc(c.nome) + '" placeholder="0" title="Quantas kills você já tem" aria-label="Kills que você já tem de ' + esc(T.nome(c)) + '">' +
+        '<span class="kills-tot">/ ' + milhar(c.kills) + "</span></div>" + barraKills(c, tem) +
+      '<div class="kills-faltam">' + (tem ? "faltam " + milhar(c.kills - tem) : "") + "</div>";
+  }
+  function barraKills(c, tem) {
+    var p = Math.round(tem / c.kills * 100);
+    return '<div class="barra-f" title="' + milhar(tem) + " de " + milhar(c.kills) + " kills (" + p + '%)"><span style="width:' + p + '%"></span></div>';
   }
 
-  // Echo Warden e Soul Core: aceso = você já pegou; apagado = ainda falta (o Soul Core só aparece se a criatura tem)
+  // Echo Warden e Soul Core: clique no ícone para marcar (aceso = feito; o Soul Core só aparece se a criatura tem).
+  // Cada ícone é uma caixa de marcar escondida: o bestiario.js salva a marcação, como fazia na tabela antiga.
+  // Os dois ficam num bloco só: se não couberem ao lado do nome, descem juntos para a linha de baixo.
   function extras(c, wardens, cores) {
+    function marca(tipo, feito, ico, titulo) {
+      return '<label class="extra-f' + (feito ? " marcado" : "") + '" title="' + esc(titulo) + '"><input type="checkbox" class="marca" data-tipo="' + tipo +
+        '" data-nome="' + esc(c.nome) + '"' + (feito ? " checked" : "") + ' aria-label="' + esc(titulo) + '"><img class="pixel ico-extra" src="' + ico + '" alt=""></label>';
+    }
     var w = !!wardens[c.nome], k = !!cores[c.nome];
-    // os dois num bloco só: se não couberem ao lado do nome, descem juntos para a linha de baixo
-    return ' <span class="extras-f"><img class="pixel ico-extra' + (w ? "" : " apagado") + '" src="' + ICO_WARDEN + '" alt="" title="Echo Warden ' +
-        (w ? "morto" : "ainda não morto") + (c.pontosWarden ? " (+" + c.pontosWarden + " charm points)" : "") + '">' +
-      (c.soulCore ? '<img class="pixel ico-extra' + (k ? "" : " apagado") + '" src="' + ICO_CORE + '" alt="" title="Soul Core ' +
-        (k ? "feito" : "ainda não feito") + '">' : "") + "</span>";
+    return ' <span class="extras-f">' +
+      marca("warden", w, ICO_WARDEN, (w ? "Echo Warden morto" : "Echo Warden: clique quando matar") + (c.pontosWarden ? " (+" + c.pontosWarden + " charm points)" : "")) +
+      (c.soulCore ? marca("core", k, ICO_CORE, k ? "Soul Core feito (Soulpit)" : "Soul Core: clique quando fizer o Soulpit") : "") + "</span>";
   }
 
   // ordenando por um elemento: ele vem primeiro e em destaque (mesmo sem ser fraqueza); depois as outras fraquezas
@@ -236,7 +253,7 @@
     var lista = ordenar(T.lista.filter(function (c) { return passa(c, comp); }));
     ultimaLista = lista;
     var ativos = f.tarefas.length + f.difs.length + f.raridades.length + (f.classe ? 1 : 0) + (f.situacao ? 1 : 0) + (f.busca ? 1 : 0);
-    f.aberto = true;   // o filtro agora tem a página dele (bestiario.html#filtro): fica sempre aberto
+    f.aberto = true;
     var botao = "";
     var corpo = f.aberto ? controles() +
       '<div class="resumo-f"><b class="n-f">' + milhar(lista.length) + "</b> criaturas" + (ativos ? " com " + ativos + (ativos > 1 ? " filtros" : " filtro") : " (sem filtro)") +
@@ -244,7 +261,7 @@
         ' <button type="button" class="botao-sec bt-copiar-f">Copiar lista</button><span class="copiado-f" hidden>Copiado!</span></div>' +
       '<div class="resultados-f">' + tabelaResultados(lista, comp) + "</div>" : "";
     el.innerHTML = '<div class="Corner-tl"></div><div class="Corner-tr"></div><div class="Border_1"></div>' +
-      '<div class="BorderTitleText"><div class="Title">Filtro avançado</div>' + botao + "</div>" +
+      '<div class="BorderTitleText"><div class="Title">Criaturas</div>' + botao + "</div>" +
       (f.aberto ? '<div class="Border_2"><div class="Border_3"><div class="BoxContent">' + corpo + "</div></div></div>" : "") +
       '<div class="Border_1"></div><div class="CornerWrapper-b"><div class="Corner-bl"></div></div><div class="CornerWrapper-b"><div class="Corner-br"></div></div>';
   }
@@ -298,8 +315,19 @@
     salvar();
     if (e.type === "input") renderResultados(); else render();
   }
-  el.addEventListener("input", function (e) { if (e.target.matches("input[type=search]")) mudou(e); });
-  el.addEventListener("change", function (e) { if (!e.target.matches("input[type=search]")) mudou(e); });
+  el.addEventListener("input", function (e) {
+    if (e.target.matches("input[type=search]")) mudou(e);
+    else if (e.target.classList.contains("kills-in")) {
+      var inp = e.target;
+      setTimeout(function () {   // depois do bestiario.js salvar
+        var c = T.achar ? T.achar(inp.getAttribute("data-nome")) : null, b = inp.closest("td") && inp.closest("td").querySelector(".barra-f");
+        if (c && b) b.outerHTML = barraKills(c, Math.min(T.ler("bestiarioKills", {})[c.nome] || 0, c.kills));
+        var x = el.querySelector(".resumo-extra");
+        if (x) x.innerHTML = resumoExtra(ultimaLista);
+      }, 0);
+    }
+  });
+  el.addEventListener("change", function (e) { if (!e.target.matches("input[type=search], .kills-in, .marca")) mudou(e); });
 
   render();
   window.TCFiltro = {
@@ -307,6 +335,13 @@
     montar: function () {
       var slot = document.getElementById("filtro-slot");
       if (slot && el.parentNode !== slot) slot.appendChild(el);
+      renderResultados();
+    },
+    // a busca do menu lateral ("Buscar criatura") também filtra esta tabela
+    buscar: function (texto) {
+      f.busca = texto; mostrar = POR_PAGINA; salvar();
+      var inp = el.querySelector('[data-campo="busca"]');
+      if (inp) inp.value = texto;
       renderResultados();
     }
   };

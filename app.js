@@ -7,14 +7,6 @@
     "Outros bosses do Bosstiary"];
 
 
-  // Ícone da manchete de cada subgrupo (gerados por gerar_tema.py a partir de novo-tema/*Ampulheta*.png):
-  // ampulheta = diários, coroa na caveira = boss final, mapa = quests, raids e o resto
-  function iconeSubgrupo(s) {
-    if (/final|last/i.test(s)) return "tema/collection/sub-final.png";
-    if (/di[aá]rio/i.test(s)) return "tema/collection/sub-diarios.png";
-    return "tema/collection/sub-quest.png";
-  }
-
   // Ícones baixados por coletar.py para img/icones/.
   var ICONES = {
     fisico: "fisico.png", terra: "terra.gif", fogo: "fogo.gif", morte: "morte.gif",
@@ -54,7 +46,9 @@
   // (os de 32px não são ampliados; os maiores que 64px são reduzidos para caber)
   function spriteBoss(b) {
     var r = b.recorte;
-    if (!b.sprite || !r) return sprite(b.sprite, b.nome);
+    // o recorte só centraliza figuras pequenas; nas grandes ele cortava pedaços de quadros
+    // da animação (Gaz'Haragoth, Owin), então elas aparecem inteiras (64 px)
+    if (!b.sprite || !r || Math.max(r[2], r[3]) > 44) return sprite(b.sprite, b.nome);
     var k = Math.min(1, 64 / Math.max(r[2], r[3]));
     function px(n) { return Math.round(n * k) + "px"; }
     return '<div class="spr-corte" style="width:' + px(r[2]) + ";height:" + px(r[3]) + '" title="' + esc(b.nome) + '">' +
@@ -115,11 +109,6 @@
     return nomes.filter(function (g) { return bosses.some(function (b) { return b.grupo === g; }); });
   }
 
-  // Grupos ordenados pelo level recomendado (menor primeiro) em vez do campo "ordem".
-  var ORDENAR_POR_LEVEL = ["Bosses Team", "Outros bosses do Bosstiary"];
-  // Nestes grupos as faixas (subgrupos) também seguem o level: a faixa do boss de menor level vem primeiro.
-  var FAIXAS_POR_LEVEL = ["Outros bosses do Bosstiary"];
-
   // Level recomendado: da quest (wiki BR); senão "levelManual" (TibiaPal / wiki EN, ou estimado pelo HP)
   function levelRec(b) {
     return (b.level && b.level.recomendado) || b.levelManual || "";
@@ -127,27 +116,6 @@
   function levelNum(b) {
     var n = parseInt(levelRec(b), 10);
     return isNaN(n) ? 99999 : n;
-  }
-
-  function bossesDoGrupo(g) {
-    var porLevel = ORDENAR_POR_LEVEL.indexOf(g) !== -1;
-    var lista = bosses
-      .map(function (b, i) { return { b: b, i: i }; })
-      .filter(function (x) { return x.b.grupo === g; });
-    // cada subgrupo fica na posição do seu menor "ordem" (ex.: Diários antes de "A cada 2 horas");
-    // o level só ordena dentro do subgrupo
-    var posSub = {}, faixaLevel = FAIXAS_POR_LEVEL.indexOf(g) !== -1;
-    lista.forEach(function (x) {
-      var s = x.b.subgrupo || "", o = faixaLevel ? levelNum(x.b) * 10000 + (x.b.ordem || 0) : x.b.ordem || 0;
-      if (!(s in posSub) || o < posSub[s]) posSub[s] = o;
-    });
-    return lista
-      .sort(function (a, b) {
-        var sa = posSub[a.b.subgrupo || ""], sb = posSub[b.b.subgrupo || ""];
-        if (sa !== sb) return sa - sb;
-        if (porLevel && levelNum(a.b) !== levelNum(b.b)) return levelNum(a.b) - levelNum(b.b);
-        return (a.b.ordem || 0) - (b.b.ordem || 0);
-      });
   }
 
   // ---------- tabela ----------
@@ -243,8 +211,31 @@
     var lv = levelRec(b), min = b.level && b.level.minimo;
     var txt = lv ? "<b>" + esc(lv) + "</b>" + (min && min !== lv ? ' <small>(mín. ' + esc(min) + ")</small>" : "") : '<span class="sem-dano">?</span>';
     if (b.levelEstimado) txt = '<span title="A wiki não informa: estimado pela vida do boss">' + "~" + txt + " <small>(estimado)</small></span>";
-    return '<div class="mec-cel"><div class="dv"><span class="dv-voc">Level</span><span class="mec-lv">' + txt + "</span></div>" +
-      (ex.resumo ? '<div class="dv mec-txt">' + esc(ex.resumo) + "</div>" : "") + "</div>";
+    var rd = RAIDS[b.nome];
+    return '<div class="mec-cel"><div class="dv"><span class="dv-voc">Level</span><span class="mec-lv">' + txt + "</span>" +
+        '<span class="mec-cd" title="Cooldown (tempo de espera para matar de novo)"><span class="dv-voc">CD</span>' + textoCooldown(ex.cooldown) + "</span></div>" +
+      (ex.resumo ? '<div class="dv mec-txt">' + esc(ex.resumo) + "</div>" : "") +
+      (rd && !rd.msgs.length ? '<div class="mec-raid" title="' + esc(rd.raid) + '"><b>Invasão:</b> nasce sem aviso no jogo (raid silenciosa).</div>' : "") +
+      (rd && rd.msgs.length ? '<div class="mec-raid" title="' + esc(rd.raid + ": " + rd.msgs.join(" / ")) + '"><b>Invasão:</b> <q>' + esc(rd.msgs[0]) + "</q>" +
+        (rd.msgs.length > 1 ? ' <small>(+' + (rd.msgs.length - 1) + " em Detalhes)</small>" : "") + "</div>" : "") +
+      (ex.wc ? '<div class="mec-raid mec-wc"><b>World change:</b> <a href="https://tibia.fandom.com/wiki/' + esc(encodeURIComponent(paginaWc(ex.wc))) +
+        '" target="_blank" rel="noopener">' + esc(ex.wc) + "</a></div>" : "") +
+      (ex.evento ? '<div class="mec-raid mec-ev"><b>Evento:</b> <a href="https://tibia.fandom.com/wiki/' + esc(encodeURIComponent(ex.evento.replace(/ /g, "_"))) +
+        '" target="_blank" rel="noopener">' + esc(ex.evento) + "</a>" +
+        (DATA_EVENTO[ex.evento] ? ' <span class="mec-data">· ' + esc(DATA_EVENTO[ex.evento]) + "</span>" : "") + "</div>" : "") + "</div>";
+  }
+  // quando cada evento acontece (TibiaWiki, campo "time" da página do evento)
+  var DATA_EVENTO = {
+    "Halloween": "31/out a 3/nov",
+    "Winterlight Solstice": "22/dez a 10/jan",
+    "Orcsoberfest": "out. e mar. (da 2ª à 3ª sexta)",
+    "Rise of Devovorga": "1 a 7/set",
+    "Bewitched": "21 a 25/jun"
+  };
+  // título da página da world change na TibiaWiki
+  var WC_MINI = ["Bank Robbery", "Grimvale", "Fury Gates", "Hive Outpost", "Jungle Camp", "Warpath", "Devovorga's Essence"];
+  function paginaWc(w) {
+    return (w + (WC_MINI.indexOf(w) !== -1 ? " Mini World Change" : " World Change")).replace(/ /g, "_");
   }
 
   function celulaDefesa(b) {
@@ -380,31 +371,47 @@
   function linhaBoss(b, i, n) {
     var ex = EXTRA[b.nome] || {};
     var nivelBt = BT ? BT.nivel(chaveBt(b)) : 0;
+    var gr = textoGrupo(b), loc = textoLocal(b, gr);
     var tipo = b.tipo && TIPOS[b.tipo] ? '<div class="boss-tipo">' + icone(b.tipo, TIPOS[b.tipo]) + " " + TIPOS[b.tipo] + "</div>" : "";
     return '<tr class="boss-linha ' + (n % 2 ? "Even" : "Odd") + (nivelBt >= 3 ? " bt-mastery" : "") + '" data-i="' + i +
         '" data-k="' + esc(chaveBt(b)) + '" data-busca="' +
         esc((b.nome + " " + (b.local || "")).toLowerCase()) + '">' +
+      '<td class="col-pos">' + (NUM_JOGO[i] || "") + "</td>" +
       '<td class="col-bt">' + caixasBosstiary(b) + "</td>" +
       '<td class="col-kills">' + celulaKills(b) + "</td>" +
       '<td class="col-boss"><div class="boss-cel"><div class="boss-spr">' + spriteBoss(b) + "</div>" +
         '<div><b class="boss-nome">' + esc(b.nome) + "</b>" + tipo +
-        (b.local ? '<div class="boss-local">' + esc(b.local) + "</div>" : "") + seletorRotacao(b) + "</div></div></td>" +
+        (loc ? '<div class="boss-local">' + esc(loc) + "</div>" : "") + (gr ? '<div class="boss-grupo">' + esc(gr) + "</div>" : "") + seletorRotacao(b) + "</div></div></td>" +
       '<td class="col-dano">' + celulaDano(b) + "</td>" +
       '<td class="col-resumo">' + celulaMecanica(b, ex) + "</td>" +
-      '<td class="col-cd">' + textoCooldown(ex.cooldown) + "</td>" +
       '<td class="col-det"><button type="button" class="botao-sec bt-detalhes" aria-expanded="false" ' +
         'title="Ver detalhes" aria-label="Detalhes de ' + esc(b.nome) + '"><span class="seta-bt aberta"></span></button></td>' +
       "</tr>" +
       '<tr class="det-linha" hidden><td colspan="7"><div class="det-corpo"></div></td></tr>';
   }
 
+  function seta(col) { return '<span class="seta">' + (ord.col === col ? (ord.dir > 0 ? " ▲" : " ▼") : "") + "</span>"; }
+  function cab(col, rotulo, titulo, classe) {
+    return '<th class="ordenavel' + (ord.col === col ? " ativa" : "") + (classe ? " " + classe : "") + '" data-col="' + col + '"' +
+      (titulo ? ' title="' + esc(titulo) + '"' : "") + ">" + rotulo + seta(col) + "</th>";
+  }
+  // "Mecânica" não ordena; "Level" e "CD" dentro dele, sim
+  function cabMecanica() {
+    var ativa = ord.col === "level" || ord.col === "cd";
+    function sub(col, rotulo, titulo) {
+      return '<span class="th-sub' + (ord.col === col ? " ativo" : "") + '" data-col="' + col + '" title="' + titulo + '">' + rotulo +
+        (ord.col === col ? (ord.dir > 0 ? " ▲" : " ▼") : "") + "</span>";
+    }
+    return '<th class="th-mec' + (ativa ? " ativa" : "") + '">Mecânica <span class="th-subs">' +
+      sub("level", "Level", "Ordenar pelo level recomendado") + sub("cd", "CD", "Ordenar pelo cooldown") + "</span></th>";
+  }
   function tabelaBosses(lista) {
     return '<div class="TableContainer"><div class="Table1"><div class="InnerTableContainer"><div class="TableContentContainer">' +
-      '<table class="TableContent tabela-bosses"><thead><tr>' +
+      '<table class="TableContent tabela-bosses tabela-bosses-un"><thead><tr>' +
+        cab("jogo", "#", "Número no Bosstiary do jogo: Bane, Archfoe e Nemesis, cada um na ordem do jogo (clique para ordenar)", "col-pos") +
         '<th class="col-bt" title="Marque o nível do Bosstiary: P = Prowess, E = Expertise, M = Mastery (fica salvo neste navegador). Marcar um nível já conta as kills dele">Nível</th>' +
-        '<th class="col-kills" title="Kills de cada boss (o nível do Bosstiary é marcado sozinho ao chegar nas kills)">Kills</th>' +
-        "<th>Boss</th><th>Dano por vocação</th><th>Mecânica</th>" +
-        '<th class="col-cd" title="Cooldown (tempo de espera para matar de novo)">CD</th><th></th>' +
+        cab("kills", "Kills", "Kills de cada boss (o nível do Bosstiary é marcado sozinho ao chegar nas kills). Ordena pelo progresso até o Mastery", "col-kills") +
+        cab("nome", "Boss") + "<th>Dano por vocação</th>" + cabMecanica() + "<th></th>" +
       "</tr></thead><tbody>" +
       lista.map(function (x, n) { return linhaBoss(x.b, x.i, n); }).join("") +
       "</tbody></table></div></div></div></div>";
@@ -412,7 +419,7 @@
 
   // conteúdo do "Detalhes" (o que antes ficava no popup)
   function detalhes(b) {
-    return blocoInfo(b) + blocoResistencias(b) + blocoFases(b) + blocoDefesa(b) + blocoLoot(b) + blocoMecanica(b) + blocoTabela(b) +
+    return blocoInfo(b) + blocoRaid(b) + blocoResistencias(b) + blocoFases(b) + blocoDefesa(b) + blocoLoot(b) + blocoMecanica(b) + blocoTabela(b) +
       (b.link ? '<div class="botoes"><a class="BigButton" href="' + esc(b.link) + '" target="_blank" rel="noopener">' +
         '<span class="BigButtonText">Ver na TibiaWiki</span></a></div>' : "");
   }
@@ -428,70 +435,198 @@
     bt.title = abrir ? "Recolher detalhes" : "Ver detalhes";
   }
 
-  // ---------- conteúdo ----------
-  function renderConteudo() {
-    var gs = grupos();
-    // Barra vermelha de informações, como a do topo do tibia.com
-    var html = '<div class="Box"><div class="Corner-tl"></div><div class="Corner-tr"></div><div class="Border_1"></div>' +
-      '<div class="BorderTitleText InfoTitle"><div class="InfoBar"><span><b>' + bosses.length + "</b> bosses</span><span><b>" +
-      gs.length + '</b> grupos</span><span id="info-bosstiary">' + infoBosstiary() + "</span></div></div>" +
-      '<div class="Border_1"></div><div class="CornerWrapper-b"><div class="Corner-bl"></div></div>' +
-      '<div class="CornerWrapper-b"><div class="Corner-br"></div></div></div>';
+  // ---------- conteúdo: uma tabela só, com filtros e ordem pelo cabeçalho ----------
+  var JOGO = window.BOSSES_JOGO || { ordem: {}, raids: {} };
+  var RAIDS = JOGO.raids || {};
+  var CATEGORIAS = ["bane", "archfoe", "nemesis"];
+  // número no Bosstiary do jogo: Bane, Archfoe e Nemesis, cada um pelo race id (coletar_bosses_jogo.py)
+  var NUM_JOGO = {};
+  bosses.map(function (b, i) { return i; }).sort(function (x, y) {
+    var a = bosses[x], b = bosses[y], ca = CATEGORIAS.indexOf(a.tipo), cb = CATEGORIAS.indexOf(b.tipo);
+    return (ca < 0 ? 9 : ca) - (cb < 0 ? 9 : cb) || (JOGO.ordem[a.nome] || 1e9) - (JOGO.ordem[b.nome] || 1e9) || a.nome.localeCompare(b.nome);
+  }).forEach(function (i, n) { NUM_JOGO[i] = n + 1; });
 
-    gs.forEach(function (g) {
-      var lista = bossesDoGrupo(g);
-      var subs = [];
-      lista.forEach(function (x) { var s = x.b.subgrupo || ""; if (subs.indexOf(s) === -1) subs.push(s); });
+  var CHAVE_F = "filtroBosses", POR_PAGINA = 40;
+  var PADRAO_F = { tipos: [], grupo: "", situacao: "", busca: "" };
+  var fb = Object.assign({}, PADRAO_F, ler(CHAVE_F, {}));
+  if (!/^[tqw]:/.test(fb.grupo || "")) fb.grupo = "";   // filtro salvo do antigo "Quest / grupo"
+  var ord = { col: "jogo", dir: 1 };   // a página sempre abre na ordem do jogo
+  var DIR_INICIAL = { jogo: 1, nome: 1, level: 1, cd: 1, kills: -1 };
+  var mostrar = POR_PAGINA;
+  function salvarF() { guardar(CHAVE_F, fb); }
 
-      var corpo = "";
-      subs.forEach(function (s) {
-        var doSub = lista.filter(function (x) { return (x.b.subgrupo || "") === s; });
-        corpo += '<div class="subgrupo">';
-        if (s) {
-          // mesma estrutura das manchetes do tibia.com
-          corpo += '<div class="NewsHeadline"><div class="NewsHeadlineBackground"><div>' +
-            '<img class="NewsHeadlineIcon" src="' + iconeSubgrupo(s) + '" alt="" width="32" height="32">' +
-            '<div class="NewsHeadlineDate"><span class="contagem">' + doSub.length + "</span>&nbsp;" +
-            '<span class="contagem-palavra">' + (doSub.length === 1 ? "boss" : "bosses") + "</span> -</div></div>" +
-            '<div class="NewsHeadlineText">' + esc(s) + "</div></div></div>";
-        }
-        corpo += tabelaBosses(doSub) + "</div>";
+  // grupo/quest que aparece embaixo do nome do boss
+  // só o que o local e a coluna CD ainda não dizem: o nome da quest (sem "Quest"),
+  // a missão de Grimvale, se é o boss final e se é solo
+  // quest do boss (sem "Quest" no fim): do bosses.js ou, quando ele não tem, do bosses-extra.js
+  function questDe(b) {
+    return ((EXTRA[b.nome] || {}).quest || (b.level && b.level.quest) || b.quest || "").replace(/ Quest$/, "");
+  }
+  // tipos do filtro "Quest" (além das quests): raid, world change, evento, solo, boss final, sem quest
+  var TIPOS_Q = [["raid", "Raids"], ["wc", "World changes"], ["evento", "Eventos"], ["solo", "Bosses solo"],
+    ["final", "Boss final de quest"], ["spawn", "Sem quest (spawn no mapa)"]];
+  function temTipoQ(b, t) {
+    var ex = EXTRA[b.nome] || {};
+    if (t === "raid") return !!(RAIDS[b.nome] || ex.raid);
+    if (t === "wc") return !!ex.wc || b.subgrupo === "Mini World Changes";
+    if (t === "evento") return !!ex.evento || (b.grupo === "Evento" && !ex.wc);   // Feroxa: world change, não evento
+    if (t === "solo") return !!ex.solo;   // só os que a TibiaWiki confirma (bosses-extra.js)
+    if (t === "final") return /^Last |^Boss final$/.test(b.subgrupo || "") || /^Boss final/.test(ex.resumo || "");
+    if (t === "spawn") return !questDe(b) && !temTipoQ(b, "raid") && !temTipoQ(b, "wc") && !temTipoQ(b, "evento");
+    return false;
+  }
+  function textoGrupo(b) {
+    var q = questDe(b);   // a world change aparece na coluna Mecânica
+    var sub = b.subgrupo || "", partes = [];
+    if (!q && b.grupo === "Evento") q = sub === "Eventos sazonais" ? "Evento sazonal" : "Evento";
+    if (!q && b.grupo !== "Outros bosses do Bosstiary" && !/^Bosses (Solo|Team)$|^Cooldown Longo$/.test(b.grupo)) q = b.grupo;
+    // world change e evento aparecem na coluna Mecânica: não repete aqui
+    var ex = EXTRA[b.nome] || {};
+    var repete = q === ex.wc || (ex.evento && (q === ex.evento || q === "World Quests" || !questDe(b)));
+    if (q && !repete) partes.push(q);
+    var missao = /^Grimvale · (.+)$/.exec(sub);
+    if (missao) partes.push(missao[1]);
+    if (/^Last |^Boss final$/.test(sub)) partes.push("boss final");
+    if ((EXTRA[b.nome] || {}).solo) partes.push("solo");
+    return partes.join(" · ");
+  }
+  function simples(s) { return (s || "").toLowerCase().replace(/\bquest\b|\bthe\b|[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim(); }
+  // local sem o que já aparece na linha da quest: "Netherworld (Feaster of Souls)" → "Netherworld"
+  function textoLocal(b, g) {
+    var l = b.local || "", gs = simples(g);
+    if (!l || !gs) return l;
+    l = l.replace(/\s*\(([^)]*)\)/g, function (m, dentro) { var d = simples(dentro); return d && gs.indexOf(d) !== -1 ? "" : m; })
+      .replace(/, an? [^,]*? Quest( area)?(…)?$/, "");   // ", a Ferumbras' Ascension Quest area": a quest já aparece embaixo
+    var base = simples(l.replace(/\s*\([^)]*\)/g, ""));
+    if (!base || gs.indexOf(base) === -1) return l;
+    // "Kilmaresh (Ruins of Nuur)" com a quest Kilmaresh: fica só "Ruins of Nuur"
+    var resto = (l.match(/\(([^)]*)\)/g) || []).map(function (p) { return p.slice(1, -1); }).join(", ");
+    if (/^[a-zà-ú]/.test(resto)) return l;   // "Asura Palace (topo)": "topo" sozinho não diz nada
+    return resto;
+  }
+  // tudo o que a busca procura: nome, local, quest, grupo, raid
+  var TEXTO_BUSCA = bosses.map(function (b) {
+    var rd = RAIDS[b.nome];
+    var ex = EXTRA[b.nome] || {};
+    return [b.nome, b.bosstiary, b.local, b.grupo, b.subgrupo, b.quest, b.level && b.level.quest, ex.quest, ex.wc, ex.evento, rd && rd.raid]
+      .filter(Boolean).join(" ").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  });
+  function passa(b, i) {
+    if (fb.tipos.length && fb.tipos.indexOf(b.tipo) === -1) return false;
+    if (fb.grupo) {
+      if (fb.grupo.indexOf("t:") === 0) { if (!temTipoQ(b, fb.grupo.slice(2))) return false; }
+      else if (fb.grupo.indexOf("w:") === 0) { if ((EXTRA[b.nome] || {}).wc !== fb.grupo.slice(2)) return false; }
+      else if (questDe(b) !== fb.grupo.slice(2)) return false;
+    }
+    if (fb.situacao) {
+      var n = BT && b.tipo && BT.PONTOS[b.tipo] ? BT.nivel(chaveBt(b)) : -1;
+      if (n < 0) return false;
+      if (fb.situacao === "sem" && n !== 0) return false;
+      if (fb.situacao === "andamento" && (n === 0 || n >= 3)) return false;
+      if (fb.situacao === "faltando" && n >= 3) return false;
+      if (fb.situacao === "mastery" && n < 3) return false;
+    }
+    if (fb.busca) {
+      var t = TEXTO_BUSCA[i];
+      // todas as palavras precisam aparecer ("grave danger" acha os bosses da Grave Danger Quest)
+      if (!fb.busca.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/\s+/).every(function (p) { return !p || t.indexOf(p) !== -1; })) return false;
+    }
+    return true;
+  }
+  function chaveOrdem(b, i) {
+    var ex = EXTRA[b.nome] || {};
+    if (ord.col === "nome") return [0, b.nome];
+    if (ord.col === "level") { var l = levelNum(b); return l === 99999 ? [2, 0] : [0, l]; }
+    if (ord.col === "cd") return ex.cooldown == null ? [2, 0] : [0, ex.cooldown];
+    if (ord.col === "kills") {
+      if (!BT || !b.tipo || !BT.KILLS[b.tipo]) return [2, 0];
+      var k = BT.kills(chaveBt(b)), m = BT.killsMastery(b.tipo);
+      return k >= m ? [1, 0] : [0, k / m];   // Mastery feito vai para o fim
+    }
+    return [0, NUM_JOGO[i]];
+  }
+  function listaFiltrada() {
+    return bosses.map(function (b, i) { return { b: b, i: i, k: null }; })
+      .filter(function (x) { return passa(x.b, x.i); })
+      .map(function (x) { x.k = chaveOrdem(x.b, x.i); return x; })
+      .sort(function (x, y) {
+        if (x.k[0] !== y.k[0]) return x.k[0] - y.k[0];
+        var r = x.k[0] ? 0 : (typeof x.k[1] === "string" ? x.k[1].localeCompare(y.k[1]) : x.k[1] - y.k[1]) * ord.dir;
+        return r || NUM_JOGO[x.i] - NUM_JOGO[y.i];
       });
-
-      html += '<div class="secao" id="g-' + slug(g) + '">' +
-        caixa(esc(g) + ' <small class="contagem-total">(' + lista.length + ")</small>", corpo) + "</div>";
-    });
-    secoesEl.innerHTML = html;
   }
 
-
-  // ---------- busca ----------
-  function filtrar() {
-    var termo = buscaEl.value.trim().toLowerCase();
-    var algum = false;
-    secoesEl.querySelectorAll(".secao").forEach(function (sec) {
-      var total = 0;
-      sec.querySelectorAll(".subgrupo").forEach(function (sub) {
-        var vis = 0;
-        sub.querySelectorAll(".boss-linha").forEach(function (tr) {
-          var ok = !termo || tr.getAttribute("data-busca").indexOf(termo) !== -1;
-          tr.hidden = !ok;
-          if (!ok) tr.nextElementSibling.hidden = true;
-          else if (tr.classList.contains("aberta")) tr.nextElementSibling.hidden = false;
-          if (ok) vis++;
-        });
-        sub.hidden = vis === 0;
-        var cont = sub.querySelector(".contagem");
-        if (cont) cont.textContent = vis;
-        var palavra = sub.querySelector(".contagem-palavra");
-        if (palavra) palavra.textContent = vis === 1 ? "boss" : "bosses";
-        total += vis;
-      });
-      sec.hidden = total === 0;
-      sec.querySelector(".contagem-total").textContent = "(" + total + ")";
-      if (total) algum = true;
-    });
-    vazioEl.hidden = algum;
+  // valores: "t:raid" (tipo), "q:Grave Danger" (quest), "w:Bank Robbery" (world change)
+  function selQuest() {
+    function conta(f) { return bosses.filter(f).length; }
+    function op(v, rotulo, n) {
+      return '<option value="' + esc(v) + '"' + (v === fb.grupo ? " selected" : "") + ">" + esc(rotulo) + (n != null ? " (" + n + ")" : "") + "</option>";
+    }
+    function nomes(f) {
+      var m = {};
+      bosses.forEach(function (b) { var v = f(b); if (v) m[v] = (m[v] || 0) + 1; });
+      return Object.keys(m).sort(function (a, b) { return a.replace(/^The /, "").localeCompare(b.replace(/^The /, "")); })
+        .map(function (k) { return [k, m[k]]; });
+    }
+    return '<select data-campo="grupo">' + op("", "Todas") +
+      '<optgroup label="Tipo">' + TIPOS_Q.map(function (t) { return op("t:" + t[0], t[1], conta(function (b) { return temTipoQ(b, t[0]); })); }).join("") + "</optgroup>" +
+      '<optgroup label="Quests">' + nomes(function (b) { var q = questDe(b); return q !== (EXTRA[b.nome] || {}).wc && q; }).map(function (q) { return op("q:" + q[0], q[0], q[1]); }).join("") + "</optgroup>" +
+      '<optgroup label="World changes">' + nomes(function (b) { return (EXTRA[b.nome] || {}).wc; }).map(function (w) { return op("w:" + w[0], w[0], w[1]); }).join("") + "</optgroup>" +
+      "</select>";
+  }
+  function controles() {
+    function chip(t) {
+      return '<button type="button" class="seg chip-f chip-b' + (fb.tipos.indexOf(t) !== -1 ? " ativo" : "") + '" data-tipo="' + t + '">' +
+        icone(t, TIPOS[t]) + " " + TIPOS[t] + "</button>";
+    }
+    function sel(campo, opcoes) {
+      return '<select data-campo="' + campo + '">' + opcoes.map(function (o) {
+        return '<option value="' + esc(o[0]) + '"' + (o[0] === fb[campo] ? " selected" : "") + ">" + esc(o[1]) + "</option>";
+      }).join("") + "</select>";
+    }
+    return '<div class="filtro-grade">' +
+      '<div class="filtro-linha"><span class="ctrl-rotulo">Categoria:</span>' + CATEGORIAS.map(chip).join("") + "</div>" +
+      '<div class="filtro-linha controles">' +
+        '<label class="ctrl"><span class="ctrl-rotulo">Quest:</span>' + selQuest() + "</label>" +
+        '<label class="ctrl"><span class="ctrl-rotulo">Situação:</span>' + sel("situacao", [["", "Todas"], ["sem", "Sem Prowess"], ["andamento", "Em andamento"],
+          ["faltando", "Sem Mastery"], ["mastery", "Com Mastery"]]) + "</label>" +
+        '<label class="ctrl"><span class="ctrl-rotulo">Nome, local ou quest:</span><input type="search" class="txt-f" data-campo="busca" value="' + esc(fb.busca) +
+          '" placeholder="ex.: Grave Danger"></label>' +
+        '<button type="button" class="botao-sec bt-limpar-b">Limpar filtro</button>' +
+      "</div>" +
+      '<p class="ctrl-dica">Clique no cabeçalho para ordenar (de novo para inverter); em Mecânica, por Level ou CD. ' +
+        "Marque P, E e M ou anote as kills para acompanhar o Bosstiary (fica salvo neste navegador). " +
+        "Nos bosses de invasão aparece a mensagem que o jogo mostra quando a raid começa (TibiaWiki).</p></div>";
+  }
+  function resultados() {
+    var lista = listaFiltrada();
+    var ativos = fb.tipos.length + (fb.grupo ? 1 : 0) + (fb.situacao ? 1 : 0) + (fb.busca ? 1 : 0);
+    var resumo = '<div class="resumo-f"><b>' + lista.length + "</b> " + (lista.length === 1 ? "boss" : "bosses") +
+      (ativos ? " com " + ativos + (ativos > 1 ? " filtros" : " filtro") : " (sem filtro)") + "</div>";
+    if (!lista.length) return resumo + '<p class="vazio-cel">Nenhum boss passa nesse filtro.</p>';
+    return resumo + tabelaBosses(lista.slice(0, mostrar)) +
+      (lista.length > mostrar ? '<p class="mais-f"><button type="button" class="botao-sec bt-mais-b">Mostrar mais ' +
+        Math.min(POR_PAGINA, lista.length - mostrar) + " (de " + (lista.length - mostrar) + " restantes)</button></p>" : "");
+  }
+  function renderResultados() {
+    fecharMenuRot();
+    var r = document.getElementById("res-bosses");
+    if (r) r.innerHTML = resultados();
+  }
+  function renderConteudo() {
+    // Barra vermelha de informações, como a do topo do tibia.com
+    var html = '<div class="Box"><div class="Corner-tl"></div><div class="Corner-tr"></div><div class="Border_1"></div>' +
+      '<div class="BorderTitleText InfoTitle"><div class="InfoBar"><span><b>' + bosses.length + "</b> bosses</span>" +
+      '<span id="info-bosstiary">' + infoBosstiary() + "</span></div></div>" +
+      '<div class="Border_1"></div><div class="CornerWrapper-b"><div class="Corner-bl"></div></div>' +
+      '<div class="CornerWrapper-b"><div class="Corner-br"></div></div></div>';
+    secoesEl.innerHTML = html + caixa("Bosses", controles() + '<div id="res-bosses">' + resultados() + "</div>", { id: "bosses" });
+  }
+  function filtrar() {   // a busca do menu lateral ("Buscar boss") escreve no mesmo filtro
+    fb.busca = buscaEl.value.trim(); mostrar = POR_PAGINA; salvarF();
+    var inp = secoesEl.querySelector('[data-campo="busca"]');
+    if (inp && inp !== document.activeElement) inp.value = fb.busca;
+    renderResultados();
   }
 
   // ---------- popup ----------
@@ -505,6 +640,14 @@
     return ["neutro", "Neutro a"];
   }
 
+  // quest com link para a TibiaWiki; sem quest, a world change ou "—"
+  function celulaQuest(b) {
+    var lv = b.level || {}, ex = EXTRA[b.nome] || {}, q = questDe(b);
+    var pag = ex.questPagina || ex.quest || lv.quest || b.quest;   // questPagina: título da página na wiki
+    var link = (!ex.quest && lv.link) || (pag ?"https://tibia.fandom.com/wiki/" + encodeURIComponent(pag.replace(/ /g, "_")) : "");
+    if (q) return '<a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(q) + "</a>";
+    return ex.wc ? "World change " + esc(ex.wc) : ex.evento ? "Evento " + esc(ex.evento) : "—";
+  }
   function blocoInfo(b) {
     var xp = b.xp && /^\d+$/.test(b.xp) ? Number(b.xp) : null;
     var lv = b.level || {};
@@ -512,17 +655,23 @@
       ["Local", esc(b.local || "?")],
       ["Level recomendado", levelRec(b) ? (b.levelEstimado ? "~" : "") + "<b>" + esc(levelRec(b)) + "</b>" + (lv.minimo ? " (mínimo " + esc(lv.minimo) + ")" : "") +
         (b.levelEstimado ? " <small>(estimado pela vida do boss)</small>" : "") : "?"],
-      ["Quest", lv.quest ? '<a href="' + esc(lv.link) + '" target="_blank" rel="noopener">' + esc(lv.quest) + "</a>" : "?"],
+      ["Quest", celulaQuest(b)],
       ["HP", icone("hp", "HP") + " " + (b.hp ? esc(milhar(b.hp)) : "?")],
       ["XP", icone("xp", "XP") + " " + (b.xp ? esc(milhar(b.xp)) : "?") +
         (xp ? ' <small>(<span class="bonus">' + milhar(Math.round(xp * 1.5)) + "</span> com bônus)</small>" : "")],
       ["Nível de boss", b.tipo && TIPOS[b.tipo] ? '<span class="tipo-boss">' + icone(b.tipo, TIPOS[b.tipo]) + " " + TIPOS[b.tipo] + "</span>" : "?"]
     ];
-    if (b.subgrupo) linhas.splice(1, 0, ["Grupo", esc(b.grupo + " · " + b.subgrupo)]);
     return tabela("Informações",
       '<div class="info-boss"><table class="TableContent">' + linhas.map(function (l) {
         return '<tr><td class="LabelV">' + l[0] + ":</td><td>" + l[1] + "</td></tr>";
       }).join("") + "</table></div>");   // o sprite já aparece na linha da tabela
+  }
+
+  function blocoRaid(b) {
+    var rd = RAIDS[b.nome];
+    if (!rd || !rd.msgs.length) return "";
+    return tabela("Invasão: " + rd.raid, '<div class="Odd" style="padding:6px 8px"><p class="rot-nota">Mensagens que aparecem no jogo, em ordem:</p>' +
+      '<ol class="raid-msgs">' + rd.msgs.map(function (m) { return "<li><q>" + esc(m) + "</q></li>"; }).join("") + "</ol></div>");
   }
 
   function blocoResistencias(b) {
@@ -747,10 +896,42 @@
   }
   secoesEl.addEventListener("input", function (e) {
     var c = e.target.closest(".bk-in");
-    if (c && BT) { BT.definirKills(c.getAttribute("data-k"), c.getAttribute("data-t"), c.value); aplicarKills(c.getAttribute("data-k")); }
+    if (c && BT) { BT.definirKills(c.getAttribute("data-k"), c.getAttribute("data-t"), c.value); aplicarKills(c.getAttribute("data-k")); return; }
+    if (e.target.matches('[data-campo="busca"]')) {   // digitar não redesenha os controles (não perde o foco)
+      fb.busca = e.target.value.trim(); mostrar = POR_PAGINA; salvarF();
+      if (buscaEl.value !== e.target.value) buscaEl.value = e.target.value;
+      renderResultados();
+    }
+  });
+  // filtros de lista (Quest / grupo, Situação)
+  secoesEl.addEventListener("change", function (e) {
+    var campo = e.target.getAttribute("data-campo");
+    if (!campo || campo === "busca") return;
+    fb[campo] = e.target.value; mostrar = POR_PAGINA; salvarF();
+    renderResultados();
   });
   window.addEventListener("storage", function (e) { if (/^rotacao/.test(e.key || "")) atualizarSeletores(); });
   secoesEl.addEventListener("click", function (e) {
+    var th = e.target.closest("thead [data-col]");
+    if (th) {
+      var col = th.getAttribute("data-col");
+      if (ord.col === col) ord.dir = -ord.dir; else { ord.col = col; ord.dir = DIR_INICIAL[col] || 1; }
+      renderResultados();
+      return;
+    }
+    var chip = e.target.closest(".chip-b");
+    if (chip) {
+      var t = chip.getAttribute("data-tipo"), j = fb.tipos.indexOf(t);
+      if (j === -1) fb.tipos.push(t); else fb.tipos.splice(j, 1);
+      chip.classList.toggle("ativo", j === -1);
+      mostrar = POR_PAGINA; salvarF(); renderResultados();
+      return;
+    }
+    if (e.target.closest(".bt-limpar-b")) {
+      fb = Object.assign({}, PADRAO_F); buscaEl.value = ""; mostrar = POR_PAGINA; salvarF(); renderConteudo();
+      return;
+    }
+    if (e.target.closest(".bt-mais-b")) { mostrar += POR_PAGINA; renderResultados(); return; }
     var mais = e.target.closest(".bk-mais");
     if (mais && BT) {
       var k = mais.getAttribute("data-k");
@@ -767,10 +948,30 @@
   buscaEl.addEventListener("input", filtrar);
   buscaEl.addEventListener("keydown", function (e) {
     if (e.key === "Enter") {
-      var primeira = secoesEl.querySelector(".boss-linha:not([hidden])");
+      var primeira = secoesEl.querySelector(".boss-linha");
       if (primeira) { alternarDetalhes(primeira, true); primeira.scrollIntoView({ block: "start" }); }
     }
   });
 
+  // links antigos das seções por grupo (bosstiary.html#g-grave-danger): filtram a tabela por esse grupo
+  function abrirPeloLink() {
+    var m = /^#g-(.+)$/.exec(location.hash);
+    if (!m) return false;
+    // o grupo antigo vira a quest dos bosses dele (quando é uma só)
+    var doGrupo = bosses.filter(function (b) { return slug(b.grupo) === m[1]; });
+    if (!doGrupo.length) return false;
+    var qs = doGrupo.map(questDe).filter(function (q, i, a) { return q && a.indexOf(q) === i; });
+    var g = qs.length === 1 ? "q:" + qs[0] : "";
+    fb = Object.assign({}, PADRAO_F, { grupo: g }); buscaEl.value = ""; mostrar = POR_PAGINA; salvarF();
+    history.replaceState(null, "", "#bosses");
+    return true;
+  }
+  window.addEventListener("hashchange", function () {
+    if (abrirPeloLink()) renderConteudo();
+    var alvo = document.getElementById(location.hash.slice(1));
+    if (alvo) alvo.scrollIntoView();
+  });
+  abrirPeloLink();
+  if (fb.busca) buscaEl.value = fb.busca;
   renderConteudo();
 })();

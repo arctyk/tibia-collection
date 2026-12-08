@@ -18,28 +18,13 @@
       id: "bosses", rotulo: "Bosstiary", pagina: "bosstiary.html", icone: "tema/collection/icone-bosses.png",
       sub: [
         // 3º campo: ícone de destaque (item diferente dos demais)
-        ["Rotações", "rotacoes.html", "tema/collection/sub-diarios.png"],
-        ["Grave Danger", "bosstiary.html#g-grave-danger"],
-        ["Heart of Destruction", "bosstiary.html#g-heart-of-destruction"],
-        ["Dream Courts", "bosstiary.html#g-dream-courts"],
-        ["Forgotten Knowledge", "bosstiary.html#g-forgotten-knowledge"],
-        ["Feaster of Souls", "bosstiary.html#g-feaster-of-souls"],
-        ["The Secret Library", "bosstiary.html#g-the-secret-library"],
-        ["20 Years a Cook", "bosstiary.html#g-20-years-a-cook"],
-        ["The First Dragon", "bosstiary.html#g-the-first-dragon"],
-        ["Warzones", "bosstiary.html#g-warzones"],
-        ["Mad Mage e Raging Mage", "bosstiary.html#g-mad-mage-e-raging-mage"],
-        ["Bosses Team", "bosstiary.html#g-bosses-team"],
-        ["Bosses Solo", "bosstiary.html#g-bosses-solo"],
-        ["Cooldown Longo", "bosstiary.html#g-cooldown-longo"],
-        ["Evento", "bosstiary.html#g-evento"],
-        ["Outros bosses do Bosstiary", "bosstiary.html#g-outros-bosses-do-bosstiary"]
+        ["Bosses", "bosstiary.html#bosses"],
+        ["Rotações", "rotacoes.html", "tema/collection/sub-diarios.png"]
       ]
     },
     {
       id: "bestiario", rotulo: "Bestiary", pagina: "bestiario.html", icone: "tema/collection/icone-bestiario.png",
       sub: [
-        ["Filtro avançado", "bestiario.html#filtro"],
         ["Criaturas", "bestiario.html#criaturas"],
         ["Echo Warden Killed", "bestiario.html#echo-warden"],
         ["Soul Core Completed", "bestiario.html#soul-core"],
@@ -86,7 +71,7 @@
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
   // item do submenu marcado quando a página abre sem âncora (#) que diga onde a pessoa está
-  var PADRAO = { bestiario: "bestiario.html#criaturas", outfits: "outfits.html#por-outfit", montarias: "montarias.html#montarias",
+  var PADRAO = { bosses: "bosstiary.html#bosses", bestiario: "bestiario.html#criaturas", outfits: "outfits.html#por-outfit", montarias: "montarias.html#montarias",
     calculadoras: "calculadoras.html#loot-split" };
 
   function arquivo() { return location.pathname.split("/").pop() || "index.html"; }

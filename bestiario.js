@@ -19,15 +19,14 @@
   var wardens = ler("bestiarioWardens", {});
   var cores = ler("bestiarioSoulCores", {});
   var killsFeitas = ler("bestiarioKills", {});   // kills que o jogador já tem de cada criatura (para o rapid respawn)
-  var abertos = ler("bestiarioGruposAbertos", {});
   var listaCompletasAberta = ler("bestiarioListaCompletasAberta", false);   // vem recolhida por padrão   // "criaturas:Classe" -> true
 
   var estado = {
     busca: "",
     dificuldade: "",
-    soTibiapal: ler("bestiarioSoTibiapal", false),
+    soTibiapal: false,
     // a página sempre abre na ordem do jogo; o usuário muda depois (a escolha vale só até sair da página)
-    ordem: { col: "jogo", dir: 1 },
+    ordem: { col: "jogo", dir: 1 },   // só a lista de Bestiários completos ainda ordena por aqui
     ordemCompletas: { col: "jogo", dir: 1 }
   };
 
@@ -189,50 +188,6 @@
         : '<span class="sem-dano" title="Sem Soul Core">—</span>') + "</td></tr>";
   }
 
-  // charm points já conquistados na classe: bestiário das completas + Echo Wardens mortos (de qualquer criatura da classe)
-  function ptsDivisao(feitas, doGrupo) {
-    var b = soma(feitas, function (c) { return c.pontos; });
-    var w = soma(doGrupo.filter(function (c) { return wardens[c.nome]; }), function (c) { return c.pontosWarden || 0; });
-    var charm = ' <img class="pixel ico-inline" src="' + ICO_CHARM + '" alt="">';
-    return milhar(b) + " pontos do bestiário" +
-      (w ? ' + <img class="pixel ico-inline" src="' + ICO_WARDEN + '" alt=""> ' + milhar(w) + " pontos de Echo Warden" : "") +
-      " = <b>" + milhar(b + w) + " pontos</b>" + charm;
-  }
-
-  function tabela(secao, lista, buscando) {
-    var corpo = "";
-    CLASSES.forEach(function (classe) {
-      var doGrupo = lista.filter(function (c) { return (c.classe || "Outras") === classe; });
-      if (!doGrupo.length) return;
-      var chave = secao + ":" + classe;
-      var aberto = buscando || !!abertos[chave];
-      var pts = soma(doGrupo, function (c) { return c.pontos; });
-      var feitas = doGrupo.filter(function (c) { return completos[c.nome]; });
-      var faltam = doGrupo.filter(function (c) { return !completos[c.nome]; });
-      var w = doGrupo.filter(function (c) { return wardens[c.nome]; }).length;
-      var sc = doGrupo.filter(function (c) { return cores[c.nome]; }).length;
-      // completas vão para o fim da classe, depois de uma divisória
-      var linhas = ordenar(faltam).map(linha).join("") + (feitas.length
-        ? '<tr class="divisao"><td colspan="' + COLUNAS + '">✓ Completas (' + feitas.length + ") · " + ptsDivisao(feitas, doGrupo) + "</td></tr>" +
-          ordenar(feitas).map(function (c, i) { return linha(c, i + faltam.length); }).join("")
-        : "");
-      corpo += '<tbody class="grupo' + (aberto ? " aberto" : "") + '" data-chave="' + esc(chave) + '">' +
-        '<tr class="grupo-cab" tabindex="0" role="button" aria-expanded="' + aberto + '"><td colspan="' + COLUNAS + '">' +
-        '<span class="grupo-seta">' + (aberto ? "▾" : "▸") + "</span> <b>" + esc(classe) + "</b>" +
-        '<span class="grupo-info">✓ ' + feitas.length + "/" + doGrupo.length + " · " + milhar(soma(feitas, function (c) { return c.pontos; })) + "/" + milhar(pts) + " pontos" +
-        ' · <img class="pixel ico-inline" src="' + ICO_WARDEN + '" alt="">' + w + "/" + doGrupo.length +
-        ' · <img class="pixel ico-inline" src="' + ICO_ANIMUS + '" alt="">' + sc + "/" + doGrupo.length + "</span></td></tr>" +
-        (aberto ? linhas : "") + "</tbody>";
-    });
-    return '<div class="tabela-rolagem"><table class="tabela-outfits tabela-bestiario"><thead><tr>' +
-      '<th class="col-check" title="Bestiário completo">✓</th>' + cab("nome", "Criatura") + cab("dificuldade", "Dificuldade") +
-      cab("pontos", "Pontos") + cab("kills", "Kills") + cab("tempo", "Tempo") + cab("respawn", "Respawn sugerido") +
-      cab("warden", '<img class="pixel" src="' + ICO_WARDEN + '" alt=""> Warden', "col-extra") +
-      cab("core", '<img class="pixel" src="' + ICO_ANIMUS + '" alt=""> Soul Core', "col-extra") +
-      "</tr></thead>" + (corpo || '<tbody><tr><td colspan="' + COLUNAS + '" class="vazio-cel">Nada encontrado.</td></tr></tbody>') +
-      "</table></div>";
-  }
-
   function seletorOrdem(id, ordem) {
     var fixa = ordem.col === "jogo" || ordem.col === "nome";
     return '<label class="ctrl"><span class="ctrl-rotulo">Ordenar por:</span><select id="' + id + '">' +
@@ -261,24 +216,6 @@
       "</tbody></table></div>";
   }
 
-  function controles() {
-    return '<div class="controles">' +
-      seletorOrdem("f-ordem", estado.ordem) +
-      '<label class="ctrl"><span class="ctrl-rotulo">Dificuldade:</span><select id="f-dif">' +
-        [["", "Todas"]].concat(DIFS.map(function (d) { return [d, DIF_PT[d]]; })).map(function (o) {
-          return '<option value="' + o[0] + '"' + (o[0] === estado.dificuldade ? " selected" : "") + ">" + esc(o[1]) + "</option>";
-        }).join("") + "</select></label>" +
-      '<label class="ctrl"><input type="checkbox" id="f-tibiapal"' + (estado.soTibiapal ? " checked" : "") + "> Só com respawn sugerido (TibiaPal)</label>" +
-      '<a class="BigButton bt-extrair" href="#" role="button"><span class="BigButtonText">Extrair Lista</span></a>' +
-      '<button type="button" class="bt-grupos" data-acao="abrir">Expandir todas</button>' +
-      '<button type="button" class="bt-grupos" data-acao="fechar">Recolher todas</button>' +
-      '<span class="ctrl-dica">Clique numa classe para abrir ou fechar. Marque ✓ quando completar o bestiário da criatura; ' +
-      '<img class="pixel ico-inline" src="' + ICO_WARDEN + '" alt=""> quando matar o Echo Warden dela (dá charm points extras) e ' +
-      '<img class="pixel ico-inline" src="' + ICO_ANIMUS + '" alt=""> quando fizer o Soulpit com o Soul Core (Animus Mastery). ' +
-      'Tudo fica salvo neste navegador. O "tempo" é a estimativa do TibiaPal para completar a criatura.</span>' +
-      "</div>";
-  }
-
   /* ---------------- listas de Echo Wardens e Soul Cores ---------------- */
   function chips(marcados, bonus) {
     var lista = CRIATURAS.filter(function (c) { return marcados[c.nome] && passaFiltro(c); })
@@ -294,26 +231,12 @@
   function render() {
     var y = window.scrollY;
     var filtradas = CRIATURAS.filter(passaFiltro);
-    var buscando = !!estado.busca;
-    var pendentes = filtradas.filter(function (c) { return !completos[c.nome]; });
     var nW = CRIATURAS.filter(function (c) { return wardens[c.nome]; }).length;
     var nC = CRIATURAS.filter(function (c) { return cores[c.nome]; }).length;
     var feitasTodas = CRIATURAS.filter(function (c) { return completos[c.nome]; });
 
-    var nav = '<div class="calc-nav pag-nav"><a class="seg' + (modoFiltro ? "" : " ativo") + '" href="#criaturas">Criaturas</a>' +
-      '<a class="seg' + (modoFiltro ? " ativo" : "") + '" href="#filtro">Filtro avançado</a></div>';
-    if (modoFiltro) {
-      raiz.innerHTML = barra() + nav + '<div id="filtro-slot"></div>';
-      if (window.TCFiltro) window.TCFiltro.montar();
-      window.scrollTo(0, y);
-      if (window.TCStats) window.TCStats.atualizar();
-      return;
-    }
-    raiz.innerHTML = barra() + nav +
-      caixa("criaturas", "Criaturas", controles() +
-        '<p class="intro-itens">' + filtradas.length + " criaturas · " + pendentes.length + " faltando (" +
-        milhar(soma(pendentes, function (c) { return c.pontos; })) + " pontos). As completas ficam no fim de cada classe.</p>" +
-        tabela("criaturas", filtradas, buscando)) +
+    // a tabela "Criaturas" é a do filtro-criaturas.js (filtros, ordem pelo cabeçalho e as marcações); ela entra no #filtro-slot
+    raiz.innerHTML = barra() + '<div id="filtro-slot"></div>' +
       caixa("echo-warden", "Echo Wardens mortos (" + nW + ")",
         '<p class="intro-itens">Matar o Echo Warden de uma criatura pela primeira vez dá charm points: ' +
         "Inofensivo 1, Trivial 2, Fácil 5, Médio 10, Difícil 15, Desafiador 30. O Warden aparece nas Echo Raids " +
@@ -326,6 +249,7 @@
         '<button type="button" class="bt-recolher" aria-expanded="' + listaCompletasAberta + '">' +
           (listaCompletasAberta ? '<span class="seta-bt aberta"></span>Recolher' : '<span class="seta-bt"></span>Expandir') + "</button>",
         !listaCompletasAberta);
+    if (window.TCFiltro) window.TCFiltro.montar();
     window.scrollTo(0, y);
     if (window.TCStats) window.TCStats.atualizar();
   }
@@ -338,13 +262,6 @@
     guardar(m[0], m[1]);
     render();
   }
-  function alternarGrupo(tb) {
-    var chave = tb.getAttribute("data-chave");
-    if (abertos[chave]) delete abertos[chave]; else abertos[chave] = true;
-    guardar("bestiarioGruposAbertos", abertos);
-    render();
-  }
-
   raiz.addEventListener("click", function (e) {
     // os cabeçalhos do Filtro avançado (que mora dentro desta página) têm a ordem deles: o filtro-criaturas.js cuida
     var th = e.target.closest("th.ordenavel");
@@ -358,21 +275,7 @@
       render();
       return;
     }
-    var cabG = e.target.closest("tr.grupo-cab");
-    if (cabG && !estado.busca) { alternarGrupo(cabG.parentNode); return; }
     if (e.target.closest(".bt-extrair")) { e.preventDefault(); abrirExtrair(); return; }
-    var bt = e.target.closest(".bt-grupos");
-    if (bt) {
-      var abrir = bt.getAttribute("data-acao") === "abrir";
-      CLASSES.forEach(function (cl) {
-        ["criaturas"].forEach(function (s) {
-          if (abrir) abertos[s + ":" + cl] = true; else delete abertos[s + ":" + cl];
-        });
-      });
-      guardar("bestiarioGruposAbertos", abertos);
-      render();
-      return;
-    }
     if (e.target.closest(".bt-recolher")) {
       listaCompletasAberta = !listaCompletasAberta;
       guardar("bestiarioListaCompletasAberta", listaCompletasAberta);
@@ -381,10 +284,6 @@
     }
     var tirar = e.target.closest(".tirar");
     if (tirar) marcar(tirar.getAttribute("data-tipo"), tirar.getAttribute("data-nome"), false);
-  });
-  raiz.addEventListener("keydown", function (e) {
-    var cabG = e.target.closest("tr.grupo-cab");
-    if (cabG && (e.key === "Enter" || e.key === " ") && !estado.busca) { e.preventDefault(); alternarGrupo(cabG.parentNode); }
   });
   // digitar as kills não redesenha a tabela (para não perder o foco); ao confirmar com o total, marca como completa
   function salvarKills(inp, final) {
@@ -401,13 +300,14 @@
     var t = e.target;
     if (t.classList.contains("kills-in")) { salvarKills(t, true); return; }
     if (t.classList.contains("marca")) { marcar(t.getAttribute("data-tipo"), t.getAttribute("data-nome"), t.checked); return; }
-    if (t.id === "f-dif") estado.dificuldade = t.value;
-    if (t.id === "f-ordem" && t.value) estado.ordem = { col: t.value, dir: 1 };
+    if (t.closest("#criaturas")) return;   // os campos da tabela Criaturas são do filtro-criaturas.js
     if (t.id === "f-ordem-c" && t.value) estado.ordemCompletas = { col: t.value, dir: 1, porClasse: true };
-    if (t.id === "f-tibiapal") { estado.soTibiapal = t.checked; guardar("bestiarioSoTibiapal", t.checked); }
     render();
   });
-  buscaEl.addEventListener("input", function () { estado.busca = buscaEl.value.trim().toLowerCase(); render(); });
+  buscaEl.addEventListener("input", function () {
+    estado.busca = buscaEl.value.trim().toLowerCase(); render();
+    if (window.TCFiltro) window.TCFiltro.buscar(buscaEl.value.trim());
+  });
   document.addEventListener("keydown", function (e) {
     if (e.key !== "Escape") return;
     if (!modalEl.hidden) fecharExtrair();
@@ -598,19 +498,12 @@
   }
   window.addEventListener("hashchange", abrirPeloLink);
 
-  // o filtro avançado fica sozinho (bestiario.html#filtro); o resto da página fica junto, como antes
-  var modoFiltro = location.hash === "#filtro";
+  // o antigo "Filtro avançado" (#filtro) virou a tabela Criaturas
+  if (location.hash === "#filtro") history.replaceState(null, "", "#criaturas");
   window.addEventListener("hashchange", function () {
-    var novo = location.hash === "#filtro";
-    if (novo === modoFiltro) {
-      var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
-      if (el && !novo) el.scrollIntoView();
-      return;
-    }
-    modoFiltro = novo;
-    render();
-    var alvo = !novo && location.hash ? document.getElementById(location.hash.slice(1)) : null;
-    if (alvo && location.hash !== "#criaturas") alvo.scrollIntoView(); else window.scrollTo(0, 0);
+    if (location.hash === "#filtro") { history.replaceState(null, "", "#criaturas"); }
+    var alvo = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (alvo) alvo.scrollIntoView();
   });
 
   render();
