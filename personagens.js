@@ -9,7 +9,7 @@
 
   var CHAVE = "personagens", PREFIXO = "personagemDados:";
   // chaves que pertencem ao personagem (as demais, como ordem de listas e menus abertos, valem para todos)
-  var DO_PERSONAGEM = /^(bestiarioCompletos|bestiarioKills|bestiarioSoulCores|bestiarioWardens|bosstiaryKills|bosstiaryNiveis|outfitsTenho|outfitGenero|montariasTenho|rotacaoListas|rotacaoLista|rotacaoHistorico|rotacaoCronometro|rotacaoEscolhida|mapaMinhas|calcPersonagem|bountyTalisma|charms|expansoes|personagemFicha|personagemExp)$/;
+  var DO_PERSONAGEM = /^(bestiarioCompletos|bestiarioKills|bestiarioSoulCores|bestiarioWardens|bosstiaryKills|bosstiaryNiveis|outfitsTenho|outfitGenero|montariasTenho|rotacaoListas|rotacaoLista|rotacaoHistorico|rotacaoCronometro|rotacaoEscolhida|mapaMinhas|calcPersonagem|bountyTalisma|charms|expansoes|personagemFicha|personagemExp|personagemEventos)$/;
   var API = "https://api.tibiadata.com/v4/character/";
   var VALIDADE = 30 * 60 * 1000;   // busca de novo os dados do personagem depois de 30 minutos
 
@@ -173,11 +173,7 @@
     var baixo;
     if (!e.lista.length) baixo = formulario(true);
     else if (adicionando) baixo = formulario(false);
-    else baixo = '<div class="pd-botoes">' +
-      '<button type="button" class="botao-sec pd-trocar" id="pg-sel" aria-haspopup="true" aria-expanded="' + menuAberto + '" title="Trocar de personagem">' +
-        'Trocar<span class="pg-sel-seta"></span></button>' +
-      '<button type="button" class="botao-sec pd-novo" id="pg-adicionar" title="Adicionar um personagem">+ Novo</button></div>' +
-      (menuAberto ? listaPersonagens(e) : "");
+    else baixo = "";   // Trocar, + Novo e Remover ficam na barra vermelha da página My Character
     // só o pedestal e os botões, sem moldura (barras douradas e correntes) em volta
     box.innerHTML = '<div class="SmallBoxButtonContainer pd-caixa">' + palco + baixo +
         (mensagem ? '<p class="pd-msg">' + esc(mensagem) + "</p>" : "") + "</div>";
@@ -331,7 +327,13 @@
   });
 
   // a página My Character usa: atualizar os dados, remover o personagem e abrir o Outfitter
-  window.TCPersonagens = { estado: estado, trocar: trocar, remover: remover, abrirOutfitter: abrirOutfitter,
+  // + Novo (da barra vermelha): abre o campo de nome embaixo do pedestal
+  function novo() {
+    adicionando = true; mensagem = ""; desenhar();
+    var i = document.getElementById("pg-nome");
+    if (i) { i.focus(); box.scrollIntoView({ block: "nearest" }); }
+  }
+  window.TCPersonagens = { estado: estado, trocar: trocar, remover: remover, abrirOutfitter: abrirOutfitter, novo: novo,
     atualizar: function () { atualizarInfo(estado().ativo, true); } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", desenhar);
   else desenhar();

@@ -8,6 +8,14 @@
 
   // tipo: "novo" (função nova), "melhoria" (ajuste do que já existia), "dados" (revisão de informações)
   var NOVIDADES = [
+    { data: "2026-12-09", tipo: "novo", titulo: "Rankings do personagem", itens: [
+      "My Character > Stats ganhou o quadro Rankings: valor e posição do personagem nos highscores do mundo (Experience, Magic Level, Achievements, Charm Points, Boss Points, Bounty Points, Goshnar's Taint, Drome Score, Loyalty e as skills da vocação).",
+            "Achievements com as estrelas e o selo Secret do tibia.com; o main character da conta aparece com o ícone M do tibia.com.",
+      "Novo quadro Histórico, depois dos Achievements: conta criada, levels de cada dia e mudanças de nome, venda no Char Bazaar, troca de mundo, casamento e exclusão, com a data em que o site percebeu cada uma.",
+      "O quadro Conta mostra as account badges do personagem.",
+      "Barra vermelha do My Character: Trocar, + Novo e Remover personagem à esquerda (saíram de baixo do pedestal, e o menu subiu); à direita, um cristal verde ou vermelho com o status da atualização e o botão Atualizar. O Outfitter abre clicando no boneco do pedestal.",
+      "O quadro superior agora se chama Personagem, sem repetir level, vocação e mundo ao lado do nome."
+    ] },
     { data: "2026-12-09", tipo: "melhoria", titulo: "Personagem no pedestal, boostados do dia e busca em cada página", itens: [
       "Coluna da esquerda: o seu personagem aparece num pedestal de pedra em 3D com moldura dourada, com o visual montado no Outfitter (parado, de frente) e o nome em cima, como no jogo. Embaixo, Trocar (lista dos personagens) e + Novo. Clique no personagem para abrir o Outfitter.",
       "O quadro Personagem saiu do topo das páginas: a ficha fica em My Character > Stats, que ganhou os botões Outfitter e Remover personagem. A barra vermelha subiu.",

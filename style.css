@@ -1974,7 +1974,6 @@ body.sem-rolagem { overflow: hidden; }
 /* My Character > Stats (personagem.html) */
 .pc-topo { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 2px 0 8px; }
 .pc-nome { font: bold 15pt Verdana, Arial, sans-serif; color: #3a1a00; }
-.pc-sub { font: 9pt Verdana, Arial, sans-serif; color: #5a3a10; }
 .pc-titulo { width: 100%; font: italic 9pt Verdana, Arial, sans-serif; color: #6b4a1a; }
 .pc-ficha td { padding: 4px 8px; vertical-align: top; }
 .pc-ficha .pc-rot { width: 170px; font-weight: bold; white-space: nowrap; }
@@ -1988,7 +1987,6 @@ body.sem-rolagem { overflow: hidden; }
 .pc-c { text-align: center; }
 .pc-n { text-align: right; white-space: nowrap; }
 .pc-data { white-space: nowrap; }
-.pc-erro { margin: 6px 0; padding: 6px 10px; border: 1px solid #c0392b; border-radius: 4px; background: #fbe9e5; color: #7a1d10; font: 9pt Verdana, Arial, sans-serif; }
 .pc-atualizar { padding: 1px 10px; }
 .pc-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin-bottom: 6px; }
 .pc-tile { padding: 8px 10px; border: 1px solid #c9a46a; border-radius: 4px; background: #fbf3df; }
@@ -2011,7 +2009,14 @@ body.sem-rolagem { overflow: hidden; }
 .pc-tabela-hist summary { cursor: pointer; color: #5a3a10; }
 .pc-ach { margin: 0; padding: 0; list-style: none; columns: 2 220px; }
 .pc-ach li { padding: 2px 0; font: 9pt Verdana, Arial, sans-serif; break-inside: avoid; }
-.pc-estrelas { display: inline-block; min-width: 34px; color: #c08a1a; }
+.pc-estrelas { display: inline-block; min-width: 54px; margin-right: 4px; text-align: right; color: #c08a1a; vertical-align: middle; }
+.pc-estrela { vertical-align: middle; }
+.pc-secreto { vertical-align: middle; }
+.pc-main { vertical-align: 1px; image-rendering: pixelated; }
+.pc-erro-txt { color: #a01818; font-weight: bold; }
+.pc-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+.pc-badge { display: inline-flex; padding: 2px; border: 1px solid #b39572; border-radius: 3px; background: #f3e4c2; }
+.pc-ach li > a { vertical-align: middle; }
 
 /* ===================== Sprites do jogo no tamanho original =====================
    Os sprites têm o mesmo tamanho em px do CSS em qualquer tela (100%, 125%, 150%...), como o resto da página:
@@ -2055,7 +2060,7 @@ label.tl-loja-card { cursor: pointer; }
    personagem parado, de frente e em dobro, com o nome em verde como no jogo, em cima do pedestal
    (tema/collection/pedestal-personagem.png, 150x112, gerado por gerar_pedestais.py). */
 /* sem o fundo de pedra da caixa: o pedestal fica direto sobre a arte do site */
-#PersonagemBox { margin: 4px 0 22px; }
+#PersonagemBox { margin: 4px 0 6px; }
 #PersonagemBox .pd-caixa { padding: 0 5px; background: none; }
 .pd-palco { position: relative; width: 128px; margin: 0 auto; }
 .pd-pedestal { display: block; width: 128px; height: 124px; background: url("tema/collection/pedestal-personagem.png") no-repeat 0 0 / 128px 124px;
@@ -2084,7 +2089,21 @@ label.tl-loja-card { cursor: pointer; }
   background: #fff2db; border: 1px solid #9a6a24; box-shadow: inset 1px 1px 0 #b39572, 0 0 0 1px #2a1808; outline: none; }
 .pd-form input:focus { box-shadow: inset 1px 1px 0 #b39572, 0 0 0 1px #ffd18c, 0 0 6px rgba(255, 209, 140, .6); }
 .pd-msg { margin: 6px 0 0; font: bold 7.5pt Verdana, Arial, sans-serif; line-height: 1.35; color: #ffd27a; text-align: center; text-shadow: 1px 1px 0 #000; }
-.pc-acoes { display: inline-flex; gap: 6px; }
+/* barra vermelha do My Character: texto e botões centrados na altura da barra (28px) */
+.InfoBar.pc-infobar { top: 0; height: 28px; display: flex; align-items: center; }
+.InfoBar.pc-infobar > span { flex: none; }
+.pc-status { display: inline-flex; align-items: center; gap: 5px; font-size: 7.5pt; }
+.pc-acoes .pc-status { margin-right: 2px; }
+.pc-barra-wrap { position: relative; }
+.pc-trocar-lista { position: absolute; top: 30px; left: 22px; z-index: 40; min-width: 220px; margin: 0; box-shadow: 0 3px 8px rgba(40, 20, 0, .45); }
+.pc-infobar .pd-trocar { display: inline-flex; align-items: center; gap: 6px; }
+.InfoBar.pc-infobar > .pc-acoes-dir { margin-left: auto; }
+.pc-cristal { flex: none; width: 16px; height: 22px; image-rendering: pixelated; filter: drop-shadow(0 0 2px rgba(0, 0, 0, .6)); }
+.pc-status-busca .pc-cristal { animation: pc-pisca .8s ease-in-out infinite alternate; }
+.pc-status-erro { color: #ffd27a; cursor: help; }
+@keyframes pc-pisca { from { opacity: .35; } to { opacity: 1; } }
+.pc-acoes { display: inline-flex; align-items: center; gap: 6px; }
+.pc-acoes .botao-sec { box-sizing: border-box; height: 20px; padding: 0 10px; line-height: 18px; }
 
 /* ===================== Criatura e boss boostados do dia (coluna da direita, stats.js) =====================
    O pedestal oficial do tibia.com com os adornos do Tibia Collection (tema/collection/pedestal-boostados.png, 177x93:
