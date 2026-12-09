@@ -13,7 +13,7 @@
     ["TCCharms", "charms.js"]
   ];
   var ICONES = "img/bestiario-icones/";
-  var coluna = null;
+  var coluna = null, quadro = null, ped = null;
 
   function ler(k, padrao) { try { var v = localStorage.getItem(k); return v == null ? padrao : JSON.parse(v); } catch (e) { return padrao; } }
   function milhar(n) { return Number(n).toLocaleString("pt-BR"); }
@@ -44,15 +44,9 @@
   // ícones oficiais dos bônus do Bounty Talisman (32px, TibiaWiki BR): gerar_tema.py faz as versões de 16/24/32px
   // (img/icones/st-bonus-*.png), uma para cada escala de tela
   function icoBonus(id) { return ico("bonus-" + id); }
-  // sprites maiores que 16px (o Mage tem 33x32): em telas de 150% e 200% aparecem no tamanho original, pixel por
-  // pixel (o srcset "1.5x"/"2x" faz o navegador mostrar 33/1,5 = 22px e 33/2 = 16,5px), em vez de reduzidos e borrados;
-  // em 100% fica a versão de 16px
-  var ORIGINAIS = { outfit: "img/icones/st-outfit-33.png" };
   function ico(nome) {
-    var n = NATIVOS[nome], o = ORIGINAIS[nome];
+    var n = NATIVOS[nome];
     if (n) return '<span class="st-ico st-ico-larga ' + n[1] + '"><img class="pixel' + (n[2] ? " " + n[2] : "") + '" src="' + n[0] + '" alt=""></span>';
-    if (o) return '<span class="st-ico st-ico-larga px-jogo"><img class="pixel" src="img/icones/st-' + nome + '-16.png" srcset="img/icones/st-' +
-      nome + '-16.png 1x, ' + o + " 1.5x, " + o + ' 2x" alt=""></span>';
     var t = nome.indexOf("g-") === 0 ? 20 : 16, b = "img/icones/st-" + nome + "-";
     return '<img class="st-ico" src="' + b + t + '.png" srcset="' + b + t + ".png 1x, " + b + (t * 1.5) + ".png 1.5x, " +
       b + (t * 2) + '.png 2x" width="' + t + '" height="' + t + '" alt="">';
@@ -220,7 +214,8 @@
     var box = document.querySelector("#ContentColumn .Box");
     if (!pag || !box) return;
     var topo = box.getBoundingClientRect().top - pag.getBoundingClientRect().top;
-    coluna.style.paddingTop = Math.max(0, Math.round(topo - 4)) + "px";   // -4: margem de cima da Box
+    // os pedestais da criatura e do boss boostados ficam em cima do quadro: o quadro começa na altura da barra vermelha
+    coluna.style.paddingTop = Math.max(0, Math.round(topo - 4 - (ped ? ped.offsetHeight : 0))) + "px";   // -4: margem de cima da Box
     // mais alto que a tela: fica preso pelo fim (rola com a página até o fim do quadro aparecer)
     coluna.style.top = Math.min(0, window.innerHeight - coluna.offsetHeight) + "px";
   }
@@ -270,8 +265,8 @@
   }
 
   function atualizar() {
-    if (!coluna) return;
-    coluna.innerHTML = caixa(blocoBosstiary() + blocoBestiario() + blocoCharms() + blocoTalisma() + blocoExpansoes() + blocoOutfits() + blocoMontarias() +
+    if (!quadro) return;
+    quadro.innerHTML = caixa(blocoBosstiary() + blocoBestiario() + blocoCharms() + blocoTalisma() + blocoExpansoes() + blocoOutfits() + blocoMontarias() +
       '<div class="st-backup" title="Suas marcações ficam salvas neste navegador. Exporte um backup para levar a outro navegador ou computador.">' +
         '<span class="st-nota">Marcações:</span>' +
         '<button type="button" class="botao-sec st-bk" data-acao="exportar" title="Baixa um arquivo com todas as suas marcações (bosses, bestiário, charms, expansões, talismã, outfits, mounts e mapa)">Exportar</button>' +
@@ -288,6 +283,13 @@
     coluna.id = "StatsColumn";
     coluna.className = "Content";
     pag.appendChild(coluna);
+    ped = document.createElement("div");
+    ped.id = "Boostados";
+    coluna.appendChild(ped);
+    quadro = document.createElement("div");
+    coluna.appendChild(quadro);
+    desenharBoostados();
+    buscarBoostados();
     coluna.addEventListener("click", function (e) {
       var b = e.target.closest(".st-bk");
       if (!b) return;
@@ -310,6 +312,44 @@
     window.addEventListener("load", alinhar);
     // marcações feitas em outra aba
     window.addEventListener("storage", atualizar);
+  }
+
+  // ---------- criatura e boss boostados do dia (pedestais em cima do quadro, como no tibia.com) ----------
+  // dados do tibia.com pela API do TibiaData; guardados até o próximo server save (10:00 de Berlim), quando o boost muda
+  var API_TD = "https://api.tibiadata.com/v4/";
+  function esc(t) {
+    return String(t == null ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function diaDoBoost() {
+    var antes = new Date(Date.now() - 10 * 3600 * 1000);      // antes das 10:00 ainda vale o boost do dia anterior
+    try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit" }).format(antes); }
+    catch (e) { return new Date(antes.getTime() + 3600 * 1000).toISOString().slice(0, 10); }
+  }
+  function monstro(x, tipo, rotulo) {
+    if (!x || !x.nome) return "";
+    return '<a class="bo-mon bo-' + tipo + '" href="https://tibia.fandom.com/wiki/' + encodeURIComponent(x.nome.replace(/ /g, "_")) +
+      '" target="_blank" rel="noopener" title="' + rotulo + ": " + esc(x.nome) + '"><img src="' + esc(x.img) + '" alt="' + esc(x.nome) + '"></a>';
+  }
+  function desenharBoostados() {
+    if (!ped) return;
+    var b = ler("boostados", null), hoje = b && b.dia === diaDoBoost() ? b : {};
+    ped.innerHTML = '<div class="bo-pedestal" title="Criatura e boss boostados de hoje"></div>' +
+      monstro(hoje.criatura, "criatura", "Criatura boostada de hoje") + monstro(hoje.boss, "boss", "Boss boostado de hoje");
+  }
+  function buscarBoostados() {
+    var dia = diaDoBoost(), b = ler("boostados", null);
+    if (b && b.dia === dia && b.criatura && b.boss) return;
+    if (b && b.falhou && Date.now() - b.falhou < 5 * 60 * 1000) return;     // falhou agora há pouco: tenta de novo mais tarde
+    function json(u) { return fetch(API_TD + u).then(function (r) { if (!r.ok) throw new Error("http-" + r.status); return r.json(); }); }
+    Promise.all([json("creatures"), json("boostablebosses")]).then(function (r) {
+      var c = r[0] && r[0].creatures && r[0].creatures.boosted, k = r[1] && r[1].boostable_bosses && r[1].boostable_bosses.boosted;
+      if (!c || !c.name || !k || !k.name) throw new Error("sem-dados");
+      try {
+        localStorage.setItem("boostados", JSON.stringify({ dia: dia, criatura: { nome: c.name, img: c.image_url }, boss: { nome: k.name, img: k.image_url } }));
+      } catch (e) { /* sem armazenamento */ }
+    }).catch(function () {
+      try { localStorage.setItem("boostados", JSON.stringify(Object.assign({}, b || {}, { falhou: Date.now() }))); } catch (e) { /* sem armazenamento */ }
+    }).then(desenharBoostados);
   }
 
   window.TCStats = { atualizar: atualizar };

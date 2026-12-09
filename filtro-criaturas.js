@@ -15,6 +15,7 @@
   var PADRAO = { tarefas: [], difs: [], classe: "", raridades: [], situacao: "", busca: "", col: "hp", dir: 1, aberto: false };
   function padrao() { return JSON.parse(JSON.stringify(PADRAO)); }   // cópia: os chips mexem nos arrays
   var f = Object.assign(padrao(), T.ler(CHAVE, {}));
+  f.busca = "";   // a busca é a barra do topo da página (começa vazia); um texto salvo antes filtraria sem aparecer
   // campos que saíram do filtro (faixa de HP/XP, "Fraca a", "Só com Soul Core", "Ordenar por")
   ["hpMin", "hpMax", "xpMin", "xpMax", "fraco", "soCore", "ordem"].forEach(function (k) { delete f[k]; });
   f.col = "jogo"; f.dir = 1;   // o filtro sempre abre na ordem do jogo; o usuário muda clicando no cabeçalho
@@ -113,7 +114,6 @@
       '<div class="filtro-linha controles">' +
         '<label class="ctrl"><span class="ctrl-rotulo">Classe:</span>' + sel("classe", [["", "Todas"]].concat(CLASSES.map(function (c) { return [c, c]; })), f.classe) + "</label>" +
         '<label class="ctrl"><span class="ctrl-rotulo">Situação:</span>' + sel("situacao", [["", "Todas"], ["faltando", "Não completas"], ["completas", "Completas"]], f.situacao) + "</label>" +
-        '<label class="ctrl"><span class="ctrl-rotulo">Nome ou local:</span><input type="search" class="txt-f" data-campo="busca" value="' + esc(f.busca) + '" placeholder="ex.: Issavi"></label>' +
         '<button type="button" class="botao-sec bt-limpar-f">Limpar filtro</button>' +
         '<a class="BigButton bt-extrair" href="#" role="button"><span class="BigButtonText">Extrair Lista</span></a>' +
       "</div>" +
@@ -339,7 +339,7 @@
       if (slot && el.parentNode !== slot) slot.appendChild(el);
       renderResultados();
     },
-    // a busca do menu lateral ("Buscar criatura") também filtra esta tabela
+    // a barra de busca do topo ("Buscar criatura") também filtra esta tabela
     buscar: function (texto) {
       f.busca = texto; mostrar = POR_PAGINA; salvar();
       var inp = el.querySelector('[data-campo="busca"]');

@@ -34,17 +34,6 @@
         <a href="index.html" id="LogoLink" title="Tibia Collection"><img id="TibiaLogoArtworkTop" src="tema/logo-collection.png" alt="Tibia Collection"></a>
       </div>
 
-      <div class="SmallMenuBox" id="BuscaBox">
-        <div class="SmallBoxTop"></div>
-        <div class="SmallBoxBorder BorderLeft"></div>
-        <div class="SmallBoxBorder BorderRight"></div>
-        <div class="SmallBoxButtonContainer">
-          <label for="busca">Buscar no mapa</label>
-          <input id="busca" type="search" placeholder="Criatura ou item..." autocomplete="off">
-        </div>
-        <div class="SmallBoxBottom"></div>
-      </div>
-
       <div id="Menu">
         <div id="MenuTop"></div>
         <div id="MenuItens"></div>
@@ -53,6 +42,11 @@
     </div>
 
     <div id="ContentColumn" class="Content">
+      <!-- barra de busca da página: busca.js coloca no lugar (primeira coisa do conteúdo) -->
+      <div class="tc-busca" id="BuscaBarra" data-antes=".mapa-filtros" hidden>
+        <label for="busca">Buscar no mapa:</label>
+        <input id="busca" type="search" placeholder="Criatura ou item..." autocomplete="off">
+      </div>
       <div id="conteudo-mapa"></div>
       <div id="Footer">Tibia Collection: fã-site sem vínculo com a CipSoft. Mapa: projeto tibiamaps (tibia-map-data).
         Spawns: TibiaRoute (tibiaroute.com) e, para o que falta, o servidor aberto Canary (opentibiabr). Dados das criaturas e itens: TibiaWiki (tibia.fandom.com).
@@ -72,6 +66,7 @@
     document.write('<script src="mapa.js?v=' + v + '"><\/script>');
     document.write('<script src="personagens.js?v=' + v + '"><\/script>');
     document.write('<script src="menu.js?v=' + v + '"><\/script>');
+    document.write('<script src="busca.js?v=' + v + '"><\/script>');
     document.write('<script src="bosstiary.js?v=' + v + '"><\/script>');
     document.write('<script src="stats.js?v=' + v + '"><\/script>');
   </script>

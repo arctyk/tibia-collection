@@ -327,7 +327,9 @@
       '<div class="BorderTitleText InfoTitle"><div class="InfoBar">' +
       "<span>" + (buscando ? "Buscando no tibia.com…" : ficha && ficha.em ? "Dados de " + haQuanto(ficha.em) : "Sem dados ainda") + "</span>" +
       (c ? "<span>Mortes recentes: <b>" + (c.deaths || []).length + "</b></span><span>Achievements: <b>" + milhar(c.achievement_points || 0) + "</b></span>" : "") +
-      '<span><button type="button" class="botao-sec pc-atualizar" id="pc-atualizar"' + (buscando ? " disabled" : "") + ">Atualizar</button></span>" +
+      '<span class="pc-acoes"><button type="button" class="botao-sec pc-atualizar" id="pc-atualizar"' + (buscando ? " disabled" : "") + ">Atualizar</button>" +
+        '<button type="button" class="botao-sec pc-atualizar" id="pc-outfitter" title="Montar o visual do personagem (o que aparece no pedestal)">Outfitter</button>' +
+        '<button type="button" class="botao-sec pc-atualizar" id="pc-remover">Remover personagem</button></span>' +
       "</div></div>" +
       '<div class="Border_1"></div><div class="CornerWrapper-b"><div class="Corner-bl"></div></div>' +
       '<div class="CornerWrapper-b"><div class="Corner-br"></div></div></div>';
@@ -336,7 +338,7 @@
   function render() {
     var p = ativo();
     if (!p) {
-      raiz.innerHTML = caixa("pc-vazio", "My Character", '<p class="pc-nota">Cadastre um personagem no quadro <b>Personagem</b> acima para ver a ficha completa dele aqui.</p>');
+      raiz.innerHTML = caixa("pc-vazio", "My Character", '<p class="pc-nota">Cadastre um personagem no pedestal da coluna da esquerda (logo abaixo da logo) para ver a ficha completa dele aqui.</p>');
       return;
     }
     // ficha de outro personagem (trocou de personagem): não serve
@@ -356,7 +358,10 @@
 
   // ---------- eventos ----------
   raiz.addEventListener("click", function (e) {
-    if (e.target.closest("#pc-atualizar")) buscarFicha(true);
+    var P = window.TCPersonagens;
+    if (e.target.closest("#pc-atualizar")) { buscarFicha(true); if (P && P.atualizar) P.atualizar(); }
+    if (e.target.closest("#pc-outfitter") && P && P.abrirOutfitter) P.abrirOutfitter();
+    if (e.target.closest("#pc-remover") && P && P.remover) P.remover();
   });
   raiz.addEventListener("mousemove", function (e) {
     var g = e.target.closest(".pc-bar"), dica = raiz.querySelector(".pc-dica");

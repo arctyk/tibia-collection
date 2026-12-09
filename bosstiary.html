@@ -36,17 +36,6 @@
         <a href="index.html" id="LogoLink" title="Tibia Collection"><img id="TibiaLogoArtworkTop" src="tema/logo-collection.png" alt="Tibia Collection"></a>
       </div>
 
-      <div class="SmallMenuBox" id="BuscaBox">
-        <div class="SmallBoxTop"></div>
-        <div class="SmallBoxBorder BorderLeft"></div>
-        <div class="SmallBoxBorder BorderRight"></div>
-        <div class="SmallBoxButtonContainer">
-          <label for="busca">Buscar boss</label>
-          <input id="busca" type="search" placeholder="Nome, local ou quest..." autocomplete="off">
-        </div>
-        <div class="SmallBoxBottom"></div>
-      </div>
-
       <div id="Menu">
         <div id="MenuTop"></div>
         <div id="MenuItens"></div>
@@ -56,6 +45,11 @@
 
     <!-- conteúdo -->
     <div id="ContentColumn" class="Content">
+      <!-- barra de busca da página: busca.js coloca no lugar (primeira coisa do conteúdo) -->
+      <div class="tc-busca" id="BuscaBarra" data-dentro="#bosses .BoxContent" hidden>
+        <label for="busca">Buscar boss:</label>
+        <input id="busca" type="search" placeholder="Nome, local ou quest..." autocomplete="off">
+      </div>
       <div id="secoes"></div>
       <p id="vazio" class="vazio" hidden>Nenhum boss encontrado.</p>
       <div id="Footer">Tibia Collection: fã-site sem vínculo com a CipSoft. Dados: TibiaWiki BR. Visual baseado em tibia.com (CipSoft GmbH).<br>
@@ -73,6 +67,7 @@
     document.write('<script src="app.js?v=' + v + '"><\/script>');
     document.write('<script src="personagens.js?v=' + v + '"><\/script>');
     document.write('<script src="menu.js?v=' + v + '"><\/script>');
+    document.write('<script src="busca.js?v=' + v + '"><\/script>');
     document.write('<script src="stats.js?v=' + v + '"><\/script>');
   </script>
 </body>

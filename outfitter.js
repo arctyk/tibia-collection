@@ -130,13 +130,17 @@
   }
 
   // ---------- nome e barra de vida (como em cima do personagem no jogo) ----------
-  var ALTURA_TOPO = 18;
-  function desenharTopo(ctx, v, largura, cx) {
+  // Como no cliente do Tibia: a posição é fixa em relação ao quadrado do personagem (o de baixo à direita do quadro
+  // de 64), não ao desenho. A barra começa 2px acima dele (y = 30 no quadro) e fica centrada nele (x = 48);
+  // o nome fica logo acima da barra, no mesmo centro.
+  var ALTURA_TOPO = 0;
+  var BARRA_Y = 30;
+  function desenharTopo(ctx, v, cx, topo) {
     if (v.vida) {
       ctx.fillStyle = "#000";
-      ctx.fillRect(cx - 14, 13, 28, 4);
+      ctx.fillRect(cx - 14, topo + BARRA_Y, 28, 4);
       ctx.fillStyle = "#00c000";
-      ctx.fillRect(cx - 13, 14, 26, 2);
+      ctx.fillRect(cx - 13, topo + BARRA_Y + 1, 26, 2);
     }
     if (v.nome) {
       ctx.font = "bold 10px Verdana, Arial, sans-serif";
@@ -144,12 +148,12 @@
       ctx.textBaseline = "alphabetic";
       ctx.lineWidth = 2;
       ctx.strokeStyle = "#000";
-      ctx.strokeText(v.nome, cx, 10);
+      ctx.strokeText(v.nome, cx, topo + BARRA_Y - 2);
       ctx.fillStyle = "#00c000";
-      ctx.fillText(v.nome, cx, 10);
+      ctx.fillText(v.nome, cx, topo + BARRA_Y - 2);
     }
   }
-  var CENTRO = 44;            // centro do personagem dentro do quadro de 64 (ele fica no quadrado de baixo à direita)
+  var CENTRO = 48;            // centro do quadrado do personagem dentro do quadro de 64 (o de baixo à direita)
   function medidas(v) {
     var meio = 0;               // metade da largura do nome (ou da barra de vida)
     if (v.vida) meio = 15;
@@ -169,7 +173,7 @@
     var ctx = c.getContext("2d"), topo = md.altura - T;
     var d = quadro(v, fo, fm, n);
     if (d) ctx.putImageData(d, md.dx, topo);
-    if (topo) desenharTopo(ctx, v, md.largura, md.cx);
+    if (v.nome || v.vida) desenharTopo(ctx, v, md.cx, topo);
     return c;
   }
 
@@ -195,7 +199,11 @@
     op = op || {};
     Promise.all([folha(arqOutfit(v)), folha(v.montaria ? arqMontaria(v.montaria) : null)]).then(function (fs) {
       if (parar) return;
-      var fo = fs[0], fm = fs[1], total = totalQuadros(v, fo, fm), n = 0, area = null, prontos = null;
+      // op.parado: só o primeiro quadro, sem animação
+      var fo = fs[0], fm = fs[1], total = op.parado ? 1 : totalQuadros(v, fo, fm), n = 0, area = null, prontos = null;
+      // op.info(area, quadro): onde fica o desenho dentro do primeiro quadro, e o próprio quadro (canvas)
+      // (ex.: para achar os pés e pôr o nome logo acima da cabeça)
+      if (op.info) { var q0 = quadroCompleto(v, fo, fm, 0); op.info(areaDesenho([q0]), q0); }
       if (op.recortar) {
         prontos = [];
         for (var i = 0; i < total; i++) prontos.push(quadroCompleto(v, fo, fm, i));
@@ -427,11 +435,10 @@
     pararPrevia = animar(c, estado.v);
 
   }
-  // escala inteira em pixels da tela (não borra na escala 150% do Windows)
+  // tamanho em px do CSS: o mesmo em qualquer escala de tela (o canvas usa image-rendering: pixelated, então não borra)
   function escalar(c, vezes) {
-    var d = window.devicePixelRatio || 1, k = Math.max(1, Math.round(d * vezes)) / d;
-    c.style.width = c.width * k + "px";
-    c.style.height = c.height * k + "px";
+    c.style.width = c.width * vezes + "px";
+    c.style.height = c.height * vezes + "px";
   }
   function baixarGif() {
     var v = estado.v;
@@ -493,5 +500,5 @@
   });
   document.addEventListener("keydown", function (e) { if (janela && e.key === "Escape") fechar(); });
 
-  window.TCOutfitter = { abrir: abrir, animar: animar, escalar: escalar, imgPrevia: imgPrevia };
+  window.TCOutfitter = { abrir: abrir, animar: animar, escalar: escalar, imgPrevia: imgPrevia, CENTRO: CENTRO };
 })();

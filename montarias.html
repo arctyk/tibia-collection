@@ -32,17 +32,6 @@
         <a href="index.html" id="LogoLink" title="Tibia Collection"><img id="TibiaLogoArtworkTop" src="tema/logo-collection.png" alt="Tibia Collection"></a>
       </div>
 
-      <div class="SmallMenuBox" id="BuscaBox">
-        <div class="SmallBoxTop"></div>
-        <div class="SmallBoxBorder BorderLeft"></div>
-        <div class="SmallBoxBorder BorderRight"></div>
-        <div class="SmallBoxButtonContainer">
-          <label for="busca">Buscar montaria</label>
-          <input id="busca" type="search" placeholder="Montaria ou item..." autocomplete="off">
-        </div>
-        <div class="SmallBoxBottom"></div>
-      </div>
-
       <div id="Menu">
         <div id="MenuTop"></div>
         <div id="MenuItens"></div>
@@ -51,6 +40,11 @@
     </div>
 
     <div id="ContentColumn" class="Content">
+      <!-- barra de busca da página: busca.js coloca no lugar (primeira coisa do conteúdo) -->
+      <div class="tc-busca" id="BuscaBarra" data-dentro="#montarias .BoxContent" hidden>
+        <label for="busca">Buscar montaria:</label>
+        <input id="busca" type="search" placeholder="Montaria ou item..." autocomplete="off">
+      </div>
       <div id="conteudo-montarias"></div>
       <div id="Footer">Tibia Collection: fã-site sem vínculo com a CipSoft. Dados: TibiaWiki (tibia.fandom.com e tibiawiki.com.br). Visual baseado em tibia.com (CipSoft GmbH).<br>
         Atualize os dados com <code>python coletar_montarias.py</code>.</div>
@@ -65,6 +59,7 @@
     document.write('<script src="montarias.js?v=' + v + '"><\/script>');
     document.write('<script src="personagens.js?v=' + v + '"><\/script>');
     document.write('<script src="menu.js?v=' + v + '"><\/script>');
+    document.write('<script src="busca.js?v=' + v + '"><\/script>');
     document.write('<script src="bosstiary.js?v=' + v + '"><\/script>');
     document.write('<script src="stats.js?v=' + v + '"><\/script>');
   </script>

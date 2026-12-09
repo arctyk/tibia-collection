@@ -8,6 +8,14 @@
 
   // tipo: "novo" (função nova), "melhoria" (ajuste do que já existia), "dados" (revisão de informações)
   var NOVIDADES = [
+    { data: "2026-12-09", tipo: "melhoria", titulo: "Personagem no pedestal, boostados do dia e busca em cada página", itens: [
+      "Coluna da esquerda: o seu personagem aparece num pedestal de pedra em 3D com moldura dourada, com o visual montado no Outfitter (parado, de frente) e o nome em cima, como no jogo. Embaixo, Trocar (lista dos personagens) e + Novo. Clique no personagem para abrir o Outfitter.",
+      "O quadro Personagem saiu do topo das páginas: a ficha fica em My Character > Stats, que ganhou os botões Outfitter e Remover personagem. A barra vermelha subiu.",
+      "Coluna da direita: a criatura e o boss boostados do dia no pedestal do tibia.com, com as esmeraldas do Tibia Collection, em cima do quadro de estatísticas, que começa na altura da barra vermelha.",
+      "Cada página tem a própria barra de busca, no topo do conteúdo: Bosstiary, Bestiary, Outfits, Mounts, Charms, Itens de Task e Map (em cima dos Filtros). Saíram os campos “Nome, local ou quest” e “Nome ou local”, que repetiam a busca.",
+      "Sprites com o mesmo tamanho em qualquer tela: antes eles eram medidos em pixels físicos e ficavam maiores em telas com escala de 150% do que em 100%.",
+      "Menu: Outfits e Mounts escritos assim, sem tudo maiúsculo."
+    ] },
     { data: "2026-12-08", tipo: "novo", titulo: "Bounty Talisman e revisão do Map", itens: [
       "Nova seção Bounty Talisman: anote onde está cada bônus do talismã (dano, life leech, loot e Bestiary em dobro) e veja o custo do próximo upgrade, quanto falta para uma meta e quantas tasks isso dá.",
       "Bounty Talisman: Bounty Points (quantos upgrades dá para comprar), slots de criaturas preferidas/evitadas, compras com Elite Bounty Points e a tabela das Bounty Tasks (com Silver, Gold e Platinum).",

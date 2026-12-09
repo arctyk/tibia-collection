@@ -343,7 +343,7 @@
         "</div>" +
         '<p class="ctrl-dica">O nível da task de cada item vem das criaturas que dropam o item (a dificuldade e a ocorrência delas no bestiário). ' +
           "A wiki não diz em que nível cada item é pedido, então use como guia." + (lv ? " Level do personagem ativo: " + lv + "." : "") +
-          " A busca do menu procura pelo item e pelas criaturas. ★ marca o item como task da semana: ele aparece na aba Minhas do mapa.</p>" +
+          " A busca do topo procura pelo item e pelas criaturas. ★ marca o item como task da semana: ele aparece na aba Minhas do mapa.</p>" +
       "</div>" +
       '<div class="mf-conta">' + milhar(lista.length) + (lista.length === 1 ? " item" : " itens") + " de " + milhar(ITENS.length) + "</div>" +
       (lista.length ? '<div class="tabela-rolagem"><table class="tabela-outfits tabela-itens-task"><thead><tr>' +

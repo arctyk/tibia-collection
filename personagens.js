@@ -2,8 +2,8 @@
    As marcações do personagem ativo ficam nas chaves de sempre do localStorage, então as páginas não precisam
    saber de personagens. Os outros ficam guardados em "personagemDados:<id>". Trocar de personagem guarda as
    chaves do atual, carrega as do escolhido e recarrega a página.
-   O quadro fica no topo do conteúdo (logo abaixo da barra vermelha), com os dados do tibia.com pela API pública
-   do TibiaData (api.tibiadata.com). */
+   O personagem ativo aparece num pedestal na coluna da esquerda (logo abaixo da logo), com os botões para trocar e
+   adicionar; a ficha completa fica em My Character. Dados do tibia.com pela API pública do TibiaData (api.tibiadata.com). */
 (function () {
   "use strict";
 
@@ -13,8 +13,6 @@
   var API = "https://api.tibiadata.com/v4/character/";
   var VALIDADE = 30 * 60 * 1000;   // busca de novo os dados do personagem depois de 30 minutos
 
-  var coluna = document.getElementById("ContentColumn");
-  if (!coluna) return;
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -129,83 +127,61 @@
     }).then(function () { carregando = false; desenhar(); });
   }
 
-  // ---------- quadro ----------
+  // ---------- painel da coluna da esquerda: o personagem no pedestal ----------
+  // Fica no lugar onde era a caixa de busca (logo abaixo da logo, antes do menu): o visual montado no Outfitter,
+  // parado e de frente, com o nome em cima como no jogo. Embaixo, os botões para trocar de personagem e adicionar um novo.
   var adicionando = false, carregando = false, mensagem = "", menuAberto = false;
   var box = document.createElement("div");
-  box.className = "Box pg-box";
-  box.id = "personagem";
+  box.className = "SmallMenuBox";
+  box.id = "PersonagemBox";
 
-  function caixa(extraTitulo, conteudo) {
-    return '<div class="Corner-tl"></div><div class="Corner-tr"></div>' +
-      '<div class="Border_1"></div><div class="BorderTitleText"><div class="Title">Personagem</div>' + extraTitulo + "</div>" +
-      '<div class="Border_2"><div class="Border_3"><div class="BoxContent">' + conteudo + "</div></div></div>" +
-      '<div class="Border_1"></div><div class="CornerWrapper-b"><div class="Corner-bl"></div></div>' +
-      '<div class="CornerWrapper-b"><div class="Corner-br"></div></div>';
+  function colocarCaixa() {
+    var col = document.getElementById("MenuColumn"), logo = document.getElementById("LeftArtwork");
+    if (!col || box.parentNode) return;
+    if (logo && logo.parentNode === col) col.insertBefore(box, logo.nextSibling);
+    else col.insertBefore(box, col.firstChild);
   }
   function formulario(primeiro) {
-    return '<span class="pg-form"><input id="pg-nome" maxlength="30" placeholder="Nome do personagem" autocomplete="off" aria-label="Nome do personagem">' +
-      '<button type="button" class="botao-sec" id="pg-ok">Adicionar</button>' +
-      (primeiro ? "" : '<button type="button" class="botao-sec" id="pg-cancelar">Cancelar</button>') + "</span>";
+    return '<div class="pd-form"><input id="pg-nome" maxlength="30" placeholder="Nome do personagem" autocomplete="off" aria-label="Nome do personagem">' +
+      '<div class="pd-botoes"><button type="button" class="botao-sec" id="pg-ok"' + (carregando ? " disabled" : "") + ">" + (carregando ? "Buscando…" : "Adicionar") + "</button>" +
+      (primeiro ? "" : '<button type="button" class="botao-sec" id="pg-cancelar">Cancelar</button>') + "</div></div>";
   }
-  // seleção de personagem na barra verde: a setinha abre a lista e, separado dela, o "+ Personagem"
-  function seletor(e, ativo) {
-    if (!e.lista.length) return "";
-    return '<div class="pg-sel">' +
-      '<button type="button" class="pg-sel-bt" id="pg-sel" aria-haspopup="true" aria-expanded="' + menuAberto + '" title="Trocar de personagem">' +
-        '<span class="pg-sel-nome">' + esc(ativo ? ativo.nome : "Escolher") + '</span><span class="pg-sel-seta"></span></button>' +
-      (menuAberto ? '<div class="pg-menu"><ul class="pg-menu-lista" role="menu">' + e.lista.map(function (p) {
-          var at = p.id === e.ativo;
-          return '<li><button type="button" role="menuitem" class="pg-menu-it' + (at ? " ativo" : "") + '" data-id="' + esc(p.id) + '">' +
-            '<span class="pg-menu-ck">' + (at ? "✓" : "") + "</span><b>" + esc(p.nome) + "</b>" +
-            (p.info ? "<small>" + esc(p.info.level + " · " + p.info.vocacao) + "</small>" : "") + "</button></li>";
-        }).join("") + "</ul>" +
-        '<button type="button" class="botao-sec pg-novo" id="pg-adicionar">+ Personagem</button></div>' : "") +
-    "</div>";
+  function listaPersonagens(e) {
+    return '<ul class="pd-lista" role="menu">' + e.lista.map(function (p) {
+      var at = p.id === e.ativo;
+      return '<li><button type="button" role="menuitem" class="pg-menu-it' + (at ? " ativo" : "") + '" data-id="' + esc(p.id) + '">' +
+        '<span class="pg-menu-ck">' + (at ? "✓" : "") + "</span><span class=\"pd-lista-txt\"><b>" + esc(p.nome) + "</b>" +
+        (p.info ? "<small>" + esc(p.info.level + " · " + p.info.vocacao) + "</small>" : "") + "</span></button></li>";
+    }).join("") + "</ul>";
   }
-  // outfit do personagem: escolhido pelo usuário; sem escolha, o Citizen do sexo dele
+  // outfit do personagem: o visual montado no Outfitter; sem visual, o Citizen do sexo dele
   function generoDe(p) { return p && p.info && p.info.sexo === "female" ? "f" : "m"; }
-  function imgOutfit(p) { return (p.outfit && p.outfit.img) || "img/outfits-frente/citizen-" + generoDe(p) + ".png"; }
-  // sprites pequenos ficam em 2x (sempre em escala inteira, para não borrar)
-  // tamanho original do sprite, sempre em pixels inteiros da tela (na escala 150% do Windows, 2 pixels por
-  // pixel do sprite; sem isso o navegador estica 1,5x e o desenho borra)
-  var ESCALA = "var d=window.devicePixelRatio||1,k=Math.max(1,Math.round(d))/d;" +
-    "this.style.width=this.naturalWidth*k+'px';this.style.height=this.naturalHeight*k+'px'";
-  function linha(rotulo, valor) {
-    return "<li><b>" + rotulo + ":</b><span>" + (valor === "" || valor == null ? "—" : valor) + "</span></li>";
-  }
-  function cartao(p) {
-    var i = p.info || {}, sexo = i.sexo === "female" ? "Feminino" : i.sexo === "male" ? "Masculino" : "";
-    return '<div class="pg-cartao">' +
-      '<button type="button" class="pg-outfit" id="pg-outfit" title="Montar o visual do personagem no Outfitter">' +
-        (p.visual ? '<canvas class="pg-canvas" width="64" height="64" aria-label="' + esc(p.visual.outfit || "") + '"></canvas>'
-          : '<img src="' + esc(imgOutfit(p)) + '" alt="' + esc(p.outfit ? p.outfit.nome : "Citizen") + '" onload="' + ESCALA + '">') +
-        '<span class="pg-outfit-dica">Outfitter</span></button>' +
-      '<div class="pg-dados"><div class="pg-nome">' + esc(p.nome) + (i.titulo ? " <small>" + esc(i.titulo) + "</small>" : "") + "</div>" +
-        (p.info ? '<ul class="pg-linhas">' +
-          linha("Vocação", esc(i.vocacao)) + linha("Level", esc(i.level)) + linha("Sexo", sexo) +
-          linha("Mundo", esc(i.mundo)) + linha("Guild", esc(i.guild)) + linha("Achievement points", esc(i.achievements)) + "</ul>"
-          : '<p class="pg-sem">' + (p.erro ? esc(erroCurto(p.erro)) : carregando ? "Buscando os dados no tibia.com…" : "Sem dados do tibia.com ainda.") + "</p>") +
-      "</div></div>";
+  function visualDe(p) {
+    var v = p.visual ? JSON.parse(JSON.stringify(p.visual)) : { genero: generoDe(p), outfit: "Citizen", a1: false, a2: false, cores: [78, 69, 58, 76], montaria: "", mcores: [0, 0, 0, 0] };
+    v.nome = ""; v.vida = false;   // o nome fica em HTML em cima do sprite (nítido em qualquer escala de tela)
+    v.direcao = 2;                 // de frente
+    v.animar = false;              // parado
+    return v;
   }
   function desenhar() {
+    colocarCaixa();
     var e = estado(), ativo = e.lista.filter(function (x) { return x.id === e.ativo; })[0];
-    var html = "";
-    if (!e.lista.length) {
-      html = '<div class="pg-vazio"><p>Cadastre seus personagens para acompanhar as coleções de cada um separadamente. ' +
-        "As marcações que já estão neste navegador ficam com o primeiro personagem que você cadastrar.</p>" + formulario(true) + "</div>";
-    } else {
-      if (adicionando) html += '<div class="pg-add"><b>Novo personagem:</b> ' + formulario(false) + "</div>";
-      if (ativo) html += cartao(ativo) +
-        '<div class="pg-rodape"><span>Dados do tibia.com pela API do TibiaData' +
-          (ativo.buscado ? " · atualizados " + haQuanto(ativo.buscado) : "") +
-          (ativo.info && ativo.erro ? '<br><b class="pg-erro">' + esc(erroCurto(ativo.erro)) + "</b>" : "") + "</span>" +
-          '<button type="button" class="botao-sec" id="pg-atualizar"' + (carregando ? " disabled" : "") + ">" + (carregando ? "Buscando…" : "Atualizar") + "</button>" +
-          '<button type="button" class="botao-sec" id="pg-remover">Remover personagem</button></div>';
-    }
-    if (mensagem) html += '<p class="pg-msg">' + esc(mensagem) + "</p>";
-    box.innerHTML = caixa(seletor(e, ativo), html);
-    posicionar();
-    animarCartao(ativo);
+    var palco = (ativo ? "" : '<p class="pd-sem">Nenhum personagem</p>') + '<div class="pd-palco">' +
+      (ativo ? '<button type="button" class="pd-personagem" id="pg-outfit" title="' + esc(ativo.nome) + ': clique para montar o visual no Outfitter">' +
+        '<canvas class="pd-canvas" width="64" height="64"></canvas><span class="pd-nome">' + esc(ativo.nome) + "</span></button>" : "") +
+      '<div class="pd-pedestal" aria-hidden="true"></div></div>';
+    var baixo;
+    if (!e.lista.length) baixo = formulario(true);
+    else if (adicionando) baixo = formulario(false);
+    else baixo = '<div class="pd-botoes">' +
+      '<button type="button" class="botao-sec pd-trocar" id="pg-sel" aria-haspopup="true" aria-expanded="' + menuAberto + '" title="Trocar de personagem">' +
+        'Trocar<span class="pg-sel-seta"></span></button>' +
+      '<button type="button" class="botao-sec pd-novo" id="pg-adicionar" title="Adicionar um personagem">+ Novo</button></div>' +
+      (menuAberto ? listaPersonagens(e) : "");
+    // só o pedestal e os botões, sem moldura (barras douradas e correntes) em volta
+    box.innerHTML = '<div class="SmallBoxButtonContainer pd-caixa">' + palco + baixo +
+        (mensagem ? '<p class="pd-msg">' + esc(mensagem) + "</p>" : "") + "</div>";
+    desenharPersonagem(ativo);
   }
 
   // ---------- Outfitter (outfitter.js): monta o visual do personagem ----------
@@ -213,7 +189,7 @@
     if (window[global]) return cb();
     var s = document.createElement("script");
     s.src = src; s.onload = cb;
-    s.onerror = function () { window.alert("Não foi possível carregar o Outfitter."); };
+    s.onerror = function () { /* sem Outfitter: o pedestal fica sem o sprite */ };
     document.head.appendChild(s);
   }
   function comOutfitter(cb) {
@@ -231,37 +207,55 @@
       } });
     });
   }
-  // quadrado do cartão: o visual montado no Outfitter, animado (sem nome e vida, que já estão no cartão)
-  var pararCartao = null;
-  function animarCartao(p) {
-    if (pararCartao) { pararCartao(); pararCartao = null; }
-    var c = box.querySelector(".pg-canvas");
-    if (!c || !p || !p.visual) return;
+  // o sprite no pedestal: um quadro só (sem animação), em dobro (2 é escala inteira tanto em 100% quanto em 150%:
+  // os pixels ficam todos do mesmo tamanho). Os pés ficam no centro da frente do bloco, para qualquer outfit ou
+  // montaria: a linha dos pés é a parte de baixo do desenho e o centro deles é o meio das linhas mais baixas
+  // (os sprites do Tibia são inclinados, com a cabeça para a esquerda, então o meio do desenho não serve).
+  // O nome fica onde o jogo põe: centrado no quadrado do personagem (TCOutfitter.CENTRO) e logo acima da linha
+  // y = 30 do quadro (onde começaria a barra de vida), na mesma escala do sprite, com o texto no tamanho normal.
+  var PE_X = 58, PE_Y = 70;     // centro da frente do bloco e a linha dos pés, em px dentro de pedestal-personagem.png
+  var ESCALA = 2;
+  var pararSprite = null;
+  // meio (x, no quadro) dos pixels das 5 linhas mais baixas do desenho
+  function centroDosPes(q, a) {
+    try {
+      var y0 = Math.max(a.y, a.y + a.h - 5), d = q.getContext("2d").getImageData(0, y0, q.width, a.y + a.h - y0).data;
+      var min = 1e9, max = -1;
+      for (var i = 3, j = 0; i < d.length; i += 4, j++) {
+        if (d[i] < 128) continue;
+        var x = j % q.width;
+        if (x < min) min = x;
+        if (x > max) max = x;
+      }
+      if (max >= 0) return (min + max + 1) / 2;
+    } catch (e) { /* sem acesso aos pixels */ }
+    return (window.TCOutfitter && window.TCOutfitter.CENTRO) || 48;
+  }
+  function desenharPersonagem(p) {
+    if (pararSprite) { pararSprite(); pararSprite = null; }
+    var c = box.querySelector(".pd-canvas");
+    if (!c || !p) return;
+    var palco = box.querySelector(".pd-palco"), nome = box.querySelector(".pd-nome");
     comOutfitter(function () {
-      var v = JSON.parse(JSON.stringify(p.visual));
-      v.nome = ""; v.vida = false;
-      v.direcao = 2;              // fora do Outfitter o personagem fica sempre de frente; só a animação muda
-      c.onresize = function () { window.TCOutfitter.escalar(c, 1); };
-      c.onresize();
-      pararCartao = window.TCOutfitter.animar(c, v, { recortar: true });
+      var T = window.TCOutfitter;
+      c.onresize = function () { c.style.width = c.width * ESCALA + "px"; c.style.height = c.height * ESCALA + "px"; };
+      pararSprite = T.animar(c, visualDe(p), { parado: true, info: function (a, q) {
+        if (!a) a = { x: 0, y: 0, w: 64, h: 64 };
+        var meioPes = centroDosPes(q, a);
+        var pes = (a.y + a.h) * ESCALA, topoCanvas = PE_Y - pes, esq = PE_X - Math.round(meioPes * ESCALA);
+        var topoNome = topoCanvas + 30 * ESCALA - 15;          // em relação ao topo do pedestal
+        var folga = Math.max(4, -topoNome);                   // espaço em cima do pedestal para o personagem e o nome
+        palco.style.paddingTop = folga + "px";
+        c.style.left = esq + "px";
+        c.style.top = folga + topoCanvas + "px";
+        nome.style.left = esq + (T.CENTRO || 48) * ESCALA + "px";
+        nome.style.top = folga + topoNome + "px";
+      } });
     });
   }
   document.addEventListener("keydown", function (ev) {
     if (ev.key === "Escape" && menuAberto) { menuAberto = false; desenhar(); }
   });
-
-  // fica logo acima da barra vermelha; as páginas redesenham o conteúdo, então ele é recolocado quando some
-  // (só mexe no DOM quando está fora do lugar, para o observador não entrar em laço)
-  function posicionar() {
-    var primeira = null, boxes = coluna.querySelectorAll(".Box");
-    for (var i = 0; i < boxes.length; i++) { if (boxes[i] !== box && !box.contains(boxes[i])) { primeira = boxes[i]; break; } }
-    if (primeira && primeira.querySelector(".InfoBar")) {
-      if (box.nextElementSibling !== primeira) primeira.parentNode.insertBefore(box, primeira);
-    } else if (coluna.firstElementChild !== box) {
-      coluna.insertBefore(box, coluna.firstChild);
-    }
-  }
-  new MutationObserver(posicionar).observe(coluna, { childList: true, subtree: true });
 
   // ---------- ações ----------
   function adicionar() {
@@ -272,6 +266,8 @@
     mensagem = "";
     carregando = true;
     desenhar();
+    var i2 = document.getElementById("pg-nome");
+    if (i2) i2.value = nome;
     buscar(nome).then(function (info) { return { info: info }; }, function (err) { return { erro: err.message }; }).then(function (r) {
       carregando = false;
       if (r.erro === "nao-encontrado") { mensagem = "Não encontrei \"" + nome + "\" no tibia.com. Confira o nome."; desenhar(); return; }
@@ -287,6 +283,7 @@
         mensagem = "As marcações que já existiam ficaram com " + p.nome + ".";
         desenhar();
         if (window.TCStats) window.TCStats.atualizar();
+        if (document.body.getAttribute("data-pagina") === "personagem") location.reload();
       } else {
         salvarEstado(e2);
         trocar(id);                   // personagem novo começa sem marcações
@@ -312,11 +309,9 @@
     var it = t.closest(".pg-menu-it");
     if (it) { menuAberto = false; if (!it.classList.contains("ativo")) return trocar(it.getAttribute("data-id")); desenhar(); return; }
     if (t.closest("#pg-adicionar")) { menuAberto = false; adicionando = true; mensagem = ""; desenhar(); var i = document.getElementById("pg-nome"); if (i) i.focus(); return; }
-    if (t.closest("#pg-cancelar")) { adicionando = false; desenhar(); return; }
+    if (t.closest("#pg-cancelar")) { adicionando = false; mensagem = ""; desenhar(); return; }
     if (t.closest("#pg-ok")) return adicionar();
     if (t.closest("#pg-outfit")) return abrirOutfitter();
-    if (t.closest("#pg-atualizar")) return atualizarInfo(estado().ativo, true);
-    if (t.closest("#pg-remover")) return remover();
   });
   // clique fora fecha a lista de personagens
   // (o clique que abre redesenha o quadro, então o alvo já saiu da página: esse não conta como "fora")
@@ -335,7 +330,10 @@
     }
   });
 
-  window.TCPersonagens = { estado: estado, trocar: trocar };
-  desenhar();
+  // a página My Character usa: atualizar os dados, remover o personagem e abrir o Outfitter
+  window.TCPersonagens = { estado: estado, trocar: trocar, remover: remover, abrirOutfitter: abrirOutfitter,
+    atualizar: function () { atualizarInfo(estado().ativo, true); } };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", desenhar);
+  else desenhar();
   if (ativoInicial) atualizarInfo(ativoInicial, false);
 })();

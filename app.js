@@ -578,8 +578,6 @@
         '<label class="ctrl"><span class="ctrl-rotulo">Quest:</span>' + selQuest() + "</label>" +
         '<label class="ctrl"><span class="ctrl-rotulo">Situação:</span>' + sel("situacao", [["", "Todas"], ["sem", "Sem Prowess"], ["andamento", "Em andamento"],
           ["faltando", "Sem Mastery"], ["mastery", "Com Mastery"]]) + "</label>" +
-        '<label class="ctrl"><span class="ctrl-rotulo">Nome, local ou quest:</span><input type="search" class="txt-f" data-campo="busca" value="' + esc(fb.busca) +
-          '" placeholder="ex.: Grave Danger"></label>' +
         '<button type="button" class="botao-sec bt-limpar-b">Limpar filtro</button>' +
       "</div>" +
       '<p class="ctrl-dica">Clique no cabeçalho para ordenar (de novo para inverter); em Mecânica, por Level ou CD. ' +
@@ -610,7 +608,7 @@
       '<div class="CornerWrapper-b"><div class="Corner-br"></div></div></div>';
     secoesEl.innerHTML = html + caixa("Bosses", controles() + '<div id="res-bosses">' + resultados() + "</div>", { id: "bosses" });
   }
-  function filtrar() {   // a busca do menu lateral ("Buscar boss") escreve no mesmo filtro
+  function filtrar() {   // a barra de busca do topo ("Buscar boss") escreve no mesmo filtro
     fb.busca = buscaEl.value.trim(); mostrar = POR_PAGINA; salvarF();
     var inp = secoesEl.querySelector('[data-campo="busca"]');
     if (inp && inp !== document.activeElement) inp.value = fb.busca;

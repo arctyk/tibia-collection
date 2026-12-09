@@ -28,7 +28,10 @@ Se alguma imagem de `tema/` faltar, o painel usa cores parecidas no lugar.
 | `coletar.py` | Script que busca os dados na wiki e atualiza `bosses.js` |
 | `servidor.py` | Servidor local sem cache (`python servidor.py` → http://127.0.0.1:8765), para ver as mudanças na hora |
 | `menu.js` | Menu lateral compartilhado (Bosses / Outfits / Bestiário / Montarias) |
-| `stats.js` | Quadro "Estatísticas" na coluna da direita de todas as páginas (outfits, montarias e bestiário marcados) |
+| `stats.js` | Quadro "Estatísticas" na coluna da direita de todas as páginas (outfits, montarias e bestiário marcados) e, em cima dele, os pedestais da criatura e do boss boostados do dia (TibiaData `/v4/creatures` e `/v4/boostablebosses`, guardados até o server save das 10:00 de Berlim) |
+| `personagens.js` | Personagens (marcações separadas por personagem) e o pedestal do personagem ativo na coluna da esquerda: visual do Outfitter parado, nome, Trocar e + Novo |
+| `busca.js` | Barra de busca de cada página (`#BuscaBarra` no HTML, com `data-dentro`/`data-antes` dizendo onde ela fica); recoloca a barra quando a página redesenha o conteúdo, sem perder o foco |
+| `gerar_pedestais.py` | Gera os pedestais (`tema/collection/pedestal-*.png`) |
 | `outfits.html`, `outfits.js`, `outfits-dados.js` | Página de outfits: todos os outfits (quest, básicos, premium e especiais), Store Outfits com preço em Tibia Coins e itens de drop; marcação de Outfit/Addon 1/Addon 2 já obtidos (salva no navegador) |
 | `coletar_outfits.py` | Gera `outfits-dados.js` a partir da TibiaWiki em inglês |
 | `outfits-extra.js` | Editado à mão: como conseguir cada parte (outfit/addon) que não pede itens |

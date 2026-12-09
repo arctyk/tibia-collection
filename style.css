@@ -1115,13 +1115,8 @@ button.BigButton { padding: 0; line-height: normal; }
 .st-rot span.st-estrelas { width: 31px; min-width: 31px; justify-content: flex-start; }
 /* ícones do cliente (Bosstiary Tracker, Bestiary completed): caixa de 16px, centralizados */
 .st-rot span.px-jogo { width: 16px; min-width: 16px; justify-content: center; overflow: visible; }
-/* Em 150% cada pixel do ícone viraria 1,5 pixel da tela (linhas somem ou engrossam). Aqui cada pixel vira
-   exatamente 2 pixels da tela: o ícone fica nítido e igual ao do jogo. */
+/* o mesmo tamanho (em px do CSS) em qualquer escala de tela: com image-rendering: pixelated não borra */
 .st-rot span.px-jogo img[src*="bosstiary-tracker"] { width: 12px; height: 12px; }
-@media (min-resolution: 1.45dppx) and (max-resolution: 1.55dppx) {
-  img.bc-ico { width: 26.667px; height: 21.333px; }
-  .st-rot span.px-jogo img[src*="bosstiary-tracker"] { width: 16px; height: 16px; }
-}
 
 /* ===================== NEWS (inicio.html e novidades.html) ===================== */
 .news-intro { overflow: hidden; font-size: 9.5pt; line-height: 1.55; color: #3a2410; }
@@ -1227,7 +1222,7 @@ img.news-ico { width: 32px; height: 32px; }
    faixa dourada mais forte, ícone maior, texto maior e uma linha em cima separando do grupo anterior */
 .Submenuitem.secao .SubmenuitemLabel { gap: 6px; padding-top: 5px; padding-bottom: 5px; font-size: 9pt; color: #ffd98a;
   background: linear-gradient(90deg, rgba(222, 160, 40, .55), rgba(222, 160, 40, .12)); border-top: 1px solid #d8a640; border-bottom: 1px solid #8a5e1a;
-  text-transform: uppercase; letter-spacing: .6px; }
+  letter-spacing: .3px; }
 .Submenuitem.secao:hover .SubmenuitemLabel, .Submenuitem.secao.ativo .SubmenuitemLabel {
   color: #fff0c4; background: linear-gradient(90deg, rgba(240, 180, 55, .75), rgba(240, 180, 55, .2)); }
 .Submenuitem.secao .ActiveSubmenuItemIcon { top: 10px; }
@@ -2019,16 +2014,11 @@ body.sem-rolagem { overflow: hidden; }
 .pc-estrelas { display: inline-block; min-width: 34px; color: #c08a1a; }
 
 /* ===================== Sprites do jogo no tamanho original =====================
-   .px: cada pixel do sprite vira um número inteiro de pixels da tela (2 em 150% e 200%, 1 em 100% e 125%),
-   sem esticar 1,5x (que borra ou engrossa linhas). .px-1 (e títulos, caixas de marcar e medalhas das tasks):
-   1 pixel do sprite = 1 pixel da tela, para os ícones grandes ficarem no tamanho do jogo. */
+   Os sprites têm o mesmo tamanho em px do CSS em qualquer tela (100%, 125%, 150%...), como o resto da página:
+   antes eles eram medidos em pixels físicos da tela e ficavam maiores ou menores conforme a escala do Windows.
+   .px: tamanho original; .px-2 / .px-3: em dobro / triplo; .px-1 (e títulos, caixas de marcar e medalhas das
+   tasks): tamanho original. image-rendering: pixelated mantém a pixel art nítida mesmo em escala fracionária. */
 :root { --dpr: 1; --px-m: 1; }
-@media (min-resolution: 1.2dppx) { :root { --dpr: 1.25; --px-m: 1; } }
-@media (min-resolution: 1.45dppx) { :root { --dpr: 1.5; --px-m: 2; } }
-@media (min-resolution: 1.7dppx) { :root { --dpr: 1.75; --px-m: 2; } }
-@media (min-resolution: 1.95dppx) { :root { --dpr: 2; --px-m: 2; } }
-@media (min-resolution: 2.45dppx) { :root { --dpr: 2.5; --px-m: 3; } }
-@media (min-resolution: 2.95dppx) { :root { --dpr: 3; --px-m: 3; } }
 img.px { zoom: calc(var(--px-m) / var(--dpr)); image-rendering: pixelated; max-width: none; }
 img.px.px-2 { zoom: calc(2 / var(--dpr)); }
 img.px.px-3 { zoom: calc(3 / var(--dpr)); }
@@ -2059,3 +2049,65 @@ label.tl-loja-card { cursor: pointer; }
 .Content a.st-sub { display: flex; align-items: center; gap: 6px; margin: 6px 0 2px; padding-top: 5px; border-top: 1px dashed #d8c29c;
   font: bold 8pt Verdana, Arial, sans-serif; color: #5a2800; text-decoration: none; }
 .Content a.st-sub:hover span { text-decoration: underline; }
+
+/* ===================== Personagem no pedestal (coluna da esquerda, personagens.js) =====================
+   No lugar da antiga caixa de busca: mesma moldura (barras douradas com esmeraldas e correntes), o visual do
+   personagem parado, de frente e em dobro, com o nome em verde como no jogo, em cima do pedestal
+   (tema/collection/pedestal-personagem.png, 150x112, gerado por gerar_pedestais.py). */
+/* sem o fundo de pedra da caixa: o pedestal fica direto sobre a arte do site */
+#PersonagemBox { margin: 4px 0 22px; }
+#PersonagemBox .pd-caixa { padding: 0 5px; background: none; }
+.pd-palco { position: relative; width: 128px; margin: 0 auto; }
+.pd-pedestal { display: block; width: 128px; height: 124px; background: url("tema/collection/pedestal-personagem.png") no-repeat 0 0 / 128px 124px;
+  image-rendering: auto; }
+/* o personagem e o nome são posicionados pelo personagens.js: pés no centro da frente do bloco */
+.pd-personagem { position: absolute; inset: 0; z-index: 2; margin: 0; padding: 0; background: none; border: 0; cursor: pointer; }
+.pd-nome { position: absolute; max-width: 170px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transform: translateX(-50%);
+  font: bold 11px Verdana, Arial, sans-serif; color: #00c000; letter-spacing: .2px; line-height: 13px;
+  text-shadow: 1px 0 0 #000, -1px 0 0 #000, 0 1px 0 #000, 0 -1px 0 #000, 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000; }
+.pd-canvas { position: absolute; width: 128px; height: 128px; image-rendering: pixelated; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .55)); }
+.pd-personagem:hover .pd-canvas, .pd-personagem:focus-visible .pd-canvas { filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .55)) drop-shadow(0 0 4px rgba(255, 214, 120, .8)); }
+.pd-personagem:focus-visible { outline: none; }
+.pd-sem { position: relative; z-index: 2; margin: 2px 0 4px; text-align: center; font: italic 8pt Verdana, Arial, sans-serif; color: #e8d6b0; text-shadow: 1px 1px 0 #000; }
+.pd-botoes { display: flex; justify-content: center; gap: 6px; margin-top: 6px; }
+.pd-botoes .botao-sec { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 10px; font: bold 8pt Verdana, Arial, sans-serif; }
+.pd-trocar .pg-sel-seta { border-left-width: 4px; border-right-width: 4px; border-top-width: 5px; }
+.pd-trocar[aria-expanded="true"] .pg-sel-seta { transform: rotate(180deg); }
+.pd-lista { margin: 6px 0 0; padding: 3px 0; list-style: none; background: #fffaf0; border: 1px solid #9a6a24; border-radius: 3px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, .5); font-family: Verdana, Arial, sans-serif; }
+.pd-lista .pg-menu-it { align-items: center; padding: 4px 6px; font-size: 8pt; color: #3a1a00; }
+.pd-lista-txt { display: flex; flex-direction: column; min-width: 0; text-align: left; }
+.pd-lista-txt b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pd-lista .pg-menu-it small { margin: 0; padding: 0; font-size: 7pt; white-space: normal; }
+.pd-form { margin-top: 6px; }
+.pd-form input { box-sizing: border-box; width: 100%; padding: 3px 5px; font: 9pt Verdana, Arial, sans-serif; color: var(--marrom);
+  background: #fff2db; border: 1px solid #9a6a24; box-shadow: inset 1px 1px 0 #b39572, 0 0 0 1px #2a1808; outline: none; }
+.pd-form input:focus { box-shadow: inset 1px 1px 0 #b39572, 0 0 0 1px #ffd18c, 0 0 6px rgba(255, 209, 140, .6); }
+.pd-msg { margin: 6px 0 0; font: bold 7.5pt Verdana, Arial, sans-serif; line-height: 1.35; color: #ffd27a; text-align: center; text-shadow: 1px 1px 0 #000; }
+.pc-acoes { display: inline-flex; gap: 6px; }
+
+/* ===================== Criatura e boss boostados do dia (coluna da direita, stats.js) =====================
+   O pedestal oficial do tibia.com com os adornos do Tibia Collection (tema/collection/pedestal-boostados.png, 177x93:
+   o oficial de 161x85 com 8px de margem) fica em cima do quadro de estatísticas, que começa na altura da barra
+   vermelha. Os sprites ficam onde o tibia.com põe: criatura 4px e boss 61px da esquerda do pedestal, 11px acima dele. */
+#Boostados { position: relative; width: 177px; height: 93px; margin: 0 0 0 43px; }
+.bo-pedestal { position: absolute; inset: 0; background: url("tema/collection/pedestal-boostados.png") no-repeat 0 0 / 177px 93px; image-rendering: auto; }
+.Content a.bo-mon { position: absolute; top: -3px; z-index: 2; display: block; line-height: 0; }
+.Content a.bo-mon:hover { text-decoration: none; }
+.bo-mon img { display: block; max-width: none; image-rendering: pixelated; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .5)); }
+.bo-mon:hover img { filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .5)) drop-shadow(0 0 4px rgba(255, 214, 120, .8)); }
+.bo-criatura { left: 12px; }
+.bo-boss { left: 69px; }
+@media (max-width: 1180px) { #Boostados { margin: 0 auto 10px; } }
+
+/* ===================== Barra de busca das páginas (busca.js) =====================
+   Primeira coisa do conteúdo da página, alinhada à esquerda: rótulo e campo no mesmo estilo dos filtros (ex.: Quest). */
+.tc-busca { display: flex; align-items: center; gap: 6px; margin: 0 0 10px; font: 9pt Verdana, Arial, sans-serif; color: var(--marrom); }
+.tc-busca[hidden] { display: none; }
+.tc-busca label { flex: none; font-weight: bold; }
+.Content .tc-busca #busca { box-sizing: border-box; width: 320px; max-width: 100%; min-width: 0; padding: 2px 4px; font: 9pt Verdana, Arial, sans-serif;
+  color: #3a1a00; background: #fff2db; border: 1px solid #5a2800; box-shadow: none; outline: none; }
+.Content .tc-busca #busca:focus { border-color: #9a6a24; box-shadow: 0 0 0 1px #e0b04a; }
+/* Map: a barra fica na coluna estreita da esquerda, em cima dos filtros */
+.mapa-lateral .tc-busca { margin: 6px 0 8px; font-size: 8pt; }
+.mapa-lateral .tc-busca #busca { flex: 1; width: auto; }
