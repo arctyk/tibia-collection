@@ -254,19 +254,14 @@
   });
 
   // ---------- ações ----------
-  function adicionar() {
-    var inp = document.getElementById("pg-nome"), nome = inp ? inp.value.trim() : "";
-    if (!nome) { if (inp) inp.focus(); return; }
+  // busca o nome no tibia.com e cadastra; aoFim(msg) só é chamado quando não deu (a página recarrega quando dá)
+  function adicionarNome(nome, aoFim) {
+    nome = (nome || "").trim();
+    if (!nome) return aoFim("");
     var e = estado();
-    if (e.lista.some(function (p) { return p.nome.toLowerCase() === nome.toLowerCase(); })) { mensagem = nome + " já está na lista."; desenhar(); return; }
-    mensagem = "";
-    carregando = true;
-    desenhar();
-    var i2 = document.getElementById("pg-nome");
-    if (i2) i2.value = nome;
+    if (e.lista.some(function (p) { return p.nome.toLowerCase() === nome.toLowerCase(); })) return aoFim(nome + " já está na lista.");
     buscar(nome).then(function (info) { return { info: info }; }, function (err) { return { erro: err.message }; }).then(function (r) {
-      carregando = false;
-      if (r.erro === "nao-encontrado") { mensagem = "Não encontrei \"" + nome + "\" no tibia.com. Confira o nome."; desenhar(); return; }
+      if (r.erro === "nao-encontrado") return aoFim("Não encontrei \"" + nome + "\" no tibia.com. Confira o nome.");
       var e2 = estado(), id = "p" + Date.now().toString(36);
       var p = { id: id, nome: r.info ? r.info.nome : nome, info: r.info || null, buscado: r.info ? Date.now() : 0,
         erro: r.info ? "" : textoErro({ message: r.erro }) };
@@ -280,10 +275,23 @@
         desenhar();
         if (window.TCStats) window.TCStats.atualizar();
         if (document.body.getAttribute("data-pagina") === "personagem") location.reload();
+        aoFim(null);
       } else {
         salvarEstado(e2);
         trocar(id);                   // personagem novo começa sem marcações
       }
+    });
+  }
+  // formulário embaixo do pedestal (só quando ainda não há personagem)
+  function adicionar() {
+    var inp = document.getElementById("pg-nome"), nome = inp ? inp.value.trim() : "";
+    if (!nome) { if (inp) inp.focus(); return; }
+    mensagem = ""; carregando = true; desenhar();
+    var i2 = document.getElementById("pg-nome");
+    if (i2) i2.value = nome;
+    adicionarNome(nome, function (msg) {
+      carregando = false;
+      if (msg !== null) { mensagem = msg || ""; desenhar(); }
     });
   }
   function remover() {
@@ -333,7 +341,7 @@
     var i = document.getElementById("pg-nome");
     if (i) { i.focus(); box.scrollIntoView({ block: "nearest" }); }
   }
-  window.TCPersonagens = { estado: estado, trocar: trocar, remover: remover, abrirOutfitter: abrirOutfitter, novo: novo,
+  window.TCPersonagens = { estado: estado, trocar: trocar, remover: remover, abrirOutfitter: abrirOutfitter, novo: novo, adicionarNome: adicionarNome,
     atualizar: function () { atualizarInfo(estado().ativo, true); } };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", desenhar);
   else desenhar();

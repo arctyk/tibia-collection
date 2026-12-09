@@ -2108,8 +2108,17 @@ label.tl-loja-card { cursor: pointer; }
 .pc-status { display: inline-flex; align-items: center; gap: 5px; font-size: 7.5pt; }
 .pc-acoes .pc-status { margin-right: 2px; }
 .pc-barra-wrap { position: relative; }
-.pc-trocar-lista { position: absolute; top: 30px; left: 22px; z-index: 40; min-width: 220px; margin: 0; box-shadow: 0 3px 8px rgba(40, 20, 0, .45); }
+.pc-trocar-lista { position: absolute; top: 30px; left: 22px; z-index: 60; min-width: 220px; margin: 0; box-shadow: 0 3px 8px rgba(40, 20, 0, .45); }
 .pc-infobar .pd-trocar { display: inline-flex; align-items: center; gap: 6px; }
+/* + Novo: caixinha abaixo do botão, na frente dos cantos ornamentais (z-index 50) */
+.pc-novo-caixa { position: absolute; top: 30px; left: 98px; z-index: 60; width: 210px; padding: 7px; background: #fffaf0;
+  border: 1px solid #9a6a24; border-radius: 3px; box-shadow: 0 3px 8px rgba(40, 20, 0, .45); }
+.pc-novo-caixa input { box-sizing: border-box; width: 100%; padding: 3px 5px; font: 9pt Verdana, Arial, sans-serif; color: var(--marrom);
+  border: 1px solid #b39572; background: #fff; }
+.pc-novo-caixa input:focus { outline: none; box-shadow: 0 0 0 1px #ffd18c, 0 0 6px rgba(255, 209, 140, .6); }
+.pc-novo-botoes { display: flex; gap: 6px; margin-top: 6px; }
+.pc-novo-botoes .botao-sec { height: 22px; padding: 0 10px; font: bold 8pt Verdana, Arial, sans-serif; }
+.pc-novo-msg { margin: 6px 0 0; font: bold 7.5pt Verdana, Arial, sans-serif; line-height: 1.35; color: #8a1d10; }
 .InfoBar.pc-infobar > .pc-acoes-dir { margin-left: auto; }
 .pc-cristal { flex: none; width: 16px; height: 22px; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .7)); }
 .pc-status-busca .pc-cristal { animation: pc-pisca .8s ease-in-out infinite alternate; }

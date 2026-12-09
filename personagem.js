@@ -500,7 +500,28 @@
       arq + ".png 1x, " + arq + "@1.5x.png 1.5x, " + arq + '@2x.png 2x" width="16" height="22" alt="">' + esc(texto) + "</span>";
   }
 
-  var menuTrocar = false;
+  var menuTrocar = false, menuNovo = false, novoBuscando = false, novoMsg = "", novoNome = "";
+  // + Novo: campo de nome numa caixinha logo abaixo do botão
+  function caixaNovo() {
+    return '<div class="pc-novo-caixa"><input id="pc-novo-nome" maxlength="30" placeholder="Nome do personagem" autocomplete="off" aria-label="Nome do personagem" value="' + esc(novoNome) + '"' +
+      (novoBuscando ? " disabled" : "") + '><div class="pc-novo-botoes"><button type="button" class="botao-sec" id="pc-novo-ok"' + (novoBuscando ? " disabled" : "") + ">" +
+      (novoBuscando ? "Buscando…" : "Adicionar") + '</button><button type="button" class="botao-sec" id="pc-novo-cancelar">Cancelar</button></div>' +
+      (novoMsg ? '<p class="pc-novo-msg">' + esc(novoMsg) + "</p>" : "") + "</div>";
+  }
+  function enviarNovo() {
+    var P = window.TCPersonagens, inp = document.getElementById("pc-novo-nome");
+    novoNome = inp ? inp.value.trim() : "";
+    if (!novoNome) { if (inp) inp.focus(); return; }
+    if (!P || !P.adicionarNome) return;
+    novoBuscando = true; novoMsg = ""; render();
+    P.adicionarNome(novoNome, function (msg) {
+      novoBuscando = false;
+      if (msg === null) return;
+      novoMsg = msg || ""; render();
+      var i = document.getElementById("pc-novo-nome"); if (i) i.focus();
+    });
+  }
+  function fecharMenus() { menuTrocar = false; menuNovo = false; novoMsg = ""; }
   function listaTrocar() {
     var P = window.TCPersonagens, e = P ? P.estado() : { lista: [] };
     return '<ul class="pd-lista pc-trocar-lista" role="menu">' + e.lista.map(function (p) {
@@ -515,14 +536,14 @@
       '<div class="BorderTitleText InfoTitle"><div class="InfoBar pc-infobar">' +
       '<span class="pc-acoes"><button type="button" class="botao-sec pc-atualizar pd-trocar" id="pc-trocar" aria-haspopup="true" aria-expanded="' + menuTrocar + '" title="Trocar de personagem">' +
         'Trocar<span class="pg-sel-seta"></span></button>' +
-        '<button type="button" class="botao-sec pc-atualizar" id="pc-novo" title="Adicionar um personagem">+ Novo</button>' +
+        '<button type="button" class="botao-sec pc-atualizar" id="pc-novo" aria-expanded="' + menuNovo + '" title="Adicionar um personagem">+ Novo</button>' +
         '<button type="button" class="botao-sec pc-atualizar" id="pc-remover">Remover personagem</button></span>' +
       '<span class="pc-acoes pc-acoes-dir">' + statusAtualizacao() +
         '<button type="button" class="botao-sec pc-atualizar" id="pc-atualizar"' + (buscando ? " disabled" : "") + ">Atualizar</button></span>" +
       "</div></div>" +
       '<div class="Border_1"></div><div class="CornerWrapper-b"><div class="Corner-bl"></div></div>' +
       '<div class="CornerWrapper-b"><div class="Corner-br"></div></div></div>' +
-      (menuTrocar ? listaTrocar() : "") + "</div>";
+      (menuTrocar ? listaTrocar() : "") + (menuNovo ? caixaNovo() : "") + "</div>";
   }
 
   function render() {
@@ -544,6 +565,14 @@
         caixa("historico", "Histórico", blocoHistorico(c))
         : buscando ? "" : caixa("sem-ficha", "Mais informações", '<p class="pc-fraco pc-nota">A ficha completa (experiência, ranking, conta, mortes e achievements) ' +
           "aparece quando o tibia.com responder. Tente o botão Atualizar daqui a pouco.</p>"));
+    // lista do Trocar e caixa do + Novo: logo abaixo do botão que abriu
+    [["#pc-trocar", ".pc-trocar-lista"], ["#pc-novo", ".pc-novo-caixa"]].forEach(function (par) {
+      var b = raiz.querySelector(par[0]), m = raiz.querySelector(par[1]), w = raiz.querySelector(".pc-barra-wrap");
+      if (!b || !m || !w) return;
+      var rb = b.getBoundingClientRect(), rw = w.getBoundingClientRect();
+      m.style.left = Math.round(rb.left - rw.left) + "px";
+      m.style.top = Math.round(rb.bottom - rw.top + 3) + "px";
+    });
     window.scrollTo(0, y);
   }
 
@@ -551,17 +580,26 @@
   raiz.addEventListener("click", function (e) {
     var P = window.TCPersonagens;
     if (e.target.closest("#pc-atualizar")) { buscarFicha(true); if (P && P.atualizar) P.atualizar(); }
-    if (e.target.closest("#pc-trocar")) { menuTrocar = !menuTrocar; render(); return; }
+    if (e.target.closest("#pc-trocar")) { var a = !menuTrocar; fecharMenus(); menuTrocar = a; render(); return; }
     var it = e.target.closest(".pc-trocar-it");
     if (it) { menuTrocar = false; if (!it.classList.contains("ativo") && P) P.trocar(it.getAttribute("data-id")); else render(); return; }
-    if (e.target.closest("#pc-novo") && P && P.novo) { menuTrocar = false; render(); P.novo(); }
+    if (e.target.closest("#pc-novo")) {
+      var b = !menuNovo; fecharMenus(); menuNovo = b; render();
+      var i = document.getElementById("pc-novo-nome"); if (i) i.focus();
+      return;
+    }
+    if (e.target.closest("#pc-novo-ok")) return enviarNovo();
+    if (e.target.closest("#pc-novo-cancelar")) { fecharMenus(); novoNome = ""; render(); return; }
     if (e.target.closest("#pc-remover") && P && P.remover) P.remover();
   });
   // clique fora (ou Esc) fecha a lista do Trocar
   document.addEventListener("click", function (e) {
-    if (menuTrocar && e.target.isConnected && !e.target.closest(".pc-barra-wrap")) { menuTrocar = false; render(); }
+    if ((menuTrocar || menuNovo) && !novoBuscando && e.target.isConnected && !e.target.closest(".pc-barra-wrap")) { fecharMenus(); render(); }
   });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menuTrocar) { menuTrocar = false; render(); } });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && (menuTrocar || menuNovo) && !novoBuscando) { fecharMenus(); render(); }
+    if (e.key === "Enter" && e.target.id === "pc-novo-nome") { e.preventDefault(); enviarNovo(); }
+  });
   raiz.addEventListener("mousemove", function (e) {
     var g = e.target.closest(".pc-bar"), dica = raiz.querySelector(".pc-dica");
     if (!dica) return;
