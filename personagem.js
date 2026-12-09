@@ -494,8 +494,10 @@
     else { tipo = "erro"; texto = "Sem dados ainda"; dica = ""; }
     // cristal verde: atualizado (pisca enquanto busca); vermelho: a última tentativa falhou
     var cristal = tipo === "erro" ? "vermelho" : "verde";
-    return '<span class="pc-status pc-status-' + tipo + '" title="' + esc(dica) + '"><img class="pc-cristal" src="tema/cristal-' + cristal +
-      '.png" width="16" height="22" alt="">' + esc(texto) + "</span>";
+    // uma imagem desenhada para cada escala de tela (100%, 150%, 200%): o pixel art não é esticado
+    var arq = "tema/cristal-" + cristal;
+    return '<span class="pc-status pc-status-' + tipo + '" title="' + esc(dica) + '"><img class="pc-cristal" src="' + arq + '.png" srcset="' +
+      arq + ".png 1x, " + arq + "@1.5x.png 1.5x, " + arq + '@2x.png 2x" width="16" height="22" alt="">' + esc(texto) + "</span>";
   }
 
   var menuTrocar = false;

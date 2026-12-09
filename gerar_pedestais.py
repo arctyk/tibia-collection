@@ -330,7 +330,7 @@ def pedestal_personagem():
     px = Image.new("RGBA", (W, H))
     base = base_oficial()
     by = 12                                       # topo do bloco
-    bx = (W - bw - 12) // 2                       # bloco + lado em 3D centralizados
+    bx = (W - bw) // 2                            # frente do bloco no centro (alinha com a logo e o menu); o lado 3D sobra à direita
     # a base fica embaixo, com o centro (esmeralda) no meio da frente do bloco
     px.alpha_composite(base, (bx + bw // 2 - base.width // 2, by + bh - 10))
     # frente: contorno preto, moldura dourada (como a laranja do bloco do boss) e uma pedra só

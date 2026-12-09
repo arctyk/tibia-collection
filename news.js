@@ -14,6 +14,7 @@
       "Novo quadro Histórico, depois dos Achievements: conta criada, levels de cada dia e mudanças de nome, venda no Char Bazaar, troca de mundo, casamento e exclusão, com a data em que o site percebeu cada uma.",
       "O quadro Conta mostra as account badges do personagem.",
       "Barra vermelha do My Character: Trocar, + Novo e Remover personagem à esquerda (saíram de baixo do pedestal, e o menu subiu); à direita, um cristal verde ou vermelho com o status da atualização e o botão Atualizar. O Outfitter abre clicando no boneco do pedestal.",
+      "Barras vermelhas com os cantos ornamentais do mesmo tamanho dos quadros; o cristal de status tem uma versão desenhada para cada escala de tela (100%, 150% e 200%), sempre nítido; o menu ficou a 3px do pedestal, e o pedestal ficou centrado com a logo e o menu.",
       "O quadro superior agora se chama Personagem, sem repetir level, vocação e mundo ao lado do nome."
     ] },
     { data: "2026-12-09", tipo: "melhoria", titulo: "Personagem no pedestal, boostados do dia e busca em cada página", itens: [

@@ -209,7 +209,7 @@
   // (os sprites do Tibia são inclinados, com a cabeça para a esquerda, então o meio do desenho não serve).
   // O nome fica onde o jogo põe: centrado no quadrado do personagem (TCOutfitter.CENTRO) e logo acima da linha
   // y = 30 do quadro (onde começaria a barra de vida), na mesma escala do sprite, com o texto no tamanho normal.
-  var PE_X = 58, PE_Y = 70;     // centro da frente do bloco e a linha dos pés, em px dentro de pedestal-personagem.png
+  var PE_X = 64, PE_Y = 70;     // centro da frente do bloco e a linha dos pés, em px dentro de pedestal-personagem.png
   var ESCALA = 2;
   var pararSprite = null;
   // meio (x, no quadro) dos pixels das 5 linhas mais baixas do desenho

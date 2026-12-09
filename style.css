@@ -1164,6 +1164,16 @@ img.news-ico { width: 32px; height: 32px; }
 .Content .Box:not(:has(> .Border_2)) .Corner-br { display: block; width: 40px; height: 40px; background-size: 40px 40px; bottom: -4px; }
 .Content .Box:not(:has(> .Border_2)) .Corner-bl { left: -6px; }
 .Content .Box:not(:has(> .Border_2)) .Corner-br { right: -6px; }
+/* barra vermelha: cantos do mesmo tamanho dos quadros (64px). A barra tem 40px de altura, então cada canto é
+   cortado na metade da altura (20px): a haste lateral de cima encontra a de baixo e as duas formam uma só. */
+.Content .Box:has(> .InfoTitle) .Corner-tl, .Content .Box:has(> .InfoTitle) .Corner-tr,
+.Content .Box:has(> .InfoTitle) .Corner-bl, .Content .Box:has(> .InfoTitle) .Corner-br {
+  width: 64px; height: 64px; background-size: 64px 64px; clip-path: inset(0 0 36px 0);
+}
+.Content .Box:has(> .InfoTitle) .Corner-tl, .Content .Box:has(> .InfoTitle) .Corner-tr { top: -8px; }
+.Content .Box:has(> .InfoTitle) .Corner-bl, .Content .Box:has(> .InfoTitle) .Corner-br { bottom: -8px; }
+.Content .Box:has(> .InfoTitle) .Corner-tl, .Content .Box:has(> .InfoTitle) .Corner-bl { left: -10px; }
+.Content .Box:has(> .InfoTitle) .Corner-tr, .Content .Box:has(> .InfoTitle) .Corner-br { right: -10px; }
 /* menu lateral: barras de cima e de baixo feitas com a arte do canto ornamental (gerar_tema.barras_menu):
    esmeraldas nas pontas, sobre as correntes, e um medalhão no meio */
 #MenuTop, #MenuBottom { height: 18px; z-index: 5; background: url("tema/collection/menu-barra-topo.png") no-repeat 0 0 / 180px 18px; }
@@ -2061,6 +2071,9 @@ label.tl-loja-card { cursor: pointer; }
    (tema/collection/pedestal-personagem.png, 150x112, gerado por gerar_pedestais.py). */
 /* sem o fundo de pedra da caixa: o pedestal fica direto sobre a arte do site */
 #PersonagemBox { margin: 4px 0 6px; }
+/* a imagem do pedestal tem 15px transparentes embaixo; a barra do menu, 3px no alto: -15px deixam 3px entre a base e os enfeites do menu
+   (com o campo do + Novo ou uma mensagem embaixo, fica a margem normal) */
+#PersonagemBox:not(:has(.pd-form, .pd-msg)) { margin-bottom: -15px; }
 #PersonagemBox .pd-caixa { padding: 0 5px; background: none; }
 .pd-palco { position: relative; width: 128px; margin: 0 auto; }
 .pd-pedestal { display: block; width: 128px; height: 124px; background: url("tema/collection/pedestal-personagem.png") no-repeat 0 0 / 128px 124px;
@@ -2098,7 +2111,7 @@ label.tl-loja-card { cursor: pointer; }
 .pc-trocar-lista { position: absolute; top: 30px; left: 22px; z-index: 40; min-width: 220px; margin: 0; box-shadow: 0 3px 8px rgba(40, 20, 0, .45); }
 .pc-infobar .pd-trocar { display: inline-flex; align-items: center; gap: 6px; }
 .InfoBar.pc-infobar > .pc-acoes-dir { margin-left: auto; }
-.pc-cristal { flex: none; width: 16px; height: 22px; image-rendering: pixelated; filter: drop-shadow(0 0 2px rgba(0, 0, 0, .6)); }
+.pc-cristal { flex: none; width: 16px; height: 22px; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .7)); }
 .pc-status-busca .pc-cristal { animation: pc-pisca .8s ease-in-out infinite alternate; }
 .pc-status-erro { color: #ffd27a; cursor: help; }
 @keyframes pc-pisca { from { opacity: .35; } to { opacity: 1; } }
