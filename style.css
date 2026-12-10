@@ -1968,8 +1968,30 @@ body.sem-rolagem { overflow: hidden; }
 .ex-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; }
 .ex-card { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px 10px; padding: 8px; background: #efe0c4; border: 1px solid #b9a07a; cursor: pointer; }
 .ex-card.tem { background: #f6e3c0; border-color: #8a6a3a; box-shadow: inset 0 0 0 1px #fff3d8; }
-.ex-ic { flex: none; width: 64px; height: 64px; object-fit: none; }
-.ex-card:not(.tem) .ex-ic { filter: grayscale(1); opacity: .5; }
+/* sprites no tamanho original, centrados num quadro de 64px (nada é ampliado) */
+.ex-ic-caixa { flex: none; display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; }
+.ex-ic { flex: none; }
+.ex-card:not(.tem) .ex-ic, .ex-hireling:not(.tem) .ex-ic, .ex-traje:not(.tem) .ex-traje-img { filter: grayscale(1); opacity: .5; }
+.ex-coin { width: 13px; height: 13px; margin-right: 3px; vertical-align: -2px; }
+.ex-h3 { display: flex; align-items: baseline; gap: 8px; margin: 14px 0 6px; padding-bottom: 3px; border-bottom: 1px solid #c9ad84;
+  font: bold 10pt Verdana, Arial, sans-serif; color: #3a1a00; }
+.ex-h3 small, .ex-h4 small { font: normal 7.5pt Verdana, Arial, sans-serif; color: #7a5a38; }
+.ex-h4 { margin: 10px 0 5px; font: bold 8.5pt Verdana, Arial, sans-serif; color: #3a1a00; }
+.ex-hireling { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 8px; background: #efe0c4; border: 1px solid #b9a07a; }
+.ex-hireling.tem { background: #f6e3c0; border-color: #8a6a3a; box-shadow: inset 0 0 0 1px #fff3d8; }
+.ex-hireling .ex-txt { min-width: 200px; }
+.ex-qtd { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; font: bold 8pt Verdana, Arial, sans-serif; color: #3a1a00; }
+.ex-qtd > b { min-width: 22px; font-size: 11pt; text-align: center; }
+.ex-qtd-bt { width: 24px; height: 22px; padding: 0; font: bold 11pt Verdana, Arial, sans-serif; line-height: 18px; }
+.ex-grade-serv { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.ex-serv .ex-chk { padding-left: 0; }
+.ex-trajes { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; }
+.ex-traje { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; background: #efe0c4; border: 1px solid #b9a07a;
+  cursor: pointer; font: 7.5pt Verdana, Arial, sans-serif; color: #4a2a10; text-align: center; }
+.ex-traje.tem { background: #f6e3c0; border-color: #8a6a3a; box-shadow: inset 0 0 0 1px #fff3d8; }
+.ex-traje b { font-size: 8.5pt; color: #3a1a00; }
+.ex-traje-ic { display: flex; align-items: flex-end; justify-content: center; width: 64px; height: 64px; }
+.ex-traje .ex-chk { flex: none; padding-left: 0; }
 .ex-txt { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 7.5pt; color: #4a2a10; }
 .ex-txt b { font-size: 9pt; color: #3a1a00; }
 .ex-preco { font-weight: bold; color: #8a5a00; }
@@ -2037,8 +2059,6 @@ body.sem-rolagem { overflow: hidden; }
 img.px { zoom: calc(var(--px-m) / var(--dpr)); image-rendering: pixelated; max-width: none; }
 img.px.px-2 { zoom: calc(2 / var(--dpr)); }
 img.px.px-3 { zoom: calc(3 / var(--dpr)); }
-/* expansões: o ícone da Weekly Task tem 32px (os outros, 64): em dobro para ficar do mesmo tamanho */
-img.px.ex-ic.ex-ic-32 { width: 32px; height: 32px; zoom: calc(2 / var(--dpr)); }
 img.px.px-1, img.px.tl-ic-sec:not(.px-2), img.px.tl-ic-chk, img.px.tl-ic-tier, img.px.ex-ic { zoom: calc(1 / var(--dpr)); }
 
 /* Bounty Talisman: Hunting Task Shop (cartões como os da loja do Task Board) */
@@ -2152,3 +2172,23 @@ label.tl-loja-card { cursor: pointer; }
 /* Map: a barra fica na coluna estreita da esquerda, em cima dos filtros */
 .mapa-lateral .tc-busca { margin: 6px 0 8px; font-size: 8pt; }
 .mapa-lateral .tc-busca #busca { flex: 1; width: auto; }
+/* Expansões: quantidade nos upgrades da casa e uma ficha para cada hireling */
+.ex-card > .ex-qtd { flex: 1 0 100%; padding-left: 74px; }
+.ex-card:not(label) { cursor: default; }
+.ex-fichas { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+.ex-ficha { display: flex; align-items: center; gap: 10px; padding: 6px 8px; background: #f6e3c0; border: 1px solid #8a6a3a; box-shadow: inset 0 0 0 1px #fff3d8; }
+.ex-ficha .ex-traje-ic { flex: none; }
+.ex-ficha-campos { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.ex-ficha-campos label { display: flex; align-items: center; gap: 6px; font: bold 8pt Verdana, Arial, sans-serif; color: #3a1a00; }
+.ex-ficha-campos label > span { width: 38px; flex: none; }
+.ex-ficha-campos input, .ex-ficha-campos select { flex: 1; min-width: 0; font: 8.5pt Verdana, Arial, sans-serif; padding: 2px 4px; border: 1px solid #8a6a3a; background: #fffaf0; color: #3a1a00; }
+.ex-h-tirar { flex: none; align-self: flex-start; width: 22px; height: 22px; padding: 0; font: bold 11pt Verdana, Arial, sans-serif; line-height: 18px; }
+.ex-usam { font: 7.5pt Verdana, Arial, sans-serif; color: #6a4a1a; }
+.ex-traje > .ex-qtd { margin-top: 2px; }
+.ex-traje > .ex-qtd > span:first-child:empty { display: none; }
+/* ícone de 64px no tamanho real dentro de uma barra feita para 32px: sai igual para cima e para baixo, centrado.
+   As margens descontam a borda transparente da imagem (o desenho vai de x 11 a 54 e de y 9 a 57), para o desenho
+   começar a 5px da borda da barra como os outros ícones e ficar centrado na altura. */
+.tl-ic-grande { margin: -17px -9px -15px -11px; position: relative; z-index: 1; }
+.mc-sec:has(> .tl-ic-grande) { overflow: visible; }
+.mc-sec:has(> .tl-ic-grande) + * { margin-top: 14px; }

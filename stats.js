@@ -148,16 +148,34 @@
   }
 
   // Expansões da Store (chave "expansoes", página expansoes.html)
-  function linhaSim(icone, rotulo, tem, dica) {
+  function linhaSim(icone, rotulo, tem, dica, valor) {
     return '<div class="st-linha' + (tem ? " st-completa" : "") + '"><div class="st-rot" title="' + (dica || rotulo) + '">' + ico(icone) +
-      "<span>" + rotulo + '</span><span class="st-val st-sim' + (tem ? " on" : "") + '">' + (tem ? "<b>tem</b>" : "não") + "</span></div></div>";
+      "<span>" + rotulo + '</span><span class="st-val st-sim' + (tem ? " on" : "") + '">' + (tem ? valor || "<b>tem</b>" : "não") + "</span></div></div>";
   }
+  function contaSim(o) { return Object.keys(o || {}).filter(function (k) { return o[k]; }).length; }
   function blocoExpansoes() {
-    var ex = ler("expansoes", {});
+    var ex = window.TCCharms ? window.TCCharms.expansoes() : ler("expansoes", {});
+    var nCasa = Object.keys(ex.casa || {}).reduce(function (s, k) { var v = ex.casa[k]; return s + (v === true ? 1 : +v || 0); }, 0);
+    var nTraj = Object.keys(ex.trajes || {}).reduce(function (s, k) { var v = ex.trajes[k]; return s + (v === true ? 1 : +v || 0); }, 0);
+    // nomes dos serviços e dos trajes marcados (com a quantidade quando tem mais de um)
+    var C = window.TCCharms, servicos = [], trajes = [];
+    ((C && C.SERVICOS) || []).forEach(function (x) { if ((ex.servicos || {})[x.id]) servicos.push(x.nome); });
+    ((C && C.TRAJES) || []).forEach(function (x) { var n = +(ex.trajes || {})[x.id] || 0; if (n) trajes.push((n > 1 ? n + "× " : "") + x.nome); });
+    if (!C) trajes = Object.keys(ex.trajes || {}).filter(function (k) { return +ex.trajes[k] || ex.trajes[k] === true; }).map(function (k) {
+      var n = ex.trajes[k] === true ? 1 : +ex.trajes[k]; return (n > 1 ? n + "× " : "") + k.charAt(0).toUpperCase() + k.slice(1); });
+    if (!C) servicos = Object.keys(ex.servicos || {}).filter(function (k) { return ex.servicos[k]; }).map(function (k) { return k.charAt(0).toUpperCase() + k.slice(1); });
+    var nHire = Array.isArray(ex.hirelings) ? ex.hirelings.length : +ex.hirelings || 0;
     return grupo("g-expansoes", "Expansões", "expansoes.html",
       linhaSim("exp-charm", "Charm Expansion", ex.charm, "Charm Expansion: todos os charms desbloqueados ficam ativos") +
       linhaSim("exp-prey", "Permanent Prey Slot", ex.prey) +
-      linhaSim("exp-weekly", "Weekly Task Expansion", ex.weekly, "Permanent Weekly Task Expansion: 9 Kill Tasks e 9 Delivery Tasks por semana"));
+      linhaSim("exp-weekly", "Weekly Task Expansion", ex.weekly, "Permanent Weekly Task Expansion: 9 Kill Tasks e 9 Delivery Tasks por semana") +
+      linhaSim("exp-goldpouch", "Gold Pouch", ex.goldpouch, "Gold Pouch: moedas do loot sem ocupar backpacks") +
+      linhaSim("exp-casa", "Upgrades da casa", nCasa, "Upgrades da casa: " + nCasa + " ite" + (nCasa === 1 ? "m" : "ns") + ", " + contaSim(ex.casa) + " de 9 tipos", "<b>" + nCasa + "</b>") +
+      linhaSim("exp-hireling", "Hirelings", nHire, "Hirelings (" + nHire + "): " + contaSim(ex.servicos) + " de 4 serviços e " +
+        nTraj + " traje" + (nTraj === 1 ? "" : "s"), "<b>" + nHire + "</b>") +
+      linhaSim("exp-hire-servico", "Serviços de hireling", contaSim(ex.servicos),
+        "Serviços de hireling (valem para todos): " + (servicos.length ? servicos.join(", ") : "nenhum"), "<b>" + servicos.length + "</b>/4") +
+      linhaSim("exp-hire-traje", "Trajes de hireling", nTraj, "Trajes de hireling: " + (trajes.length ? trajes.join(", ") : "nenhum"), "<b>" + nTraj + "</b>"));
   }
 
   // Bounty Talisman (talisma.js, chave "bountyTalisma"): a % de cada bônus e os Bounty Points gastos até ali.

@@ -222,7 +222,7 @@
           '<p class="ctrl-dica">' + (tal.slots < 5 ? "Próximo slot: <b>" + milhar(slotsProx) + "</b> Bounty Points · todos os que faltam: " + milhar(slotsFalta) + "." : "Todos os slots liberados.") +
           " Criatura preferida aparece mais nas tasks; evitada, menos. (Custos: TibiaQA.)</p>" +
         "</div>" +
-        '<div class="tl-bloco"><div class="mc-sec"><img class="pixel px tl-ic tl-ic-sec" src="img/charms/Weekly_Tasks_(Icon).png" alt="">Weekly Tasks</div>' +
+        '<div class="tl-bloco"><div class="mc-sec"><img class="pixel px tl-ic tl-ic-sec tl-ic-grande" src="img/store/weekly-task-expansion.png" alt="" title="Permanent Weekly Task Expansion">Weekly Tasks</div>' +
           '<label class="calc-chk"><input type="checkbox" id="tl-weekly-exp"' + (expansoes().weekly ? " checked" : "") + "> Tenho a Permanent Weekly Task Expansion</label>" +
           '<p class="ctrl-dica">' + (expansoes().weekly ? "<b>9</b> Kill Tasks e <b>9</b> Delivery Tasks por semana." : "<b>6</b> Kill Tasks e <b>6</b> Delivery Tasks por semana; com a expansão da Store, 9 de cada.") +
           ' As outras expansões ficam em <a href="expansoes.html">My Character &gt; Expansões</a>.</p>' +

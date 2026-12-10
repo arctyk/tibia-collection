@@ -8,6 +8,13 @@
 
   // tipo: "novo" (função nova), "melhoria" (ajuste do que já existia), "dados" (revisão de informações)
   var NOVIDADES = [
+    { data: "2026-12-09", tipo: "novo", titulo: "Expansões: Gold Pouch, casa e Hirelings", itens: [
+      "My Character > Expansões ganhou a Gold Pouch e duas seções novas: Casa (os 9 upgrades da Store: exercise dummies, imbuing e reward shrines e mailboxes, com a quantidade de cada um) e Hirelings (até 10 por personagem, com os serviços Banker, Trader, Steward e Cook, que valem para todos, e os 9 trajes, com a quantidade de cada um).",
+      "Cada hireling tem a sua ficha, com nome, sexo (masculino ou feminino, com os trajes femininos) e o traje que está usando. Os trajes aparecem com a animação que o hireling faz parado, como no jogo. A ficha só oferece os trajes marcados como comprados, e cada unidade veste um hireling por vez: com 2 Cook Dresses, só 2 hirelings usam o Cook.",
+      "A Weekly Task Expansion agora usa a imagem da Store em 64px, no mesmo estilo da Charm Expansion e do Prey Slot, em vez do ícone de 32px ampliado; o quadro Weekly Tasks do Bounty Talisman também passou a usar essa imagem.",
+      "Todos os sprites dessas seções ficam no tamanho original, sem ampliar, e salvos no site (img/store).",
+      "O quadro de estatísticas mostra Gold Pouch, quantos upgrades de casa e quantos hirelings o personagem tem, quantos dos 4 serviços de hireling e quantos trajes de hireling (passe o mouse para ver quais)."
+    ] },
     { data: "2026-12-09", tipo: "novo", titulo: "Rankings do personagem", itens: [
       "My Character > Stats ganhou o quadro Rankings: valor e posição do personagem nos highscores do mundo (Experience, Magic Level, Achievements, Charm Points, Boss Points, Bounty Points, Goshnar's Taint, Drome Score, Loyalty e as skills da vocação).",
             "Achievements com as estrelas e o selo Secret do tibia.com; o main character da conta aparece com o ícone M do tibia.com.",

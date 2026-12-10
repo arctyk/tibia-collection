@@ -2,7 +2,7 @@
    charms.html     os 14 Major Charms (Charm Points) e os 11 Minor Charms (Minor Charm Echoes): marque o nível de cada um (0 = bloqueado, I, II, III)
    expansoes.html  as expansões da Store que o personagem tem: Charm Expansion, Permanent Prey Slot e Permanent Weekly Task Expansion
    Dados: TibiaWiki (tibia.fandom.com, categoria Charms; custos por nível = desbloquear / nível II / nível III). Ícones em img/charms/.
-   Fica salvo por personagem: "charms" ({ nome: nível }) e "expansoes" ({ charm, prey, weekly }, a de weekly também na página do talismã).
+   Fica salvo por personagem: "charms" ({ nome: nível }) e "expansoes" ({ charm, prey, weekly, goldpouch, casa: { id: qtd }, hirelings: [{ nome, sexo, traje }], servicos, trajes: { id: qtd } }; a de weekly também na página do talismã).
    window.TCCharms dá os dados e as contas para o quadro de estatísticas (stats.js). */
 (function () {
   "use strict";
@@ -43,13 +43,63 @@
       txt: "Todos os charms desbloqueados ativos ao mesmo tempo (sem ela: 2 na free account e 6 na premium) e 25% de desconto para tirar um charm de uma criatura." },
     { id: "prey", nome: "Permanent Prey Slot", img: "img/charms/Permanent_Prey_Slot.png", preco: 900,
       txt: "Um slot de Prey a mais, para ter mais uma criatura com bônus (dano, defesa, XP ou loot) ao mesmo tempo. Cada personagem compra um." },
-    { id: "weekly", nome: "Permanent Weekly Task Expansion", img: "img/charms/Weekly_Tasks_(Icon).png", preco: null,
-      txt: "No Task Board, 9 Kill Tasks e 9 Delivery Tasks por semana, em vez de 6 de cada." }
+    { id: "weekly", nome: "Permanent Weekly Task Expansion", img: "img/store/weekly-task-expansion.png", preco: null,
+      txt: "No Task Board, 9 Kill Tasks e 9 Delivery Tasks por semana, em vez de 6 de cada." },
+    { id: "goldpouch", nome: "Gold Pouch", img: "img/store/gold-pouch.png", preco: 900,
+      txt: "Bolsa na Store Inbox só para gold, platinum e crystal coins, com espaço infinito: o loot de moedas não ocupa mais backpacks (o peso continua contando)." }
+  ];
+  // Store > Houses > Upgrades: o que se compra para a casa
+  var CASA = [
+    { id: "dummy-demon", nome: "Demon Exercise Dummy", img: "img/store/demon-exercise-dummy.gif", preco: 900, txt: "Treina skills com exercise weapons, 10% mais eficiente que os bonecos públicos." },
+    { id: "dummy-ferumbras", nome: "Ferumbras Exercise Dummy", img: "img/store/ferumbras-exercise-dummy.gif", preco: 900, txt: "Treina skills com exercise weapons, 10% mais eficiente que os bonecos públicos." },
+    { id: "dummy-monk", nome: "Monk Exercise Dummy", img: "img/store/monk-exercise-dummy.gif", preco: 900, txt: "Treina skills com exercise weapons, 10% mais eficiente que os bonecos públicos." },
+    { id: "shrine-imbuing", nome: "Imbuing Shrine", img: "img/store/imbuing-shrine.gif", preco: 150, txt: "Faz imbuements em casa." },
+    { id: "shrine-imbuing-gilded", nome: "Gilded Imbuing Shrine", img: "img/store/gilded-imbuing-shrine.gif", preco: 200, txt: "Faz imbuements em casa (versão dourada)." },
+    { id: "shrine-reward", nome: "Daily Reward Shrine", img: "img/store/daily-reward-shrine.gif", preco: 150, txt: "Pega a recompensa diária em casa, sem ir ao templo." },
+    { id: "shrine-reward-shiny", nome: "Shiny Daily Reward Shrine", img: "img/store/shiny-daily-reward-shrine.gif", preco: 200, txt: "Pega a recompensa diária em casa (versão brilhante)." },
+    { id: "mailbox", nome: "Mailbox", img: "img/store/mailbox.gif", preco: 150, txt: "Manda cartas e parcels de casa." },
+    { id: "mailbox-ornate", nome: "Ornate Mailbox", img: "img/store/ornate-mailbox.gif", preco: 200, txt: "Manda cartas e parcels de casa (versão ornamentada)." }
+  ];
+  // Hirelings: o NPC da casa. Os serviços valem para todos os hirelings do personagem; cada um pode usar um traje.
+  var HIRELING = { nome: "Hireling Apprentice", img: "img/store/hireling-apprentice.gif", preco: 150,
+    txt: "NPC próprio dentro da casa ou guildhall. Vende móveis e exercise weapons; com os serviços abaixo faz mais." };
+  var MAX_HIRE = 10;   // até 10 hirelings por personagem
+  var SERVICOS = [
+    { id: "banker", nome: "Banker", preco: 250, txt: "Depositar, sacar e transferir gold, como os NPCs de banco." },
+    { id: "trader", nome: "Trader", preco: 250, txt: "Compra e vende runas, poções e ferramentas pelo preço dos NPCs; também faz o correio." },
+    { id: "steward", nome: "Steward", preco: 250, txt: "Acesso à Supply Stash em casa." },
+    { id: "cook", nome: "Cook", preco: 900, txt: "Prepara pratos com bônus (speed, skills, vida, mana) por gold." }
+  ];
+  var TRAJES = [
+    { id: "servant", nome: "Servant", img: "img/store/hireling-servant-m.webp", imgF: "img/store/hireling-servant-f.webp", preco: 300 },
+    { id: "banker", nome: "Banker", img: "img/store/hireling-banker-m.webp", imgF: "img/store/hireling-banker-f.webp", preco: 500 },
+    { id: "cook", nome: "Cook", img: "img/store/hireling-cook-m.webp", imgF: "img/store/hireling-cook-f.webp", preco: 500 },
+    { id: "steward", nome: "Steward", img: "img/store/hireling-steward-m.webp", imgF: "img/store/hireling-steward-f.webp", preco: 500 },
+    { id: "trader", nome: "Trader", img: "img/store/hireling-trader-m.webp", imgF: "img/store/hireling-trader-f.webp", preco: 500 },
+    { id: "bonelord", nome: "Bonelord", img: "img/store/hireling-bonelord.gif", preco: 900 },
+    { id: "dragon", nome: "Dragon", img: "img/store/hireling-dragon.gif", preco: 900 },
+    { id: "ferumbras", nome: "Ferumbras", img: "img/store/hireling-ferumbras.gif", preco: 900 },
+    { id: "hydra", nome: "Hydra", img: "img/store/hireling-hydra.gif", preco: 900 }
   ];
 
   function ler(k, p) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? p : v; } catch (e) { return p; } }
   function niveis() { return ler("charms", {}) || {}; }
-  function expansoes() { return Object.assign({ charm: false, prey: false, weekly: false }, ler("expansoes", {})); }
+  function expansoes() {
+    var e = Object.assign({ charm: false, prey: false, weekly: false, goldpouch: false }, ler("expansoes", {}));
+    e.casa = e.casa || {}; e.servicos = e.servicos || {}; e.trajes = e.trajes || {};
+    // casa: { id: quantidade } (antes era true/false); hirelings: [{ nome, sexo, traje }] (antes era só o número)
+    // casa e trajes: { id: quantidade } (antes era true/false). Cada traje comprado veste um hireling por vez.
+    [e.casa, e.trajes].forEach(function (o) { Object.keys(o).forEach(function (k) { o[k] = o[k] === true ? 1 : Math.max(0, +o[k] || 0); if (!o[k]) delete o[k]; }); });
+    if (!Array.isArray(e.hirelings)) { var n = +e.hirelings || 0; e.hirelings = []; for (var i = 0; i < n; i++) e.hirelings.push({ nome: "", sexo: "m", traje: "" }); }
+    if (e.hirelings.length > MAX_HIRE) e.hirelings.length = MAX_HIRE;
+    return e;
+  }
+  function usando(ex, id) { return ex.hirelings.filter(function (x) { return x.traje === id; }).length; }
+  // tirou unidades de um traje: os últimos hirelings que o vestiam voltam ao Citizen
+  function ajustarTraje(ex, id) {
+    var sobra = ex.trajes[id] || 0;
+    ex.hirelings.forEach(function (x) { if (x.traje === id) { if (sobra) sobra--; else x.traje = ""; } });
+  }
   function gasto(c, n) { var s = 0; for (var i = 0; i < n; i++) s += c.custo[i]; return s; }
   // Charm Points ganhos com o que está marcado no Bestiary (bestiários completos + Echo Wardens)
   function pontosGanhos() {
@@ -69,7 +119,8 @@
     r.ganhos = pontosGanhos();
     return r;
   }
-  window.TCCharms = { CHARMS: CHARMS, EXPANSOES: EXPANSOES, niveis: niveis, expansoes: expansoes, resumo: resumo };
+  window.TCCharms = { CHARMS: CHARMS, EXPANSOES: EXPANSOES, CASA: CASA, SERVICOS: SERVICOS, TRAJES: TRAJES,
+    niveis: niveis, expansoes: expansoes, resumo: resumo };
 
   // a mesma lógica serve às duas páginas: cada uma tem o seu contêiner
   var raiz = document.getElementById("conteudo-charms") || document.getElementById("conteudo-expansoes");
@@ -138,16 +189,78 @@
         "Para saber qual charm rende mais numa hunt, use o <a href=\"calculadoras.html#charm-finder\">Charm Finder</a>.</p>";
   }
 
+  // sprites no tamanho original (sem ampliar): a pixel art fica igual à da wiki/jogo
+  function sprite(src, classe) { return '<img class="pixel px ' + (classe || "ex-ic") + '" src="' + esc(src) + '" alt="">'; }
+  function preco(p) { return p ? '<small class="ex-preco"><img class="pixel px ex-coin" src="img/icones/tibia-coin-icone.png" alt="">' + milhar(p) + " Tibia Coins</small>" : ""; }
+  function cartaoEx(e, tem, attr) {
+    return '<label class="ex-card' + (tem ? " tem" : "") + '"><span class="ex-ic-caixa">' + sprite(e.img) + "</span>" +
+      '<span class="ex-txt"><b>' + esc(e.nome) + "</b>" + preco(e.preco) + "<small>" + esc(e.txt) + "</small></span>" +
+      '<span class="ex-chk"><input type="checkbox" class="ex-marca" ' + attr + (tem ? " checked" : "") + "> Tenho</span></label>";
+  }
+  function subtitulo(txt, extra) { return '<h3 class="ex-h3"><span>' + txt + "</span>" + (extra ? "<small>" + extra + "</small>" : "") + "</h3>"; }
+  function qtd(n, attr, rotulo, texto) {
+    return '<span class="ex-qtd" role="group" aria-label="' + rotulo + '"><span>' + (texto == null ? "Quantos tenho" : texto) + "</span>" +
+      '<button type="button" class="botao-sec ex-qtd-bt" ' + attr + ' data-d="-1"' + (n ? "" : " disabled") + ' aria-label="Um a menos">−</button>' +
+      "<b>" + n + "</b>" +
+      '<button type="button" class="botao-sec ex-qtd-bt" ' + attr + ' data-d="1" aria-label="Um a mais">+</button></span>';
+  }
+  function cartaoQtd(e, n) {
+    return '<div class="ex-card' + (n ? " tem" : "") + '"><span class="ex-ic-caixa">' + sprite(e.img) + "</span>" +
+      '<span class="ex-txt"><b>' + esc(e.nome) + "</b>" + preco(e.preco) + "<small>" + esc(e.txt) + "</small></span>" +
+      qtd(n, 'data-casa="' + e.id + '"', "Quantos " + esc(e.nome), "Tenho") + "</div>";
+  }
+  // sprite do hireling: o traje que veste (os humanos têm versão feminina) ou o Citizen
+  function imgHireling(hh) {
+    var t = trajeDe(hh.traje), f = hh.sexo === "f";
+    return t ? (f && t.imgF) || t.img : "img/store/hireling-citizen-" + (f ? "f" : "m") + ".png";
+  }
+  function trajeDe(id) { for (var i = 0; i < TRAJES.length; i++) if (TRAJES[i].id === id) return TRAJES[i]; return null; }
+  function fichaHireling(hh, i, ex) {
+    return '<div class="ex-ficha" data-h="' + i + '"><span class="ex-traje-ic">' + sprite(imgHireling(hh), "ex-traje-img") + "</span>" +
+      '<span class="ex-ficha-campos"><label><span>Nome</span><input type="text" class="ex-h-nome" maxlength="29" value="' + esc(hh.nome || "") +
+        '" placeholder="Hireling ' + (i + 1) + '"></label>' +
+      '<label><span>Sexo</span><select class="ex-h-sexo"><option value="m">Masculino</option><option value="f"' + (hh.sexo === "f" ? " selected" : "") + ">Feminino</option></select></label>" +
+      '<label><span>Traje</span><select class="ex-h-traje"><option value="">Citizen (padrão)</option>' +
+        // só os trajes comprados; um traje com todas as unidades vestidas fica indisponível para os outros
+        TRAJES.filter(function (x) { return ex.trajes[x.id] || hh.traje === x.id; }).map(function (x) {
+          var n = ex.trajes[x.id] || 0, u = usando(ex, x.id), meu = hh.traje === x.id;
+          return '<option value="' + x.id + '"' + (meu ? " selected" : !meu && u >= n ? " disabled" : "") + ">" + esc(x.nome) + " (" + u + " de " + n + " em uso)</option>";
+        }).join("") +
+      "</select></label></span>" +
+      '<button type="button" class="botao-sec ex-h-tirar" data-tirar="' + i + '" title="Tirar este hireling" aria-label="Tirar este hireling">×</button></div>';
+  }
   function htmlExpansoes() {
     var ex = expansoes();
-    return '<p class="calc-intro">Expansões permanentes da Store que valem para o personagem. Marque as que ele tem: aparecem no quadro de estatísticas. ' +
+    var nTipos = CASA.filter(function (c) { return ex.casa[c.id]; }).length;
+    var nItens = CASA.reduce(function (s, c) { return s + (ex.casa[c.id] || 0); }, 0);
+    var nServ = SERVICOS.filter(function (c) { return ex.servicos[c.id]; }).length;
+    var nTraj = TRAJES.reduce(function (s, c) { return s + (ex.trajes[c.id] || 0); }, 0);
+    var h = ex.hirelings.length;
+    return '<p class="calc-intro">Compras da Store que mudam o jogo do personagem. Marque o que ele tem: aparece no quadro de estatísticas. ' +
         "A Charm Expansion muda quantos <a href=\"charms.html\">charms</a> ficam ativos, e a Weekly Task Expansion também aparece no " +
         "<a href=\"talisma.html#progresso\">Bounty Talisman</a>.</p>" +
-      '<div class="ex-grade">' + EXPANSOES.map(function (e) {
-        return '<label class="ex-card' + (ex[e.id] ? " tem" : "") + '"><img class="pixel px ex-ic' + (e.id === "weekly" ? " ex-ic-32" : "") + '" src="' + esc(e.img) + '" alt="">' +
-          '<span class="ex-txt"><b>' + esc(e.nome) + "</b>" + (e.preco ? '<small class="ex-preco">' + e.preco + " Tibia Coins</small>" : "") +
-          "<small>" + esc(e.txt) + "</small></span>" +
-          '<span class="ex-chk"><input type="checkbox" class="ex-marca" data-ex="' + e.id + '"' + (ex[e.id] ? " checked" : "") + "> Tenho</span></label>";
+      subtitulo("Personagem", "expansões permanentes e Gold Pouch") +
+      '<div class="ex-grade">' + EXPANSOES.map(function (e) { return cartaoEx(e, ex[e.id], 'data-ex="' + e.id + '"'); }).join("") + "</div>" +
+      subtitulo("Casa", (nItens ? nItens + " ite" + (nItens > 1 ? "ns" : "m") + " · " + nTipos + " de " + CASA.length + " tipos" : "nenhum upgrade") + " · Store › Houses › Upgrades; dá para ter mais de um de cada") +
+      '<div class="ex-grade">' + CASA.map(function (e) { return cartaoQtd(e, ex.casa[e.id] || 0); }).join("") + "</div>" +
+      subtitulo("Hirelings", h ? h + " hireling" + (h > 1 ? "s" : "") + " · " + nServ + " de " + SERVICOS.length + " serviços · " + nTraj + " traje" + (nTraj === 1 ? "" : "s") : "nenhum hireling") +
+      '<div class="ex-hireling' + (h ? " tem" : "") + '"><span class="ex-ic-caixa">' + sprite(HIRELING.img) + "</span>" +
+        '<span class="ex-txt"><b>' + esc(HIRELING.nome) + "</b>" + preco(HIRELING.preco) + "<small>" + esc(HIRELING.txt) + " Cada lâmpada é um hireling (até " + MAX_HIRE + " por personagem); o preço é o mesmo para o segundo, terceiro...</small></span>" +
+        qtd(h, "data-hire", "Quantos hirelings") + "</div>" +
+      (h ? '<h4 class="ex-h4">Seus hirelings <small>nome, sexo e o traje que cada um está usando</small></h4>' +
+        '<div class="ex-fichas">' + ex.hirelings.map(function (hh, i) { return fichaHireling(hh, i, ex); }).join("") + "</div>" : "") +
+      '<h4 class="ex-h4">Serviços <small>comprou uma vez, todos os hirelings do personagem passam a ter</small></h4>' +
+      '<div class="ex-grade ex-grade-serv">' + SERVICOS.map(function (e) {
+        var tem = ex.servicos[e.id];
+        return '<label class="ex-card ex-serv' + (tem ? " tem" : "") + '"><span class="ex-txt"><b>' + esc(e.nome) + "</b>" + preco(e.preco) +
+          "<small>" + esc(e.txt) + '</small></span><span class="ex-chk"><input type="checkbox" class="ex-marca" data-serv="' + e.id + '"' + (tem ? " checked" : "") + "> Tenho</span></label>";
+      }).join("") + "</div>" +
+      '<h4 class="ex-h4">Trajes comprados <small>Store › Houses › Hireling Dresses; cada unidade veste um hireling por vez, então dois com o mesmo traje precisam de duas</small></h4>' +
+      '<div class="ex-trajes">' + TRAJES.map(function (e) {
+        var n = ex.trajes[e.id] || 0, usam = usando(ex, e.id);
+        return '<div class="ex-traje' + (n ? " tem" : "") + '" title="' + esc(e.nome) + " Dress: " + milhar(e.preco) + ' Tibia Coins cada"><span class="ex-traje-ic">' + sprite(e.img, "ex-traje-img") + "</span>" +
+          "<b>" + esc(e.nome) + "</b>" + preco(e.preco) + qtd(n, 'data-traje="' + e.id + '"', "Quantos " + esc(e.nome) + " Dress", "") +
+          (n ? '<small class="ex-usam">' + usam + " de " + n + " em uso</small>" : "") + "</div>";
       }).join("") + "</div>";
   }
 
@@ -159,6 +272,16 @@
   raiz.addEventListener("click", function (e) {
     var b = e.target.closest("button");
     if (!b) return;
+    if (b.hasAttribute("data-hire") || b.hasAttribute("data-casa") || b.hasAttribute("data-traje") || b.hasAttribute("data-tirar")) {
+      var ex = expansoes(), d = +b.getAttribute("data-d");
+      if (b.hasAttribute("data-tirar")) ex.hirelings.splice(+b.getAttribute("data-tirar"), 1);
+      else if (b.hasAttribute("data-hire")) { if (d > 0 && ex.hirelings.length < MAX_HIRE) ex.hirelings.push({ nome: "", sexo: "m", traje: "" }); else if (d < 0) ex.hirelings.pop(); }
+      else if (b.hasAttribute("data-traje")) { var tj = b.getAttribute("data-traje"); ex.trajes[tj] = Math.max(0, Math.min(MAX_HIRE, (ex.trajes[tj] || 0) + d)); if (!ex.trajes[tj]) delete ex.trajes[tj]; ajustarTraje(ex, tj); }
+      else { var c = b.getAttribute("data-casa"); ex.casa[c] = Math.max(0, Math.min(99, (ex.casa[c] || 0) + d)); if (!ex.casa[c]) delete ex.casa[c]; }
+      T.guardar("expansoes", ex); atualizarStats();
+      var r0 = window.scrollY; desenhar(); window.scrollTo(0, r0);
+      return;
+    }
     if (b.hasAttribute("data-nivel")) {
       var id = b.closest(".ch-card").getAttribute("data-charm"), nv = niveis();
       nv[id] = +b.getAttribute("data-nivel");
@@ -168,11 +291,36 @@
     }
   });
   raiz.addEventListener("change", function (e) {
-    if (!e.target.classList.contains("ex-marca")) return;
-    var ex = expansoes();
-    ex[e.target.getAttribute("data-ex")] = e.target.checked;
+    var ex, t = e.target, ficha = t.closest(".ex-ficha");
+    if (ficha && t.classList.contains("ex-h-sexo")) {
+      ex = expansoes(); var k = +ficha.getAttribute("data-h");
+      if (ex.hirelings[k]) ex.hirelings[k].sexo = t.value === "f" ? "f" : "m";
+      T.guardar("expansoes", ex);
+      var r2 = window.scrollY; desenhar(); window.scrollTo(0, r2);
+      return;
+    }
+    if (ficha && t.classList.contains("ex-h-traje")) {
+      // só veste se ainda houver uma unidade livre daquele traje
+      ex = expansoes(); var i = +ficha.getAttribute("data-h");
+      if (ex.hirelings[i] && (!t.value || usando(ex, t.value) < (ex.trajes[t.value] || 0))) ex.hirelings[i].traje = t.value;
+      T.guardar("expansoes", ex); atualizarStats();
+      var r1 = window.scrollY; desenhar(); window.scrollTo(0, r1);
+      return;
+    }
+    if (!t.classList.contains("ex-marca")) return;
+    ex = expansoes();
+    if (t.hasAttribute("data-ex")) ex[t.getAttribute("data-ex")] = t.checked;
+    else if (t.hasAttribute("data-serv")) ex.servicos[t.getAttribute("data-serv")] = t.checked;
+    // marcou um serviço ou traje sem ter hireling: conta pelo menos um
+    if (t.hasAttribute("data-serv") && t.checked && !ex.hirelings.length) ex.hirelings.push({ nome: "", sexo: "m", traje: "" });
     T.guardar("expansoes", ex); atualizarStats();
     var r = window.scrollY; desenhar(); window.scrollTo(0, r);
+  });
+  raiz.addEventListener("input", function (e) {
+    var t = e.target, ficha = t.closest(".ex-ficha");
+    if (!ficha || !t.classList.contains("ex-h-nome")) return;
+    var ex = expansoes(), i = +ficha.getAttribute("data-h");
+    if (ex.hirelings[i]) { ex.hirelings[i].nome = t.value.trim(); T.guardar("expansoes", ex); atualizarStats(); }
   });
   if (buscaEl) buscaEl.addEventListener("input", function () { busca = buscaEl.value.trim().toLowerCase(); var r = window.scrollY; desenhar(); window.scrollTo(0, r); });
   // trocar de personagem recarrega as marcações

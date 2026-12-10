@@ -339,7 +339,11 @@ def icones_stats():
         "bonus-dano": "img/talisma/Bounty_Talisman_Damage_Boost.png", "bonus-leech": "img/talisma/Bounty_Talisman_Life_Leech.png",
         "bonus-loot": "img/talisma/Bounty_Talisman_Loot_Boost.png", "bonus-bestiario": "img/talisma/Bounty_Talisman_Bestiary_Boost.png",
         "exp-charm": "img/charms/Charm_Expansion.png", "exp-prey": "img/charms/Permanent_Prey_Slot.png",
-        "exp-weekly": "img/charms/Weekly_Tasks_(Icon).png",
+        "exp-weekly": "img/store/weekly-task-expansion.png",
+        # itens da Store que valem para o personagem (expansoes.html): Gold Pouch, upgrades da casa e Hirelings
+        "exp-goldpouch": "img/store/gold-pouch.png", "exp-casa": "img/store/imbuing-shrine.gif",
+        "exp-hireling": "img/store/hireling-lamp.gif", "exp-hire-servico": "img/store/hireling-trader-m.webp",
+        "exp-hire-traje": "img/store/hireling-dragon.gif",
         # grupo Expansões e compras do Hunting Task Shop
         "g-expansoes": "img/icones/tibia-coin.gif", "loja": "img/talisma/Hunting_Task_Shop_(Icon).png",
         "loja-promo": "img/talisma/Promotion_Points.png", "loja-promo-elite": "img/talisma/Promotion_Points_Elite.png",
