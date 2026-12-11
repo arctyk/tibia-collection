@@ -23,7 +23,7 @@ import urllib.request
 API = "https://tibia.fandom.com/api.php"
 API_BR = "https://www.tibiawiki.com.br/api.php"
 # Backpacks: os recipientes da página https://www.tibiawiki.com.br/wiki/Recipientes (categoria Recipientes, sem os
-# líquidos e os objetos fixos) com volume maior que 20, mais estes, que entram mesmo com volume menor
+# líquidos e os objetos fixos) com volume de 20 ou mais, mais estes, que entram mesmo com volume menor
 VOLUME_MIN = 20
 RECIPIENTES_EXTRA = {"Anniversary Backpack", "Bursa Obscura"}
 # corte por level: saem os itens DE VOCAÇÃO que exigem level 1..LEVEL_MIN-1. Itens de vocação sem level exigido na wiki:
@@ -33,6 +33,11 @@ LEVEL_MIN = 100
 SEM_LEVEL = "tirar"
 # itens que a wiki marca como indisponíveis (status = unavailable: não se obtêm mais) saem de todas as listas
 TIRAR_INDISPONIVEIS = True
+# itens tirados a pedido do usuário (2026-12-11)
+TIRAR_NOMES = {"Gourd", "Painted Gourd Rattle", "Rattling Gourd", "Silver Chimes", "Old Cape", "Prismatic Ring",
+               "Ring of Blue Plasma", "Ring of Green Plasma", "Ring of Orange Plasma", "Ring of Red Plasma",
+               "Collar of Blue Plasma", "Collar of Green Plasma", "Collar of Orange Plasma", "Collar of Red Plasma",
+               "Tiara of Power", "Depth Scutum", "Snake God's Wristguard"}
 # aba "Todas" (itens sem exigência de vocação, fora as backpacks): ficam só os de quest e os raros.
 #   quest: as notas da wiki citam uma quest/recompensa, o item não é vendido por NPC e vale pelo menos QUEST_MIN no
 #          Market (ou não tem preço de Market); raro: não é vendido por NPC e vale pelo menos RARO_MIN no Market.
@@ -123,7 +128,7 @@ def recipientes():
             if "revisions" in p:
                 f = infobox_br(p["revisions"][0]["slots"]["main"]["*"])
                 vol = numero(limpa(f.get("volume", ""))) or 0
-                if vol > VOLUME_MIN or p["title"] in RECIPIENTES_EXTRA:
+                if vol >= VOLUME_MIN or p["title"] in RECIPIENTES_EXTRA:
                     res[p["title"]] = f
     print("recipientes (wiki BR):", len(res))
     return res
@@ -392,6 +397,7 @@ def main():
     tirar = {n for n in nomes if "Enchanted " + n in nomes or "Charged " + n in nomes}
     if tirar:
         print("versão comum trocada pela enchanted/charged:", sorted(tirar))
+    tirar |= TIRAR_NOMES
     itens = [it for it in itens if it["n"] not in tirar]
 
     # corte por level: só nos itens de vocação (backpacks e itens de todas as vocações ficam)
@@ -431,7 +437,9 @@ def main():
             del it["w"]
 
     ordem = ["helmet", "armor", "legs", "boots", "weapon", "shield", "amulet", "ring", "backpack"]
-    itens.sort(key=lambda x: (ordem.index(x["s"]), -x["lv"], x["n"]))
+    # backpacks: do maior volume para o menor
+    itens.sort(key=lambda x: (ordem.index(x["s"]), -(numero(x.get("volume", "")) or 0) if x["s"] == "backpack" else 0,
+                              -x["lv"], x["n"]))
     contagem = {s: sum(1 for x in itens if x["s"] == s) for s in ordem}
     print("itens:", len(itens), contagem, "sem imagem:", sum(1 for x in itens if "img" not in x))
 

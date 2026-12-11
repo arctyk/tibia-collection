@@ -225,23 +225,30 @@
   }
 
   // ---------- quadro do inventário (boneco) ----------
-  // posições como na janela de equipamento do jogo
-  var BONECO = [["amulet", "helmet", "backpack"], ["weapon", "armor", "shield"], ["ring", "legs", null], [null, "boots", null]];
+  // janela de equipamento original do cliente (TibiaWiki: StandAloneInventory.png com os sprites No*.gif nos slots vazios);
+  // posição (x, y) de cada slot de 32 px na imagem
+  var POS_SLOT = { amulet: [5, 19], helmet: [42, 5], backpack: [79, 19], weapon: [5, 56], armor: [42, 42], shield: [79, 56],
+    ring: [5, 93], legs: [42, 79], boots: [42, 116] };
   function itemNoSlot(s) {
     var meus = tenho.filter(function (n) { return POR_NOME[n] && POR_NOME[n].s === s; });
     if (!meus.length) return null;
     return POR_NOME[meus.indexOf(vestido[s]) !== -1 ? vestido[s] : meus[0]];
   }
+  // capacidade base pelo level e vocação do personagem (sem bônus de itens)
+  function capBase() {
+    var p = personagem(), lv = p && p.info && Number(p.info.level), v = vocDoPersonagem();
+    if (!lv || !v) return null;
+    var por = { k: 25, p: 20, s: 10, d: 10 }[v];
+    return por ? por * (lv - 8) + 470 : null;
+  }
   function quadroInventario() {
     var p = personagem();
-    var boneco = '<div class="eq-boneco">' + BONECO.map(function (linha) {
-      return linha.map(function (s) {
-        if (!s) return '<div class="eq-slot vazio-fixo"></div>';
-        var it = itemNoSlot(s);
-        return '<div class="eq-slot' + (it ? " cheio" : "") + '" title="' + esc(it ? it.n : NOME_SLOT[s]) + '">' +
-          (it ? sprite(it) : '<span class="eq-slot-rot">' + NOME_SLOT[s] + "</span>") + "</div>";
-      }).join("");
-    }).join("") + "</div>";
+    var cap = capBase();
+    var boneco = '<div class="eq-boneco">' + Object.keys(POS_SLOT).map(function (s) {
+      var it = itemNoSlot(s), xy = POS_SLOT[s];
+      return '<div class="eq-slot' + (it ? " cheio" : "") + '" style="left:' + xy[0] + "px;top:" + xy[1] + 'px" title="' + esc(it ? it.n : NOME_SLOT[s]) + '">' +
+        (it ? sprite(it) : "") + "</div>";
+    }).join("") + '<b class="eq-num eq-soul"></b><b class="eq-num eq-cap">' + (cap != null ? cap : "") + "</b></div>";
     var meus = SLOTS.map(function (s) {
       var l = tenho.filter(function (n) { return POR_NOME[n] && POR_NOME[n].s === s[0]; });
       if (!l.length) return "";
