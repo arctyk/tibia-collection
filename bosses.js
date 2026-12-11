@@ -442,6 +442,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Soul Scourge",
+        "papel": "minion",
         "dica": "Summon que bate mais que o boss: um 2º knight segura, ou o time mata.",
         "hp": "6900",
         "elementos": {
@@ -997,6 +998,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Frozen Soul",
+        "papel": "evitar",
         "dica": "Imortal: não ataque. Faça-os mirar o knight (shooters encostados na parede).",
         "hp": "∞",
         "elementos": {
@@ -1028,6 +1030,7 @@ window.BOSSES = [
       },
       {
         "nome": "Channeling Earl Osam",
+        "papel": "boss",
         "dica": "Forma imune no centro da sala: não adianta bater.",
         "hp": "∞",
         "elementos": {
@@ -1059,6 +1062,7 @@ window.BOSSES = [
       },
       {
         "nome": "Magical Sphere",
+        "papel": "minion",
         "dica": "Matem pelo menos 3 das 4 antes de chegarem ao centro (cada uma cura 80k).",
         "hp": "9000",
         "elementos": {
@@ -1677,6 +1681,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Soulless Minion",
+        "papel": "minion",
         "dica": "Cura o boss e os Darks: um jogador leva para longe. Imune a terra e death.",
         "hp": "10000",
         "elementos": {
@@ -1773,6 +1778,7 @@ window.BOSSES = [
       },
       {
         "nome": "Dark Knight",
+        "papel": "boss",
         "dica": "Mate e use o pó (Good Remains) se você for knight.",
         "hp": "7900",
         "elementos": {
@@ -1871,6 +1877,7 @@ window.BOSSES = [
       },
       {
         "nome": "Dark Paladin",
+        "papel": "boss",
         "dica": "Mate e use o pó se você for paladin.",
         "hp": "6500",
         "elementos": {
@@ -1972,6 +1979,7 @@ window.BOSSES = [
       },
       {
         "nome": "Dark Sorcerer",
+        "papel": "boss",
         "dica": "Mate e use o pó se você for sorcerer.",
         "hp": "6500",
         "elementos": {
@@ -2073,6 +2081,7 @@ window.BOSSES = [
       },
       {
         "nome": "Dark Druid",
+        "papel": "boss",
         "dica": "Mate e use o pó se você for druid.",
         "hp": "6000",
         "elementos": {
@@ -2172,6 +2181,7 @@ window.BOSSES = [
       },
       {
         "nome": "Dark Merudri",
+        "papel": "boss",
         "dica": "Mate e use o pó se você for monk.",
         "hp": "6500",
         "elementos": {
@@ -2726,6 +2736,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Sir Nictros",
+        "papel": "boss",
         "dica": "O irmão: mantenha a vida dos dois parecida (senão o mais fraco cura ~18k). Cura com death.",
         "hp": "150000",
         "elementos": {
@@ -2823,6 +2834,7 @@ window.BOSSES = [
       },
       {
         "nome": "Squire Of Nictros",
+        "papel": "minion",
         "dica": "Summon do Nictros: matem sempre (risco de Lesser Hex).",
         "hp": "5500",
         "elementos": {
@@ -2924,6 +2936,7 @@ window.BOSSES = [
       },
       {
         "nome": "Retainer Of Baeloc",
+        "papel": "minion",
         "dica": "Summon do Baeloc: matem ou um 2º knight segura longe.",
         "hp": "5500",
         "elementos": {
@@ -3313,6 +3326,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Sir Baeloc",
+        "papel": "boss",
         "dica": "O irmão (é ele que dá loot): mantenha a vida dos dois parecida. Cura com terra e death.",
         "hp": "150000",
         "elementos": {
@@ -3410,6 +3424,7 @@ window.BOSSES = [
       },
       {
         "nome": "Squire Of Nictros",
+        "papel": "minion",
         "dica": "Summon do Nictros: matem sempre (risco de Lesser Hex).",
         "hp": "5500",
         "elementos": {
@@ -3511,6 +3526,7 @@ window.BOSSES = [
       },
       {
         "nome": "Retainer Of Baeloc",
+        "papel": "minion",
         "dica": "Summon do Baeloc: matem ou um 2º knight segura longe.",
         "hp": "5500",
         "elementos": {
@@ -4098,6 +4114,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Condensed Sin",
+        "papel": "minion",
         "dica": "Mate com área; reflete death: nada de SD ou death beam neles.",
         "hp": "3800",
         "elementos": {
@@ -4199,6 +4216,7 @@ window.BOSSES = [
       },
       {
         "nome": "Azaram's Soul",
+        "papel": "boss",
         "dica": "Forma imune: cure-a passando pelos Cleansed Soul Splinters (3 vezes).",
         "hp": "50000",
         "elementos": {
@@ -4230,6 +4248,7 @@ window.BOSSES = [
       },
       {
         "nome": "Tainted Soul Splinter",
+        "papel": "minion",
         "dica": "Mate (vira Cleansed Soul Splinter) para curar a alma. Death cura eles.",
         "hp": "3500",
         "elementos": {
@@ -4910,6 +4929,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Rewar The Bloody",
+        "papel": "boss",
         "dica": "Miniboss 1 (time todo): só toma dano sem Fetters vivos. Death provavelmente cura.",
         "elementosAjuste": {
           "morte": "-100%"
@@ -5012,6 +5032,7 @@ window.BOSSES = [
       },
       {
         "nome": "Fetter",
+        "papel": "minion",
         "dica": "Mate rápido e sempre: enquanto existir, Rewar é imune. GFB no centro da sala.",
         "hp": "5800",
         "elementos": {
@@ -5109,6 +5130,7 @@ window.BOSSES = [
       },
       {
         "nome": "Magnor Mournbringer",
+        "papel": "boss",
         "dica": "Miniboss 2: depois de morto vira 4 Shards. Terra e death provavelmente curam.",
         "elementosAjuste": {
           "terra": "-100%",
@@ -5211,6 +5233,7 @@ window.BOSSES = [
       },
       {
         "nome": "Shard of Magnor",
+        "papel": "boss",
         "dica": "4 com vida compartilhada; ao morrer explodem em life drain (Necklace of the Deep).",
         "elementosAjuste": {
           "terra": "-100%",
@@ -5313,6 +5336,7 @@ window.BOSSES = [
       },
       {
         "nome": "The Red Knight",
+        "papel": "boss",
         "dica": "Miniboss 3: imune a tudo. Só toma drowning quando um Vampiric Blood morre ao lado dele.",
         "hp": "200000",
         "elementos": {
@@ -5344,6 +5368,7 @@ window.BOSSES = [
       },
       {
         "nome": "Vampiric Blood",
+        "papel": "minion",
         "dica": "Mate ao lado do Red Knight: é assim que ele toma dano.",
         "hp": "3500",
         "elementos": {
@@ -5445,6 +5470,7 @@ window.BOSSES = [
       },
       {
         "nome": "Nargol The Impaler",
+        "papel": "boss",
         "dica": "Miniboss 4: fogo. Ao morrer vira Regenerating Mass. Death provavelmente cura.",
         "elementosAjuste": {
           "morte": "-100%"
@@ -5547,6 +5573,7 @@ window.BOSSES = [
       },
       {
         "nome": "Regenerating Mass",
+        "papel": "boss",
         "dica": "30 segundos para matar, senão o Nargol volta com vida cheia. Todo dano nela.",
         "hp": "110000",
         "elementos": {
@@ -5648,6 +5675,7 @@ window.BOSSES = [
       },
       {
         "nome": "Unleashed Hex",
+        "papel": "evitar",
         "dica": "Surge se alguém usar o vortex central para tirar o Hex: forte, evite.",
         "hp": null,
         "elementos": {
@@ -5749,6 +5777,7 @@ window.BOSSES = [
       },
       {
         "nome": "Risen Soldier",
+        "papel": "evitar",
         "dica": "Renascem sem parar: bloqueie, não perca tempo matando. Imune a death.",
         "hp": "7000",
         "elementos": {
@@ -6378,6 +6407,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Charged Anomaly",
+        "papel": "boss",
         "dica": "Imune a tudo: leve-a ao vortex vermelho (6.000 por passada).",
         "hp": "18000",
         "elementos": {
@@ -6409,6 +6439,7 @@ window.BOSSES = [
       },
       {
         "nome": "Spark of Destruction",
+        "papel": "minion",
         "dica": "Mate sempre que surgirem. Imune a energia.",
         "hp": "3900",
         "elementos": {
@@ -7036,6 +7067,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Spark of Destruction",
+        "papel": "minion",
         "dica": "4 a cada troca de forma: limpe sempre. Imune a energia.",
         "hp": "3900",
         "elementos": {
@@ -7683,6 +7715,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Charging Outburst",
+        "papel": "boss",
         "dica": "Só físico funciona (110%): Explosion Rune, Ethereal Spear, arma física. 12s para matar.",
         "hp": "12000",
         "elementos": {
@@ -7753,6 +7786,7 @@ window.BOSSES = [
       },
       {
         "nome": "Spark of Destruction",
+        "papel": "minion",
         "dica": "Mate sempre. Imune a energia.",
         "hp": "3900",
         "elementos": {
@@ -8361,6 +8395,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Damage Resonance",
+        "papel": "minion",
         "dica": "Quando surgir, TODOS param de bater no Rupture e matam ele com alvo único (é rápido).",
         "hp": "11000",
         "elementos": {
@@ -8462,6 +8497,7 @@ window.BOSSES = [
       },
       {
         "nome": "Spark of Destruction",
+        "papel": "minion",
         "dica": "Vêm junto com o Resonance: deixe para depois. Imune a energia.",
         "hp": "3900",
         "elementos": {
@@ -9048,6 +9084,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Foreshock",
+        "papel": "boss",
         "dica": "Forma 1: imune a death e terra; fraco a gelo e energia (120%).",
         "hp": "105000",
         "elementos": {
@@ -9144,6 +9181,7 @@ window.BOSSES = [
       },
       {
         "nome": "Aftershock",
+        "papel": "boss",
         "dica": "Forma 2: imune a físico, gelo e energia. Use death, terra ou fogo.",
         "hp": "105000?",
         "elementos": {
@@ -9216,6 +9254,7 @@ window.BOSSES = [
       },
       {
         "nome": "Spark of Destruction",
+        "papel": "minion",
         "dica": "Mate sempre. Imune a energia.",
         "hp": "3900",
         "elementos": {
@@ -9868,6 +9907,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "The Hunger",
+        "papel": "boss",
         "dica": "Last GT: fraco a fogo (110%). Morre junto com os outros dois.",
         "elementosAjuste": {
           "fisico": "90%",
@@ -9971,6 +10011,7 @@ window.BOSSES = [
       },
       {
         "nome": "The Destruction",
+        "papel": "boss",
         "dica": "Last GT: fraco a fogo e energia (110%).",
         "elementosAjuste": {
           "fisico": "90%",
@@ -10075,6 +10116,7 @@ window.BOSSES = [
       },
       {
         "nome": "The Rage",
+        "papel": "boss",
         "dica": "Last GT: resiste a fogo (85%).",
         "elementosAjuste": {
           "fisico": "90%",
@@ -10178,6 +10220,7 @@ window.BOSSES = [
       },
       {
         "nome": "Greed",
+        "papel": "evitar",
         "dica": "Imortal: leve-o ao vortex do centro depois que o boss mudar a cor dele.",
         "hp": "∞",
         "elementos": {
@@ -10225,6 +10268,7 @@ window.BOSSES = [
       },
       {
         "nome": "Disruption",
+        "papel": "minion",
         "dica": "Mate na hora, antes de virar Charged/Overcharged.",
         "hp": "12000",
         "elementos": {
@@ -10326,6 +10370,7 @@ window.BOSSES = [
       },
       {
         "nome": "Frenzy",
+        "papel": "minion",
         "dica": "Mate assim que nascer (bate forte em mages).",
         "elementosAjuste": {
           "fisico": "100%",
@@ -10436,6 +10481,7 @@ window.BOSSES = [
       },
       {
         "nome": "Spark of Destruction",
+        "papel": "minion",
         "dica": "Nascem quando o boss toma dano: use área. Imune a energia.",
         "hp": "3900",
         "elementos": {
@@ -10958,6 +11004,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Falcon Knight",
+        "papel": "minion",
         "dica": "Invocado a cada cura do boss: mate. Fraco a holy (110%).",
         "hp": "9000",
         "elementos": {
@@ -11056,6 +11103,7 @@ window.BOSSES = [
       },
       {
         "nome": "Falcon Paladin",
+        "papel": "minion",
         "dica": "Invocado a cada cura do boss: mate. Fraco a holy (110%).",
         "hp": "8500",
         "elementos": {
@@ -11731,6 +11779,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Usurper Commander",
+        "papel": "boss",
         "dica": "Mate os 3, um de cada vez, antes do Drume aparecer.",
         "hp": "8500",
         "elementos": {
@@ -13109,6 +13158,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Iks Yapunac",
+        "papel": "boss",
         "dica": "Vem com o boss: fraco a death (120%).",
         "hp": "3125",
         "elementos": {
@@ -13206,6 +13256,7 @@ window.BOSSES = [
       },
       {
         "nome": "Mitmah Seer",
+        "papel": "minion",
         "dica": "Vem com o boss: fraco a energia (120%).",
         "hp": "4620",
         "elementos": {
@@ -13303,6 +13354,7 @@ window.BOSSES = [
       },
       {
         "nome": "Mitmah Scout",
+        "papel": "minion",
         "dica": "Não é puxado pelo exeta: fraco a terra (115%).",
         "hp": "3940",
         "elementos": {
@@ -13946,6 +13998,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Plant Attendant",
+        "papel": "minion",
         "dica": "Não deixe pisar nos Focuses. Terra cura ela (e os ataques dela curam o boss).",
         "hp": "3900",
         "elementos": {
@@ -14046,6 +14099,7 @@ window.BOSSES = [
       },
       {
         "nome": "Plant Abomination",
+        "papel": "minion",
         "dica": "Forma forte do Attendant: mate que ela volta a ser Attendant.",
         "hp": "3900",
         "elementos": {
@@ -14695,6 +14749,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Whirling Blades",
+        "papel": "evitar",
         "dica": "Imortais (até 1.700 de dano): fique fora do alcance.",
         "hp": "∞",
         "elementos": {
@@ -15248,6 +15303,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Generator",
+        "papel": "evitar",
         "dica": "Explosões de energia curam o boss: deixe-o longe. Imune a energia.",
         "hp": "6500",
         "elementos": {
@@ -15882,6 +15938,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Unpleasant Dream",
+        "papel": "minion",
         "dica": "Imune a terra.",
         "elementosAjuste": {
           "terra": "0%",
@@ -15985,6 +16042,7 @@ window.BOSSES = [
       },
       {
         "nome": "Horrible Dream",
+        "papel": "minion",
         "dica": "Fraca resistência a terra (20%).",
         "elementosAjuste": {
           "terra": "20%",
@@ -16088,6 +16146,7 @@ window.BOSSES = [
       },
       {
         "nome": "Nightmarish Dream",
+        "papel": "minion",
         "dica": "Fraco a energia (120%).",
         "elementosAjuste": {
           "energia": "120%"
@@ -16190,6 +16249,7 @@ window.BOSSES = [
       },
       {
         "nome": "Mind-wrecking Dream",
+        "papel": "minion",
         "dica": "Último tipo de summon (não evolui).",
         "hp": "3800",
         "elementos": {
@@ -16874,6 +16934,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Nightmare Tendril",
+        "papel": "evitar",
         "dica": "Renasce logo: um 2º blocker mantém longe do boss.",
         "hp": "8000",
         "elementos": {
@@ -17514,6 +17575,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Blood Pool",
+        "papel": "evitar",
         "dica": "3 por fase: afaste do boss (a wave dele nelas cura ~4.000) e bloqueie com Demon Skeletons.",
         "hp": "9000",
         "elementos": {
@@ -17615,6 +17677,7 @@ window.BOSSES = [
       },
       {
         "nome": "Vampiric Essence",
+        "papel": "minion",
         "dica": "Fase 2: matem as 4 o mais rápido possível para o boss voltar.",
         "hp": "20000",
         "elementos": {
@@ -17716,6 +17779,7 @@ window.BOSSES = [
       },
       {
         "nome": "Vampire Bat",
+        "papel": "evitar",
         "dica": "Imortais e refletem dano: não ataque. Não veem invisibilidade.",
         "hp": null,
         "elementos": {
@@ -18289,6 +18353,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Doctor Marrow",
+        "papel": "boss",
         "dica": "Etapa 1: críticos de até 10.000; com ~60% de vida ele foge e solta o Monster.",
         "hp": null,
         "elementos": {
@@ -18390,6 +18455,7 @@ window.BOSSES = [
       },
       {
         "nome": "Antenna (Criatura)",
+        "papel": "minion",
         "dica": "Mate as 4 primeiro: curam o Marrow.",
         "hpAjuste": "10000",
         "hp": "10000",
@@ -18492,6 +18558,7 @@ window.BOSSES = [
       },
       {
         "nome": "Alchemistical Container",
+        "papel": "minion",
         "dica": "Destrua para criar a poça que baixa o contador do Monster.",
         "hp": "1000",
         "elementos": {
@@ -19087,6 +19154,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Magma Crystal",
+        "papel": "minion",
         "dica": "Etapa 1: imune a fogo. Só dá para chegar nele com pontos de escudo.",
         "elementosAjuste": {
           "fogo": "0%",
@@ -19191,6 +19259,7 @@ window.BOSSES = [
       },
       {
         "nome": "The End of Days",
+        "papel": "minion",
         "dica": "Etapas 1 e 2: fogo CURA. Na etapa 2 são 6: junte e use área.",
         "elementosAjuste": {
           "fogo": "-100%",
@@ -19295,6 +19364,7 @@ window.BOSSES = [
       },
       {
         "nome": "Unchained Fire",
+        "papel": "minion",
         "dica": "Etapa 3: 4 sempre; não deixe virados para o boss (as waves curam ele).",
         "hp": null,
         "elementos": {
@@ -19820,6 +19890,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Greed Worm",
+        "papel": "minion",
         "dica": "Junte e mate perto do boss até surgir a Hunger Worm. Explodem com 750 de terra ao morrer.",
         "hp": null,
         "elementos": {
@@ -19921,6 +19992,7 @@ window.BOSSES = [
       },
       {
         "nome": "Hunger Worm",
+        "papel": "minion",
         "dica": "Mate: abre um buraco por ~10s para o andar de baixo.",
         "hp": null,
         "elementos": {
@@ -20022,6 +20094,7 @@ window.BOSSES = [
       },
       {
         "nome": "A Weak Spot",
+        "papel": "boss",
         "dica": "Embaixo: todo o dano aqui vai para o boss. Fique 10-15s e suba.",
         "hp": "435000",
         "elementos": {
@@ -20678,6 +20751,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Urmahlullu the Immaculate",
+        "papel": "boss",
         "dica": "Forma 1 (~130k): imune a fogo; energia 60%.",
         "elementosAjuste": {
           "fogo": "0%",
@@ -20781,6 +20855,7 @@ window.BOSSES = [
       },
       {
         "nome": "Wildness of Urmahlullu",
+        "papel": "boss",
         "dica": "Forma 2 (~70k): imune a fogo.",
         "elementosAjuste": {
           "fogo": "0%"
@@ -20885,6 +20960,7 @@ window.BOSSES = [
       },
       {
         "nome": "Urmahlullu the Tamed",
+        "papel": "boss",
         "dica": "Forma 3 (~100k): imune a fogo; energia 60%. Trape antes de matar.",
         "elementosAjuste": {
           "fogo": "0%",
@@ -20989,6 +21065,7 @@ window.BOSSES = [
       },
       {
         "nome": "Wisdom of Urmahlullu",
+        "papel": "boss",
         "dica": "Forma 4 (~50k): ataca de longe e foge; imune a fogo e death.",
         "elementosAjuste": {
           "fogo": "0%",
@@ -21092,6 +21169,7 @@ window.BOSSES = [
       },
       {
         "nome": "Urmahlullu the Weakened",
+        "papel": "boss",
         "dica": "Forma 5 (~150k): imune a fogo; energia 90%.",
         "elementosAjuste": {
           "fogo": "0%",
@@ -21610,6 +21688,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Cheeky Sugar Cube",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Em 3/4, 1/2 e 1/4 da vida nascem 5 summons e você fica Powerless (só auto-ataque). Mate os 5 em 15 s ou o efeito dura 1 min e ele cura. ~47 Fire Bombs enchendo a sala matam todos.",
         "hp": "28",
@@ -22156,6 +22235,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Crusader Guardian",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Aparece na luta contra o Sir Leonard.",
         "hp": "3400",
@@ -22991,6 +23071,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Stone Devourer",
+        "papel": "boss",
         "peso": 0,
         "dica": "Ele é um Stone Devourer gigante; trape num canto e use SD.",
         "hp": "4200",
@@ -24314,6 +24395,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "The Hungry Baron from Below",
+        "papel": "boss",
         "peso": 0,
         "dica": "A cada 15 s ele fica faminto e imune; uma Organic Matter aparece.",
         "hp": "∞",
@@ -24345,6 +24427,7 @@ window.BOSSES = [
       },
       {
         "nome": "Organic Matter",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "10 s para matar, senão ele a come e recupera metade da vida.",
         "hp": "33500",
@@ -24444,6 +24527,7 @@ window.BOSSES = [
       },
       {
         "nome": "Aggressive Matter",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "4 nascem após a Organic Matter morrer: dano alto, mate rápido.",
         "hp": "3000",
@@ -25125,6 +25209,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Snail Slime",
+        "papel": "minion",
         "peso": 0,
         "dica": "Invocada quando ele toma dano; ao morrer explode 1.730 de fogo (que cura o boss). Cerque-o a 3 sqm para não invocar.",
         "hp": "5000",
@@ -25787,6 +25872,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "The Fire Empowered Duke",
+        "papel": "boss",
         "peso": 0,
         "dica": "A cada 20 s fica imune e bate muito mais forte se atacado: parem de bater nele.",
         "hp": "∞",
@@ -25818,6 +25904,7 @@ window.BOSSES = [
       },
       {
         "nome": "Fiery Heart",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "5 corações aparecem: mate rápido, senão viram Fiery Bloods.",
         "hp": null,
@@ -25919,6 +26006,7 @@ window.BOSSES = [
       },
       {
         "nome": "Fiery Blood",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Andam pela sala atacando os atiradores.",
         "hp": "25000",
@@ -26811,6 +26899,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Fleeting Thought",
+        "papel": "evitar",
         "peso": 0,
         "dica": "Quando surge um Mental Nexus, o boss fica invulnerável: leve um ou os dois Fleeting Thoughts para perto do Nexus para destruí-lo, sem ser atingido pela magia do Nexus (ela o cura). Repita 2 vezes.",
         "hp": "5500",
@@ -32105,6 +32194,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Shadow Tentacle",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Começo da luta: mate os tentáculos. Depois disso ela passa a invocar Shadow Fiends.",
         "hp": "120000",
@@ -32201,6 +32291,7 @@ window.BOSSES = [
       },
       {
         "nome": "Shadow Fiend",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Batem pouco mas paralisam: GFB e waves enquanto foca na Lady.",
         "hp": "3200",
@@ -32836,6 +32927,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Lloyd",
+        "papel": "boss",
         "peso": 1,
         "dica": "Mate-o 5 vezes: a cada 'morte' ele cura tudo e vai para o centro dos prismas. Corrente de energia em quem está perto de outro jogador: fiquem separados.",
         "hp": "65000",
@@ -32933,6 +33025,7 @@ window.BOSSES = [
       },
       {
         "nome": "Cosmic Energy Prism A",
+        "papel": "minion",
         "paginaEN": "Cosmic Energy Prism",
         "peso": 0.5,
         "dica": "4 prismas parados (A a D). Depois de cada 'morte' do Lloyd, destrua um prisma. Limite de 10 minutos.",
@@ -33572,6 +33665,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Mounted Thorn Knight",
+        "papel": "boss",
         "peso": 1,
         "dica": "Fase 1: o Thorn Knight montado, invocando Thorn Minions. Fogo funciona; death CURA 10x o dano (nada de SD).",
         "hp": "90000",
@@ -33669,6 +33763,7 @@ window.BOSSES = [
       },
       {
         "nome": "Thorn Steed",
+        "papel": "boss",
         "peso": 0.5,
         "dica": "Fase 2: a montaria. Mate o Thorn Steed primeiro.",
         "hp": "90000",
@@ -33767,6 +33862,7 @@ window.BOSSES = [
       },
       {
         "nome": "The Shielded Thorn Knight",
+        "papel": "boss",
         "peso": 1,
         "dica": "Fase 2: o cavaleiro com escudo, junto do Thorn Steed. Death cura 10x.",
         "hp": "∞",
@@ -33798,6 +33894,7 @@ window.BOSSES = [
       },
       {
         "nome": "The Enraged Thorn Knight",
+        "papel": "boss",
         "peso": 1,
         "dica": "Fase 3: forma final. Use fogo; death cura 10x o dano.",
         "hp": "90000",
@@ -33895,6 +33992,7 @@ window.BOSSES = [
       },
       {
         "nome": "Possessed Tree",
+        "papel": "minion",
         "peso": 0,
         "dica": "8 árvores na sala. Mortas viram Unbound Blightwalker/Defiler/Demon Outcast/Demon; matar uma a uma faz o Thorn Knight tomar mais dano (ou fique ao sul e evite-as).",
         "hp": "2500",
@@ -33996,6 +34094,7 @@ window.BOSSES = [
       },
       {
         "nome": "Thorn Minion",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Invocados na fase 1 (até 4).",
         "hp": "3600",
@@ -34661,6 +34760,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Dragonking Zyrtarch",
+        "papel": "evitar",
         "peso": 0,
         "dica": "Forma imortal na sala de cima. O knight segura no centro, longe dos Soulcatchers (eles o curam).",
         "hp": "∞",
@@ -34692,6 +34792,7 @@ window.BOSSES = [
       },
       {
         "nome": "Soulcatcher",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "4 objetos parados. Use dano contínuo (Soulfire Rune ~50x, Inflict Wound, Curse, Electrify, Envenom, Ignite) para gerar Corrupted Souls.",
         "hp": "∞",
@@ -34791,6 +34892,7 @@ window.BOSSES = [
       },
       {
         "nome": "Corrupted Soul",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Mate as 3 no mesmo sqm para criar o vortex (verde, roxo, vermelho). No vermelho o time desce e o knight leva o boss por ele.",
         "hp": "1100",
@@ -34889,6 +34991,7 @@ window.BOSSES = [
       },
       {
         "nome": "Soul of Dragonking Zyrtarch",
+        "papel": "boss",
         "peso": 1,
         "dica": "Forma mortal na sala de baixo: 30 s para bater (SD), depois todos voltam para cima. Limite de 17 minutos.",
         "hp": "60000+?",
@@ -34988,6 +35091,7 @@ window.BOSSES = [
       },
       {
         "nome": "Dragon Wrath",
+        "papel": "minion",
         "peso": 0,
         "dica": "2 na sala de baixo. Fire/Energy Bombs longe do centro criam uma área segura para os atiradores.",
         "hp": "7800",
@@ -35634,6 +35738,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Solid Frozen Horror",
+        "papel": "evitar",
         "peso": 0,
         "dica": "Forma imortal. O blocker segura ela longe do ovo (a área dela cancela Magic Wall e solta Ice Wave).",
         "hp": null,
@@ -35735,6 +35840,7 @@ window.BOSSES = [
       },
       {
         "nome": "Dragon Egg",
+        "papel": "evitar",
         "peso": 0,
         "dica": "Cure o ovo com FOGO (GFB, Flame Strike) até a vida cheia; gelo tira vida dele. Cheio, o boss vira Melting por 20 s.",
         "hp": null,
@@ -35835,6 +35941,7 @@ window.BOSSES = [
       },
       {
         "nome": "Icicle (Creature)",
+        "papel": "evitar",
         "peso": 0,
         "dica": "2 torres ao lado do ovo que batem gelo nele: Magic Wall na frente de cada uma.",
         "hp": null,
@@ -35936,6 +36043,7 @@ window.BOSSES = [
       },
       {
         "nome": "Frozen Minion",
+        "papel": "evitar",
         "peso": 0.5,
         "dica": "O gelo deles cura o boss e machuca o ovo: um paladin segura/leva os minions. Renascem logo.",
         "hp": "3725",
@@ -36036,6 +36144,7 @@ window.BOSSES = [
       },
       {
         "nome": "Melting Frozen Horror",
+        "papel": "boss",
         "peso": 1,
         "dica": "Forma vulnerável por 20 s: SD nela. Depois volta a Solid e é preciso aquecer o ovo de novo.",
         "hp": "70000",
@@ -36677,6 +36786,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "The Time Guardian",
+        "papel": "boss",
         "peso": 1,
         "dica": "Forma normal: forte contra todos os elementos. Dano FÍSICO (mages: Explosion Rune).",
         "hp": "290000",
@@ -36768,6 +36878,7 @@ window.BOSSES = [
       },
       {
         "nome": "The Freezing Time Guardian",
+        "papel": "boss",
         "peso": 1,
         "dica": "Fraca a FOGO e curada por gelo. Com dano suficiente invoca Lost Time (use o corpo dela num Time Waster). Não bate gelo nesta forma.",
         "hp": "290000",
@@ -36867,6 +36978,7 @@ window.BOSSES = [
       },
       {
         "nome": "The Blazing Time Guardian",
+        "papel": "boss",
         "peso": 1,
         "dica": "Fraca a GELO e curada por fogo. Conforme o dano, invoca Time Wasters (imortais e fortes): pule esta forma se acumularem.",
         "hp": "290000",
@@ -36966,6 +37078,7 @@ window.BOSSES = [
       },
       {
         "nome": "Lost Time",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Mate e use o corpo num Time Waster vivo para se livrar dele.",
         "hp": "4000",
@@ -37067,6 +37180,7 @@ window.BOSSES = [
       },
       {
         "nome": "Time Waster",
+        "papel": "evitar",
         "peso": 0,
         "dica": "Imortal; só some com o corpo de um Lost Time.",
         "hp": "∞",
@@ -37724,6 +37838,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Bound Astral Power",
+        "papel": "boss",
         "peso": 0.5,
         "dica": "4 salas: deixe cada Power em vida vermelha com 1 jogador, vá para a próxima e só mate a anterior quando a seguinte chegar a ~40%. A última morre direto.",
         "hp": "70000",
@@ -37821,6 +37936,7 @@ window.BOSSES = [
       },
       {
         "nome": "The Astral Source",
+        "papel": "boss",
         "peso": 0.5,
         "dica": "Depois dos Powers, bata na Source (cuidado com a Drown Wave física). Em vida preta vira Distorted e tira o escudo do Glyph.",
         "hp": "95000",
@@ -37918,6 +38034,7 @@ window.BOSSES = [
       },
       {
         "nome": "The Distorted Astral Source",
+        "papel": "boss",
         "peso": 0.5,
         "dica": "Continue batendo nela junto do Glyph para ela não curar.",
         "hp": null,
@@ -38018,6 +38135,7 @@ window.BOSSES = [
       },
       {
         "nome": "A Shielded Astral Glyph",
+        "papel": "evitar",
         "peso": 0,
         "dica": "Imune enquanto a Source tem poder.",
         "hp": "--",
@@ -38049,6 +38167,7 @@ window.BOSSES = [
       },
       {
         "nome": "An Astral Glyph",
+        "papel": "boss",
         "peso": 0.5,
         "dica": "Sem escudo: mate-o (normalmente no 2º ciclo dos Powers) para o Last Lore Keeper aparecer.",
         "hp": "300000",
@@ -38149,6 +38268,7 @@ window.BOSSES = [
       },
       {
         "nome": "Animated Sword",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Muitas espadas na fase final: os mais fracos perto das paredes; mages limpam com UE.",
         "hp": "7500",
@@ -38247,6 +38367,7 @@ window.BOSSES = [
       },
       {
         "nome": "The Last Lore Keeper",
+        "papel": "boss",
         "peso": 1,
         "dica": "Fase final: trape (ex.: no Imbuing Shrine) e bata. Cuidado com a Energy Wave.",
         "hp": "500000",
@@ -39800,6 +39921,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Angry King Chuck",
+        "papel": "boss",
         "peso": 1,
         "dica": "Se mexer no caldeirão dele, ele fica furioso.",
         "hp": null,
@@ -40397,6 +40519,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Feroxa",
+        "papel": "boss",
         "peso": 1,
         "dica": "Forma humana: ataques normais até ~metade da vida.",
         "hp": null,
@@ -40498,6 +40621,7 @@ window.BOSSES = [
       },
       {
         "nome": "Feroxa (Werewolf)",
+        "papel": "evitar",
         "peso": 0,
         "dica": "Lobisomem imune a quase tudo: só Silvered Traps (1.000 por armadilha) e life drain. Leve armadilhas suficientes.",
         "hp": null,
@@ -40529,6 +40653,7 @@ window.BOSSES = [
       },
       {
         "nome": "Feroxa (Killable Werewolf)",
+        "papel": "boss",
         "peso": 1,
         "dica": "Na metade da vida vira a forma que pode morrer.",
         "hp": "150000",
@@ -40625,6 +40750,7 @@ window.BOSSES = [
       },
       {
         "nome": "Feroxa (Gloom Wolf)",
+        "papel": "boss",
         "peso": 1,
         "dica": "Ao zerar, vira Gloom Wolf ou a forma humana fraca: termine com dano bruto.",
         "hp": "25000?",
@@ -45769,6 +45895,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Drowned Deck Hand",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Começam 3: mate-os primeiro — dano no Mariner com eles vivos CURA 5.000. Ele volta ao navio e chama mais a cada ciclo.",
         "hp": "2000",
@@ -45868,6 +45995,7 @@ window.BOSSES = [
       },
       {
         "nome": "Blight Spitter",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Parados, surgem a partir do 2º ciclo e atiram de longe: posicione-se bem.",
         "hp": "2800",
@@ -46832,6 +46960,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Tentacle",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Quando a cabeça não está à vista, cuide dos tentáculos.",
         "hp": "2500",
@@ -52714,6 +52843,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Red Soul Stealer",
+        "papel": "evitar",
         "paginaEN": "Red Soul Stealer",
         "peso": 0,
         "dica": "Fantasmas vermelhos, verdes e azuis: leve cada um ao vortex da mesma cor para enfraquecer o boss. Cor errada cura o boss ou fere você.",
@@ -54565,6 +54695,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Ghulosh' Deathgaze",
+        "papel": "boss",
         "peso": 1,
         "dica": "Depois de apanhar um tempo, Ghulosh vira esta forma.",
         "hp": null,
@@ -56342,6 +56473,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Mutated Bat",
+        "papel": "evitar",
         "peso": 0,
         "dica": "Encha um lado da caverna com Fire Bombs e leve o boss para lá: os summons ficam longe se você não atacá-los.",
         "hp": "900",
@@ -56904,6 +57036,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Pirat Artillerist",
+        "papel": "evitar",
         "peso": 0,
         "dica": "Batem life drain: use proteção de life drain.",
         "hp": null,
@@ -56935,6 +57068,7 @@ window.BOSSES = [
       },
       {
         "nome": "Elite Pirat",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Nascem durante a luta: use área para matá-los.",
         "hp": null,
@@ -59279,6 +59413,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Lizard Chosen",
+        "papel": "minion",
         "peso": 0,
         "dica": "Vêm junto; você é levado ao Zalamon 1-2 min depois do boss nascer.",
         "hp": "3050",
@@ -69126,6 +69261,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Lesser Death Minion",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Mate antes que fiquem fortes (viram Greater Death Minion).",
         "hp": "550",
@@ -69568,6 +69704,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Tentacle of the Deep Terror",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Mate os 4 tentáculos para o Deep Terror aparecer.",
         "hp": "25000",
@@ -77025,6 +77162,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Dreadbeast",
+        "papel": "evitar",
         "peso": 0,
         "dica": "Convença os Dreadbeasts das torres: são o dano de verdade contra ele.",
         "hp": "795",
@@ -83210,6 +83348,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Mindmasher (Weak)",
+        "papel": "minion",
         "peso": 0,
         "dica": "Cópias fracas a dano físico.",
         "hp": null,
@@ -90549,6 +90688,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Greater Canopic Jar",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "4 no início, parados: atiradores destroem logo. Se ele se afastar, invoca jarros novos perto.",
         "hp": "7000",
@@ -94903,6 +95043,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Bonelords's Phylactery",
+        "papel": "boss",
         "peso": 1,
         "dica": "O loot vem de matar o Phylactery.",
         "hp": null,
@@ -95416,6 +95557,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Pillar of Dark Energy",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Invocados durante a luta.",
         "hp": "37500",
@@ -99901,6 +100043,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Maior Domus (Final)",
+        "papel": "boss",
         "peso": 1,
         "dica": "Forma final, na 2ª fase da batalha.",
         "hp": null,
@@ -100802,6 +100945,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Rage of Mazoran",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Nascem quando o chão vira lava: área de gelo.",
         "hp": "4500",
@@ -101347,6 +101491,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Megasylvan Sapling (Creature)",
+        "papel": "evitar",
         "peso": 0,
         "dica": "4 mudas nos cantos: CURE-as (UH ou Mass Healing) para ganhar a Violet Tulip.",
         "hp": "10000",
@@ -101792,6 +101937,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Mimar Haffar (Final)",
+        "papel": "boss",
         "peso": 1,
         "dica": "Forma final, na 2ª fase da batalha.",
         "hp": null,
@@ -103154,6 +103300,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Disgusting Ooze",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Paralisam forte e renascem pela sala: GFB perto do blocker.",
         "hp": null,
@@ -103733,6 +103880,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Bone Capsule",
+        "papel": "boss",
         "peso": 0.5,
         "dica": "Depois de certo dano ele vira cápsula e regenera 20-50 mil: destrua rápido.",
         "hp": "70000",
@@ -103829,6 +103977,7 @@ window.BOSSES = [
       },
       {
         "nome": "Death Dragon",
+        "papel": "minion",
         "peso": 0,
         "dica": "Mortos antes da fase da cápsula renascem na hora.",
         "hp": "8350",
@@ -104405,6 +104554,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Eruption of Destruction",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Mate primeiro, senão Razzagorn fica mais forte.",
         "hp": "8500",
@@ -106405,6 +106555,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Sphere of Wrath",
+        "papel": "evitar",
         "peso": 0,
         "dica": "Corra pela sala para fugir dela.",
         "hp": null,
@@ -107885,6 +108036,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Sand Brood",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Não deixe ele pisar nos corpos (cura).",
         "hp": "2100",
@@ -109035,6 +109187,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Freed Soul",
+        "papel": "evitar",
         "peso": 0,
         "dica": "Deixe perto do boss: a área delas fere ele.",
         "hp": null,
@@ -109703,6 +109856,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Soul Reaper",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Invocados pelo boss.",
         "hp": "11000",
@@ -110313,6 +110467,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "The Armored Voidborn",
+        "papel": "boss",
         "peso": 1,
         "dica": "Forma blindada: depois de morta, nasce o Unarmored (fraco a tudo).",
         "hp": "225000",
@@ -110844,6 +110999,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Pillar of Dark Energy",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Invocados durante a luta.",
         "hp": "37500",
@@ -112422,6 +112578,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Pillar of Dark Energy",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Invocados durante a luta.",
         "hp": "37500",
@@ -119858,6 +120015,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Goshnar's Megalomania (Vulnerable)",
+        "papel": "boss",
         "peso": 1,
         "dica": "Forma vulnerável: é a hora de concentrar o dano.",
         "hp": null,
@@ -123565,6 +123723,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Izcandar Champion of Summer",
+        "papel": "boss",
         "dica": "Forma do lado do verão: imune a fogo. Pode dar Summerblade.",
         "hp": "320000",
         "elementos": {
@@ -123665,6 +123824,7 @@ window.BOSSES = [
       },
       {
         "nome": "Izcandar Champion of Winter",
+        "papel": "boss",
         "dica": "Forma do lado do inverno: imune a gelo. Pode dar Winterblade.",
         "hp": "320000",
         "elementos": {
@@ -123765,6 +123925,7 @@ window.BOSSES = [
       },
       {
         "nome": "The Heat Of Summer",
+        "papel": "minion",
         "dica": "Summon de fogo: fogo CURA. Use área de outro elemento.",
         "hp": "3000",
         "elementos": {
@@ -123865,6 +124026,7 @@ window.BOSSES = [
       },
       {
         "nome": "The Cold Of Winter",
+        "papel": "minion",
         "dica": "Summon de gelo: gelo CURA. Use área de outro elemento.",
         "hp": "3000",
         "elementos": {
@@ -124561,6 +124723,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Izcandar Champion of Summer",
+        "papel": "boss",
         "dica": "Forma do lado do verão: imune a fogo. Pode dar Summerblade.",
         "hp": "320000",
         "elementos": {
@@ -124661,6 +124824,7 @@ window.BOSSES = [
       },
       {
         "nome": "Izcandar Champion of Winter",
+        "papel": "boss",
         "dica": "Forma do lado do inverno: imune a gelo. Pode dar Winterblade.",
         "hp": "320000",
         "elementos": {
@@ -124761,6 +124925,7 @@ window.BOSSES = [
       },
       {
         "nome": "The Heat Of Summer",
+        "papel": "minion",
         "dica": "Summon de fogo: fogo CURA. Use área de outro elemento.",
         "hp": "3000",
         "elementos": {
@@ -124861,6 +125026,7 @@ window.BOSSES = [
       },
       {
         "nome": "The Cold Of Winter",
+        "papel": "minion",
         "dica": "Summon de gelo: gelo CURA. Use área de outro elemento.",
         "hp": "3000",
         "elementos": {
@@ -127542,6 +127708,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Enraged Morshabaal",
+        "papel": "boss",
         "peso": 0,
         "dica": "2ª forma (atacado no contador vermelho): toma menos dano e reflete mais.",
         "hp": "1000000",
@@ -127643,6 +127810,7 @@ window.BOSSES = [
       },
       {
         "nome": "Furious Morshabaal",
+        "papel": "boss",
         "peso": 0,
         "dica": "3ª forma: quase não toma dano e reflete muito — evite chegar nela.",
         "hp": "1000000",
@@ -128521,6 +128689,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Flame of Omrafir",
+        "papel": "evitar",
         "peso": 0,
         "dica": "Na estratégia curta, NÃO mate as chamas; ataque só o Omrafir com alvo único.",
         "hp": "800",
@@ -129758,6 +129927,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Phosphorus (Final)",
+        "papel": "boss",
         "peso": 1,
         "dica": "Forma final, na 3ª fase: é a que dá loot.",
         "hp": null,
@@ -130573,6 +130743,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Rotrender Hexed Horror",
+        "papel": "boss",
         "peso": 0,
         "dica": "Forma inicial, imune a tudo: use os Rifts/Storm para carregar os contadores e deixá-lo vulnerável.",
         "hp": null,
@@ -130674,6 +130845,7 @@ window.BOSSES = [
       },
       {
         "nome": "Rotrender Scourge of Azzilon",
+        "papel": "boss",
         "peso": 1,
         "dica": "Forma com magias novas, mais resistência e mais dano.",
         "hp": null,
@@ -131434,6 +131606,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Weakened Shlorg",
+        "papel": "boss",
         "peso": 1,
         "dica": "Use Smoking Coal nas bacias para ele virar esta forma, que pode morrer.",
         "hp": "10000",
@@ -132908,6 +133081,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Abominable Spawn",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Começo da raid: aparecem em 4 de 10 locais com vida compartilhada; precisa de jogadores em todos.",
         "hp": null,
@@ -133005,6 +133179,7 @@ window.BOSSES = [
       },
       {
         "nome": "Abomination Cultist",
+        "papel": "evitar",
         "peso": 0.5,
         "dica": "Mantenha longe: o boss os devora e recupera vida.",
         "hp": null,
@@ -133106,6 +133281,7 @@ window.BOSSES = [
       },
       {
         "nome": "Abominable Servant",
+        "papel": "evitar",
         "peso": 0.5,
         "dica": "Perto do boss aumentam o dano dele: leve para o lado oposto.",
         "hp": "8900",
@@ -137344,6 +137520,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Egg (Creature)",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Destrua os ovos antes que chocam.",
         "hp": "800",
@@ -137442,6 +137619,7 @@ window.BOSSES = [
       },
       {
         "nome": "Spawn of The Welter",
+        "papel": "evitar",
         "peso": 0,
         "dica": "Curam muito tudo em volta (inclusive o boss): afaste com challenge.",
         "hp": "1850",
@@ -141321,6 +141499,7 @@ window.BOSSES = [
     "fases": [
       {
         "nome": "Frost Servant",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Nascem no altar a luta toda.",
         "hp": "385",
@@ -141417,6 +141596,7 @@ window.BOSSES = [
       },
       {
         "nome": "Frost Spider",
+        "papel": "minion",
         "peso": 0.5,
         "dica": "Nascem na linha central e atrapalham quem leva o Thawing Ice Pick.",
         "hp": "1250",

@@ -853,7 +853,7 @@
   }
 
   // a página Rotações usa a mesma célula de dano por vocação
-  window.TCCelulas = { dano: celulaDano };
+  window.TCCelulas = { dano: celulaDano, elemento: icoElemento };
   if (!secoesEl) return;
 
   // ---------- eventos ----------

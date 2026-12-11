@@ -159,6 +159,34 @@
   }
 
   // ---------- minhas rotações ----------
+  // alvos e fases da luta (campo "fases" do bosses.js) com o elemento que cada um mais toma
+  var ELS = ["fisico", "terra", "fogo", "morte", "energia", "sagrado", "gelo"];
+  // papel (bosses.js, fases[].papel): boss = miniboss/forma do boss; minion = matar durante a luta; evitar = não atacar
+  var PAPEIS = [["boss", "Bosses e fases"], ["minion", "Minions"], ["evitar", "Não atacar"]];
+  function alvos(b) {
+    var grupos = PAPEIS.map(function (p) {
+      var itens = (b.fases || []).filter(function (f) { return (f.papel || "minion") === p[0]; })
+        .map(function (f) { return p[0] === "evitar" ? '<li><span class="rot-alvo-nome">' + esc(f.nome) + "</span></li>" : alvo(f); }).join("");
+      return itens ? '<div class="rot-alvos-grupo rot-papel-' + p[0] + '"><span class="rot-alvos-rot">' + p[1] + ":</span>" +
+        '<ul class="rot-alvos">' + itens + "</ul></div>" : "";
+    }).join("");
+    return grupos ? '<div class="rot-alvos-caixa" title="Elemento que cada alvo mais toma">' + grupos + "</div>" : "";
+  }
+  function alvo(f) {
+    var v = ELS.map(function (e) { return [e, parseInt(f.elementos && f.elementos[e], 10)]; })
+      .filter(function (x) { return !isNaN(x[1]); });
+    var nome = '<span class="rot-alvo-nome">' + esc(f.nome) + "</span>";
+    if (!v.length) return "<li>" + nome + "</li>";  // a wiki não tem as resistências
+    var max = Math.max.apply(null, v.map(function (x) { return x[1]; })), quais;
+    function icones(l) { return l.map(function (x) { return CEL.elemento ? CEL.elemento(x[0]) : esc(x[0]); }).join(""); }
+    var fracos = v.filter(function (x) { return x[1] === max; }), ruins = v.filter(function (x) { return x[1] < max; });
+    if (max <= 0) quais = '<span class="rot-alvo-txt">imune</span>';
+    else if (!ruins.length) quais = '<span class="rot-alvo-txt">qualquer</span>';
+    // sem fraqueza de verdade (o máximo é 100%): mostra só o que evitar, em vez de 5-6 ícones empatados
+    else if (max === 100 && fracos.length > ruins.length) quais = '<span class="rot-alvo-txt">qualquer, menos</span>' + icones(ruins);
+    else quais = icones(fracos) + (max !== 100 ? '<span class="rot-alvo-txt">' + max + "%</span>" : "");
+    return "<li>" + nome + quais + "</li>";
+  }
   function linhaBoss(nome, i) {
     var b = POR_NOME[nome], ex = EXTRA[nome] || {}, k = chaveBt(b), temKills = b.tipo && BT.KILLS[b.tipo];
     return '<li class="rot-item" data-nome="' + esc(nome) + '">' +
@@ -169,7 +197,7 @@
         (b.tipo ? '<small class="rot-tipo">' + TIPOS[b.tipo] + "</small>" : "") +
         (b.local ? '<small class="rot-local">' + esc(b.local) + "</small>" : "") + "</span>" +
       '<span class="rot-dano">' + (CEL.dano ? CEL.dano(b) : "") + "</span>" +
-      '<span class="rot-mec">' + (ex.resumo ? esc(ex.resumo) : '<span class="sem-dano">—</span>') + "</span>" +
+      '<span class="rot-mec">' + (ex.resumo ? esc(ex.resumo) : '<span class="sem-dano">—</span>') + alvos(b) + "</span>" +
       '<span class="rot-kills">' + (temKills
         ? '<span class="bk-ed"><input type="number" class="bk-in" min="0" step="1" inputmode="numeric" value="' + (BT.kills(k) || "") +
             '" placeholder="0" data-k="' + esc(k) + '" data-t="' + b.tipo + '" aria-label="Kills de ' + esc(nome) + '">' +
