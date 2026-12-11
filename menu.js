@@ -1,5 +1,5 @@
 /* Menu lateral (estilo tibia.com) compartilhado pelas páginas do painel.
-   Cada página diz quem ela é em <body data-pagina="news|bosses|outfits|bestiario|talisma|personagem|montarias|charms|expansoes|mapa|calculadoras">.
+   Cada página diz quem ela é em <body data-pagina="news|bosses|outfits|bestiario|talisma|personagem|montarias|charms|expansoes|equipamentos|mapa|calculadoras">.
    Uma seção pode reunir várias páginas (paginas: [...]); no submenu, o 3º campo é o ícone de destaque e o 4º, "secao",
    dá um destaque mais forte (Outfits e Mounts dentro de My Character). */
 (function () {
@@ -21,12 +21,13 @@
     {
       // ícone: novo-tema/Chapéu de Mago Carmesim com Esmeraldas.png -> gerar_tema.py -> icone-personagem.png
       id: "personagem", rotulo: "My Character", pagina: "personagem.html", icone: ICONE_PERSONAGEM,
-      paginas: ["outfits", "montarias", "expansoes"],
+      paginas: ["outfits", "montarias", "expansoes", "equipamentos"],
       sub: [
         ["Stats", "personagem.html"],
         // "secao": destaque mais forte que o de Rotações, com o ícone da coleção
         ["Outfits", "outfits.html", "tema/collection/icone-outfits.png", "secao"],
         ["Mounts", "montarias.html", "tema/collection/icone-montarias.png", "secao"],
+        ["Equipamentos", "equipamentos.html"],
         ["Expansões", "expansoes.html"]
       ]
     },

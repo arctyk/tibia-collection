@@ -1302,6 +1302,19 @@ img.news-ico { width: 32px; height: 32px; }
 .rot-dano { flex: 0 0 150px; }
 .rot-dano .dano-voc { margin: 0; }
 .rot-mec { flex: 1; min-width: 0; font-size: 8pt; line-height: 1.35; color: #3a1a00; overflow-wrap: anywhere; }
+.rot-alvos-caixa { margin-top: 3px; }
+.rot-alvos-grupo { display: flex; align-items: baseline; gap: 6px; margin-top: 2px; padding-left: 5px; border-left: 3px solid #b08a5a; }
+.rot-alvos-rot { flex: none; font-size: 7pt; font-weight: bold; text-transform: uppercase; color: #7a5a40; }
+.rot-papel-boss { border-left-color: #8b1a1a; }
+.rot-papel-boss .rot-alvos-rot { color: #8b1a1a; }
+.rot-papel-evitar { border-left-color: #999; }
+.rot-papel-evitar .rot-alvo-nome { font-weight: normal; font-style: italic; color: #6f6f6f; }
+.rot-papel-minion .rot-alvo-nome { font-weight: normal; }
+.rot-alvos { display: flex; flex-wrap: wrap; gap: 2px 10px; margin: 0; padding: 0; list-style: none; }
+.rot-alvos li { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 1px; min-width: 0; }
+.rot-alvo-nome { font-weight: bold; margin-right: 2px; }
+.rot-alvo-txt { color: #7a5a40; font-size: 7.5pt; margin-left: 2px; }
+.rot-alvos .el-ic { width: 16px; height: 16px; }
 .rot-kills { flex: 0 0 76px; text-align: center; }
 .rot-tirar { flex: none; }
 
@@ -2192,3 +2205,89 @@ label.tl-loja-card { cursor: pointer; }
 .tl-ic-grande { margin: -17px -9px -15px -11px; position: relative; z-index: 1; }
 .mc-sec:has(> .tl-ic-grande) { overflow: visible; }
 .mc-sec:has(> .tl-ic-grande) + * { margin-top: 14px; }
+
+/* ===================== Equipamentos (My Character) =====================
+   Abas (barra das calculadoras), quadro do inventário no formato da janela de equipamento do jogo,
+   tabela por slot e totais em gold e Tibia Coins. Sprites 32x32 em px do CSS, pixelated. */
+.eq-intro { margin: 0 0 8px; font-size: 9pt; line-height: 1.45; }
+.eq-abas { margin: 8px 0 0; }
+.eq-abas .eq-n, .eq-abas small { margin-left: 5px; padding: 0 5px; font-size: 7.5pt; line-height: 14px; border-radius: 7px; background: rgba(0, 0, 0, .35); color: #ffd18c; }
+.eq-spr { width: 32px; height: 32px; image-rendering: pixelated; vertical-align: middle; }
+.eq-sem-img { display: inline-flex; align-items: center; justify-content: center; color: #8a6a3a; font-weight: bold; vertical-align: middle; }
+.eq-vazio { margin: 6px 0; font-size: 9pt; font-style: italic; }
+
+/* inventário: boneco 3 colunas + lista dos itens que o personagem tem */
+.eq-inv { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.eq-boneco { display: grid; grid-template-columns: repeat(3, 40px); gap: 4px; padding: 8px; border: 2px solid #482608; border-radius: 3px;
+  background: linear-gradient(#5f4d41, #3c2d20); box-shadow: inset 0 0 0 1px #9a6a24; }
+.eq-slot { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border: 1px solid #1d140c;
+  background: #2a1f16; box-shadow: inset 1px 1px 0 #000, inset -1px -1px 0 #6b543f; }
+.eq-slot.vazio-fixo { visibility: hidden; }
+.eq-slot.cheio { background: #3a2c1e; }
+.eq-slot-rot { font-size: 6.5pt; color: #8f7a5f; text-align: center; line-height: 1; }
+.eq-inv-lista { flex: 1; min-width: 260px; }
+.eq-inv-grupo { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 3px 0; border-bottom: 1px dotted #b39572; }
+.eq-inv-slot { width: 58px; font-weight: bold; font-size: 8.5pt; }
+.eq-inv-item { display: inline-flex; align-items: center; gap: 4px; padding: 1px 3px 1px 1px; border: 1px solid #c8ad86; border-radius: 3px; background: #f3e4c2; font-size: 8.5pt; }
+.eq-inv-item.ativo { border-color: #8a1c12; box-shadow: 0 0 0 1px #f8cc60; background: #fbefd2; }
+.eq-vestir { padding: 0; border: 0; background: none; cursor: pointer; line-height: 0; }
+.eq-inv-item .fechar-x { width: 16px; height: 16px; font-size: 10pt; }
+.eq-inv-total { margin-top: 8px; font-size: 9pt; }
+
+/* filtros */
+.eq-filtros { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+.eq-vocs, .eq-slots { display: flex; flex-wrap: wrap; gap: 4px; }
+.eq-meu { color: #ffd18c; }
+.eq-filtros-l2 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 8.5pt; }
+.eq-filtros-l2 input[type=search] { width: 200px; height: 21px; padding: 1px 6px; font: 8.5pt Verdana, Arial, sans-serif; border: 1px solid #8a6a3a; }
+.eq-filtros-l2 label { display: inline-flex; align-items: center; gap: 4px; cursor: pointer; }
+.eq-cont { margin-left: auto; font-style: italic; }
+
+/* tabela */
+.eq-tabela thead td { font-weight: bold; background: var(--caption) !important; color: #fff; line-height: 1.2; }
+.eq-tabela tr.eq-grupo td { background: #6b543f !important; color: #ffd18c; font-weight: bold; font-size: 9.5pt; text-shadow: 1px 1px 0 #000; }
+.eq-tabela tr[data-nome] { cursor: pointer; }
+.eq-tabela.eq-lista tr[data-nome] { cursor: default; }
+.eq-tabela tr.eq-marcado > td { background-color: #e3ecc4 !important; }
+.eq-c-chk { width: 1%; text-align: center; }
+.eq-c-chk input { width: 15px; height: 15px; cursor: pointer; }
+.eq-c-spr { width: 36px; text-align: center; padding: 1px 2px !important; }
+.eq-c-nome { font-weight: bold; min-width: 120px; }
+.eq-c-lv { text-align: center; }
+.eq-c-voc { font-size: 8pt !important; }
+.eq-c-st { font-size: 8pt !important; line-height: 1.5; }
+.eq-st { display: inline-block; margin-right: 8px; white-space: nowrap; }
+.eq-st-skill, .eq-st-prot { white-space: normal; }
+.eq-st-skill b { color: #1a5a00; }
+.eq-st-prot b { color: #004294; }
+.eq-st-imb b { color: #7a1a8a; }
+.eq-c-pw { text-align: right; white-space: nowrap; }
+.eq-neg { color: #8a6a3a; font-style: italic; }
+.eq-todas { font-style: italic; color: #7a5a30; }
+.eq-tag { padding: 0 4px; border-radius: 3px; background: #c8ad86; color: #3a1a00; font-weight: normal; font-size: 7pt; }
+.eq-c-preco { width: 1%; }
+.eq-preco { width: 92px; height: 20px; padding: 1px 4px; text-align: right; font: 8.5pt Verdana, Arial, sans-serif; border: 1px solid #8a6a3a; background: #fffaf0; }
+.eq-invalido { border-color: #a01818 !important; background: #ffe4e0 !important; }
+
+/* totais */
+.eq-total { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin: 8px 0; padding: 6px 10px; border: 1px solid #6b4416;
+  border-radius: 3px; background: #f3e4c2; font-size: 9pt; }
+.eq-total-gps b, .eq-total-tc b { font-size: 10.5pt; color: #3a1a00; }
+.eq-tc-campo input { width: 80px; height: 20px; padding: 1px 4px; text-align: right; font: 8.5pt Verdana, Arial, sans-serif; border: 1px solid #8a6a3a; background: #fffaf0; }
+.eq-total-sem { color: #a01818; font-size: 8pt; }
+.eq-acoes { display: flex; justify-content: flex-end; }
+.eq-tag-ind { background: #d9a49a; }
+.eq-tipo { font-weight: normal; color: #7a5a30; font-size: 7.5pt; }
+/* larguras: a tabela usa table-layout fixed (tabela-lista); atributos ficam com o espaço que sobra */
+.eq-tabela thead td.eq-c-chk { width: 52px; }
+.eq-tabela thead td.eq-c-spr { width: 40px; }
+.eq-tabela thead td.eq-c-nome { width: 19%; }
+.eq-tabela thead td.eq-c-lv { width: 38px; }
+.eq-tabela thead td.eq-c-voc { width: 76px; }
+.eq-tabela thead td.eq-c-pw { width: 104px; }
+.eq-tabela thead td.eq-c-preco { width: 88px; }
+.eq-tabela .eq-preco { width: 100%; }
+.eq-tabela.eq-lista thead td.eq-c-x { width: 34px; }
+.eq-tabela td.eq-c-pw { white-space: normal; }
+.eq-ref { display: block; line-height: 1.35; }
+.eq-ref small { color: #7a5a30; }

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="only light">
+  <title>Equipamentos · Tibia Collection</title>
+  <script>
+    (function () {
+      // só desliga o tema se a imagem falhar 3 vezes (uma falha passageira do servidor não derruba o visual)
+      var tentativas = 0, raiz = document.documentElement;
+      function testar() {
+        var i = new Image();
+        i.onload = function () { raiz.classList.remove("sem-tema"); };
+        i.onerror = function () {
+          if (++tentativas < 3) setTimeout(testar, 1500);
+          else raiz.classList.add("sem-tema");
+        };
+        i.src = "tema/border-1.gif" + (tentativas ? "?r=" + tentativas : "");
+      }
+      testar();
+    })();
+  </script>
+  <script>document.write('<link rel="stylesheet" href="style.css?v=' + Date.now() + '">');</script>
+</head>
+<body data-pagina="equipamentos">
+  <div class="arte" aria-hidden="true"></div>
+
+  <div id="Pagina">
+    <div id="MenuColumn">
+      <div id="LeftArtwork">
+        <a href="index.html" id="LogoLink" title="Tibia Collection"><img id="TibiaLogoArtworkTop" src="tema/logo-collection.png" alt="Tibia Collection"></a>
+      </div>
+
+      <div id="Menu">
+        <div id="MenuTop"></div>
+        <div id="MenuItens"></div>
+        <div id="MenuBottom"></div>
+      </div>
+    </div>
+
+    <div id="ContentColumn" class="Content">
+      <div id="conteudo-equipamentos"></div>
+      <div id="Footer">Tibia Collection: fã-site sem vínculo com a CipSoft. Itens, atributos, sprites e faixas de preço: TibiaWiki (tibia.fandom.com). Preços do Market por mundo: tibiamarket.top. Visual baseado em tibia.com (CipSoft GmbH).</div>
+    </div>
+  </div>
+
+  <script>
+    var v = Date.now();
+    document.write('<script src="equipamentos-dados.js?v=' + v + '"><\/script>');
+    document.write('<script src="equipamentos-mercado.js?v=' + v + '"><\/script>');
+    document.write('<script src="personagens.js?v=' + v + '"><\/script>');
+    document.write('<script src="equipamentos.js?v=' + v + '"><\/script>');
+    document.write('<script src="menu.js?v=' + v + '"><\/script>');
+    document.write('<script src="bosstiary.js?v=' + v + '"><\/script>');
+    document.write('<script src="stats.js?v=' + v + '"><\/script>');
+  </script>
+</body>
+</html>
