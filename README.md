@@ -248,8 +248,18 @@ são carregadas direto da TibiaWiki pelo navegador.
   estimativa e acima de 30% a página não calcula. Também: Bounty Points disponíveis, slots de criaturas preferidas
   (300/600/900/1.200), a Permanent Weekly Task Expansion (chave `expansoes`, a mesma da página Charms), compras com Elite
   Bounty Points e a tabela das Bounty Tasks. Salvo por personagem em `bountyTalisma`.
-- Ícones do jogo em `img/talisma/`: talismã, Bounty Points, Reroll Token e Bounty Tasks da TibiaWiki EN; os quatro bônus,
+- Ícones do jogo em `img/talisma/`: talismã, Reroll Token e Bounty Tasks da TibiaWiki EN; Bounty Points do Anniversary
+  Calendar da TibiaWiki BR (`bounty-points.png`, 32px, no título; `bounty-points-24.png` recortado, mostrado em 12px junto
+  dos números e no quadro de estatísticas; o antigo `pontos.png`, 9px, não é mais usado); os quatro bônus,
   talismã semanal, reroll, Silver/Gold/Platinum e Elite da TibiaWiki BR (salvos pelo navegador: o site recusa download por script).
+- Ícones do Anniversary Calendar (30 anos, dez/2026) em `img/calendario/`, da TibiaWiki BR ("Anniversary_Calendar"), salvos
+  pelo navegador para uso futuro: os 15 bônus diários (32px), o emblema de 30 anos e as montarias Anniversary Horse/Spider
+  nas 5 cores (GIF 64px). O de Bounty Points
+  virou o ícone de Bounty Points do site (cópia em `img/talisma/`); Onslaught, Ruse, Momentum, Transcendence e Amplification
+  são usados na caixa Exaltation Forge da página Equipamentos.
+- Indicador de tier dos itens em `img/tier/`: `tiers.png` é o "Equipment Tier Icons.png" da TibiaWiki EN (90x8, a arte do
+  cliente), salvo pelo navegador (`?format=original`, senão a wiki entrega webp ou uma imagem genérica); `tier-1.png` a
+  `tier-10.png` são os recortes de 9x8, mostrados no canto de cima à esquerda do sprite, como no jogo.
 - **Itens de Task** (`#itens`): `TASK_ITENS` de `coletar_extras.py` (página "Delivery Task" da TibiaWiki; quem dropa vem do
   item ou, se faltar, da tabela de loot das criaturas). A Delivery Task do item é a das criaturas que o dropam; o filtro de
   level esconde as que só caem em tasks acima do level (Adept 30, Expert 150, Master 400). A estrela usa `mapaMinhas.itens`

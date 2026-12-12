@@ -8,6 +8,18 @@
 
   // tipo: "novo" (função nova), "melhoria" (ajuste do que já existia), "dados" (revisão de informações)
   var NOVIDADES = [
+    { data: "2026-12-11", tipo: "novo", titulo: "Equipamentos: tiers da Exaltation Forge e mais de uma cópia", itens: [
+      "Ao lado do boneco agora fica a janela Inventário, como a Stash do jogo: barra de título com o ícone da Stash, busca, tipo de equipamento (Helmets, Armors, Legs...) e ordenação (minha ordem, nome A-Z e Z-A, tier ou valor). São 20 colunas e 5 fileiras; com mais itens aparece a barra de rolagem.",
+      "Em Minha ordem, cada item fica na casa que você escolher: arraste para qualquer casa (se estiver ocupada, os dois trocam de lugar). A posição fica salva.",
+      "Clicar num item da stash (ou no boneco) abre a janela dele: quantidade de cópias (+ e −) e, nas armas, armaduras, capacetes, calças e botas com classe, o tier de cada cópia (classe 1 até T1, 2 até T2, 3 até T3 e 4 até T10). Ali também dá para pôr o item no boneco ou tirar do inventário.",
+      "O tier aparece no canto do sprite com a plaquinha laranja do cliente, e a quantidade aparece no canto de baixo, como nas pilhas do jogo. A janela de equipamento perdeu os dois botões do cliente que não faziam nada aqui.",
+      "Caixa nova Exaltation Forge: a chance de Onslaught, Ruse, Momentum, Transcendence e Amplification pelo tier do que está no boneco (as botas aumentam a chance dos outros), as fusões que dá para fazer com as cópias que você tem (o botão Fundi junta as duas cópias numa de tier acima) e quanto custa chegar a um tier: cópias tier 0 que faltam, fusões, dust, gold e o total com o preço do Market.",
+      "Na tabela, cada item que recebe tier mostra a classe e o tier máximo (ex.: C4 · T10), e os que você tem mostram quantas cópias e os tiers. Filtros novos: Só os que tenho e Só os que recebem tier.",
+      "O valor estimado do inventário conta todas as cópias.",
+      "Saíram da página Burial Shroud, Silver Mask, Sedge Hat, Gryphon Mask, Blue Spectacles, Spellbook of Vigilance, os cinco Enchanted Werewolf Helmets, Royal Star, Broken Iks Cuirass e Bridal Wreath. Entrou a Dwarven Legs.",
+      "Na tabela, as armas aparecem separadas por tipo: Club, Axe e Sword (Knight), Bow e Crossbow (Paladin), Wand, Rod e Wand / Rod (as que servem a sorcerer e druid) e Fist (Monk).",
+      "Ícones dos bônus da Forge e de Bounty Points: do Anniversary Calendar dos 30 anos do Tibia (TibiaWiki BR)."
+    ] },
     { data: "2026-12-09", tipo: "novo", titulo: "Expansões: Gold Pouch, casa e Hirelings", itens: [
       "My Character > Expansões ganhou a Gold Pouch e duas seções novas: Casa (os 9 upgrades da Store: exercise dummies, imbuing e reward shrines e mailboxes, com a quantidade de cada um) e Hirelings (até 10 por personagem, com os serviços Banker, Trader, Steward e Cook, que valem para todos, e os 9 trajes, com a quantidade de cada um).",
       "Cada hireling tem a sua ficha, com nome, sexo (masculino ou feminino, com os trajes femininos) e o traje que está usando. Os trajes aparecem com a animação que o hireling faz parado, como no jogo. A ficha só oferece os trajes marcados como comprados, e cada unidade veste um hireling por vez: com 2 Cook Dresses, só 2 hirelings usam o Cook.",

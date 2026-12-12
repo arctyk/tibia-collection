@@ -37,7 +37,13 @@ TIRAR_INDISPONIVEIS = True
 TIRAR_NOMES = {"Gourd", "Painted Gourd Rattle", "Rattling Gourd", "Silver Chimes", "Old Cape", "Prismatic Ring",
                "Ring of Blue Plasma", "Ring of Green Plasma", "Ring of Orange Plasma", "Ring of Red Plasma",
                "Collar of Blue Plasma", "Collar of Green Plasma", "Collar of Orange Plasma", "Collar of Red Plasma",
-               "Tiara of Power", "Depth Scutum", "Snake God's Wristguard"}
+               "Tiara of Power", "Depth Scutum", "Snake God's Wristguard",
+               "Burial Shroud", "Silver Mask", "Sedge Hat", "Gryphon Mask", "Blue Spectacles", "Spellbook of Vigilance",
+               "Enchanted Werewolf Helmet (Axe)", "Enchanted Werewolf Helmet (Club)", "Enchanted Werewolf Helmet (Distance)",
+               "Enchanted Werewolf Helmet (Magic)", "Enchanted Werewolf Helmet (Sword)",
+               "Royal Star", "Broken Iks Cuirass", "Bridal Wreath"}
+# itens que ficam mesmo que o corte de level ou o filtro da aba Todas os tirasse (pedido do usuário, 2026-12-11)
+MANTER_NOMES = {"Dwarven Legs"}
 # aba "Todas" (itens sem exigência de vocação, fora as backpacks): ficam só os de quest e os raros.
 #   quest: as notas da wiki citam uma quest/recompensa, o item não é vendido por NPC e vale pelo menos QUEST_MIN no
 #          Market (ou não tem preço de Market); raro: não é vendido por NPC e vale pelo menos RARO_MIN no Market.
@@ -317,6 +323,62 @@ def baixar_imagens(pedidos, forcar, base=API):
     return res
 
 
+def montar(titulo, f, rec, pedidos, pedidos_br):
+    """Monta o item da página a partir do infobox (None se ele não entra na lista)."""
+    if titulo in rec:
+        # recipiente: dados da wiki em inglês quando a página existe lá; senão, da wiki BR
+        fb = rec[titulo]
+        if not f:
+            f = {"name": titulo, "volume": fb.get("volume", ""), "weight": fb.get("weight", ""),
+                 "imbueslots": fb.get("imbuement", ""), "value": fb.get("value", ""),
+                 "marketable": "no" if fb.get("mercado", "").lower() in ("não", "nao") else "yes"}
+            pedidos_br[titulo] = (titulo + ".gif", slug(titulo) + ".gif")
+        f["__slot"] = "backpack"
+    elif not f:
+        return None
+    if f.get("status", "").lower() == "deprecated" or f.get("deprecated", "").lower() in ("yes", "true") or f.get("pickupable", "yes").lower() == "no":
+        return None
+    s = f.pop("__slot", None) or slot_de(f)
+    if s == "backpack" and titulo not in rec:
+        return None
+    if not s or s in ("ring", "amulet") and not joia_util(f):
+        return None
+    voc, inferida = vocacoes(f)
+    est, txt = preco(f)
+    it = {"n": f.get("name") or titulo, "s": s, "v": voc}
+    if inferida:
+        it["vi"] = 1
+    for c in CAMPOS:
+        val = limpa(f.get(c, ""))
+        if val and val not in ("?", "-", "--", "0"):
+            it[c] = val
+    it["lv"] = numero(it.pop("levelrequired", "")) or 0
+    it.pop("vocrequired", None)
+    if est is not None:
+        it["p"] = est
+    if txt:
+        it["pt"] = txt
+    notas = f.get("notes", "")
+    it["_quest"] = bool(re.search(r"\[\[[^\]|]*Quest", notas)) or "reward" in notas.lower()
+    it["_npc"] = limpa(f.get("buyfrom", "")) not in ("", "-", "--", "?")
+    if f.get("status", "").lower() == "unavailable":
+        if TIRAR_INDISPONIVEIS:
+            return None
+        it["ind"] = 1
+    if f.get("marketable", "").lower() == "no":
+        it["nm"] = 1
+    if f.get("itemid"):
+        it["id"] = f["itemid"].split(",")[0].strip()
+    img = limpa(f.get("image", "")) or titulo
+    arq = img if re.search(r"\.(gif|png)$", img, re.I) else img + ".gif"
+    if titulo not in pedidos_br:
+        pedidos[titulo] = (arq.replace("_", " "), slug(titulo) + os.path.splitext(arq)[1].lower())
+    else:
+        it["br"] = 1
+    it["w"] = titulo
+    return it
+
+
 def main():
     forcar = "--forcar-img" in sys.argv
     titulos = []
@@ -338,59 +400,9 @@ def main():
     except (OSError, ValueError):
         print("sem equipamentos-mercado.js: a aba Todas usa só o critério de quest")
     for titulo in titulos:
-        f = infobox(textos.get(titulo))
-        if titulo in rec:
-            # recipiente: dados da wiki em inglês quando a página existe lá; senão, da wiki BR
-            fb = rec[titulo]
-            if not f:
-                f = {"name": titulo, "volume": fb.get("volume", ""), "weight": fb.get("weight", ""),
-                     "imbueslots": fb.get("imbuement", ""), "value": fb.get("value", ""),
-                     "marketable": "no" if fb.get("mercado", "").lower() in ("não", "nao") else "yes"}
-                pedidos_br[titulo] = (titulo + ".gif", slug(titulo) + ".gif")
-            f["__slot"] = "backpack"
-        elif not f:
-            continue
-        if f.get("status", "").lower() == "deprecated" or f.get("deprecated", "").lower() in ("yes", "true") or f.get("pickupable", "yes").lower() == "no":
-            continue
-        s = f.pop("__slot", None) or slot_de(f)
-        if s == "backpack" and titulo not in rec:
-            continue
-        if not s or s in ("ring", "amulet") and not joia_util(f):
-            continue
-        voc, inferida = vocacoes(f)
-        est, txt = preco(f)
-        it = {"n": f.get("name") or titulo, "s": s, "v": voc}
-        if inferida:
-            it["vi"] = 1
-        for c in CAMPOS:
-            val = limpa(f.get(c, ""))
-            if val and val not in ("?", "-", "--", "0"):
-                it[c] = val
-        it["lv"] = numero(it.pop("levelrequired", "")) or 0
-        it.pop("vocrequired", None)
-        if est is not None:
-            it["p"] = est
-        if txt:
-            it["pt"] = txt
-        notas = f.get("notes", "")
-        it["_quest"] = bool(re.search(r"\[\[[^\]|]*Quest", notas)) or "reward" in notas.lower()
-        it["_npc"] = limpa(f.get("buyfrom", "")) not in ("", "-", "--", "?")
-        if f.get("status", "").lower() == "unavailable":
-            if TIRAR_INDISPONIVEIS:
-                continue
-            it["ind"] = 1
-        if f.get("marketable", "").lower() == "no":
-            it["nm"] = 1
-        if f.get("itemid"):
-            it["id"] = f["itemid"].split(",")[0].strip()
-        img = limpa(f.get("image", "")) or titulo
-        arq = img if re.search(r"\.(gif|png)$", img, re.I) else img + ".gif"
-        if titulo not in pedidos_br:
-            pedidos[titulo] = (arq.replace("_", " "), slug(titulo) + os.path.splitext(arq)[1].lower())
-        else:
-            it["br"] = 1
-        it["w"] = titulo
-        itens.append(it)
+        it = montar(titulo, infobox(textos.get(titulo)), rec, pedidos, pedidos_br)
+        if it:
+            itens.append(it)
 
     # itens com versão enchanted/charged: fica só essa versão
     nomes = {it["n"] for it in itens}
@@ -402,7 +414,7 @@ def main():
 
     # corte por level: só nos itens de vocação (backpacks e itens de todas as vocações ficam)
     def fica(it):
-        if it["s"] == "backpack" or not it["v"]:
+        if it["s"] == "backpack" or not it["v"] or it["n"] in MANTER_NOMES:
             return True
         if it["lv"]:
             return it["lv"] >= LEVEL_MIN
@@ -413,7 +425,7 @@ def main():
 
     # aba Todas: só quest e raros
     def fica_todas(it):
-        if it["v"] or it["s"] == "backpack":
+        if it["v"] or it["s"] == "backpack" or it["n"] in MANTER_NOMES:
             return True
         if it["_npc"]:
             return False

@@ -90,11 +90,12 @@
   function salvarTal() { T.guardar("bountyTalisma", tal); if (window.TCStats) window.TCStats.atualizar(); }
 
   // ícones do jogo (img/talisma/): os dos quatro bônus, do talismã semanal, do reroll e das Bounty Tasks vêm da TibiaWiki BR;
-  // talismã, Bounty Points, Reroll Token e Bounty Tasks, da TibiaWiki EN. Se faltar o arquivo, o ícone some.
+  // talismã, Reroll Token e Bounty Tasks, da TibiaWiki EN; Bounty Points, do Anniversary Calendar da TibiaWiki BR
+  // (32px; pontosMini é o mesmo recortado em 24px, mostrado em 12px junto dos números: classe tl-ic-bp). Se faltar o arquivo, o ícone some.
   var ICONE = { dano: "Bounty_Talisman_Damage_Boost.png", leech: "Bounty_Talisman_Life_Leech.png", loot: "Bounty_Talisman_Loot_Boost.png",
     bestiario: "Bounty_Talisman_Bestiary_Boost.png", semanal: "Bounty_Talisman_Weekly.png", rerollMais: "Bounty_Reroll_Token_Increase.png",
     silver: "Bounty_Task_Silver.png", gold: "Bounty_Task_Gold.png", platinum: "Bounty_Task_Platinum.png", elite: "Bounty_Task_Elite.png",
-    talisma: "talisma.gif", pontos: "pontos.png", reroll: "reroll.png", tasks: "tasks.png",
+    talisma: "talisma.gif", pontos: "bounty-points.png", pontosMini: "bounty-points-24.png", reroll: "reroll.png", tasks: "tasks.png",
     // Hunting Task Shop: ícone da loja e moeda (TibiaWiki EN); Promotion Points (TibiaWiki BR, arquivo
     // "Elite Bounty Points Promotion.png", que é o da compra com Hunting Task Points) e moeda Elite (TibiaWiki BR).
     // A compra com Elite Bounty Points usa no jogo a placa com caveira das Elite Tasks com as lanças atrás; sem esse arquivo
@@ -110,7 +111,7 @@
     return '<img class="pixel px tl-ic ' + (cls || "") + '" src="img/talisma/' + ICONE[id] + '" alt=""' + (titulo ? ' title="' + esc(titulo) + '"' : "") +
       ' onerror="this.remove()">';
   }
-  function bp() { return icone("pontos", "tl-ic-mini", "Bounty Points"); }
+  function bp() { return icone("pontosMini", "tl-ic-mini tl-ic-bp", "Bounty Points"); }
   function tasksPara(pontos) {
     return TIERS.map(function (t) { return '<span title="' + t.id + ": " + t.pts + ' Bounty Points por task">' + T.badgeTarefa(t.id, true) + " " + milhar(Math.ceil(pontos / t.pts)) + "</span>"; }).join(" ");
   }
@@ -212,7 +213,7 @@
         "Depois o passo cai para " + pct(0.25) + " e " + pct(0.1) + " (o dobro no Bestiary) e o custo sobe +2 por upgrade, segundo jogadores.</p>" +
 
       '<div class="tl-linha">' +
-        '<div class="tl-bloco"><div class="mc-sec">' + icone("pontos", "tl-ic-sec px-2") + "Bounty Points</div>" +
+        '<div class="tl-bloco"><div class="mc-sec">' + icone("pontos", "tl-ic-sec") + "Bounty Points</div>" +
           '<label class="calc-campo"><span>Pontos que você tem</span><input id="tl-pontos" value="' + esc(tal.pontos) + '" inputmode="numeric" placeholder="ex.: 1500"></label>' +
           (compra ? '<ul class="tl-compra">' + compra + "</ul>" : '<p class="ctrl-dica">Digite os pontos para ver quantos upgrades dá para fazer em cada bônus.</p>') +
         "</div>" +
@@ -242,7 +243,7 @@
 
       '<div class="mc-sec">' + icone("tasks", "tl-ic-sec") + "Bounty Tasks</div>" +
       '<div class="tabela-rolagem"><table class="tabela-outfits tl-tiers"><thead><tr><th>Dificuldade</th><th>Level mínimo</th><th>Criaturas do bestiário</th><th>Kills</th>' +
-        "<th>" + icone("pontos", "tl-ic-mini") + "Bounty Points</th><th>" + icone("silver", "tl-ic-tier") + "Silver ×2</th><th>" + icone("gold", "tl-ic-tier") +
+        "<th>" + icone("pontosMini", "tl-ic-mini tl-ic-bp") + "Bounty Points</th><th>" + icone("silver", "tl-ic-tier") + "Silver ×2</th><th>" + icone("gold", "tl-ic-tier") +
         "Gold ×4</th><th>" + icone("platinum", "tl-ic-tier") + "Platinum ×8</th></tr></thead><tbody>" +
         TIERS.map(function (t, i) {
           var pode = lv == null || lv >= T.TAREFA_LEVEL[t.id];

@@ -37,7 +37,7 @@
     "bestiario-completo": ["img/icones/bestiario-completo.png", "px-jogo"],      // Task Board: "Bestiary completed"
     "bosstiary-tracker": ["img/icones/bosstiary-tracker.png", "px-jogo"],        // janela "Bosstiary Tracker" do cliente
     // 3º campo: "px" = cada pixel do ícone vira um número inteiro de pixels da tela (style.css, img.px)
-    "bounty-points": ["img/talisma/pontos.png", "px-jogo", "px"],                // ícone dos Bounty Points (Task Board), 9x9
+    "bounty-points": ["img/talisma/bounty-points-24.png", "px-jogo", "st-bp"],  // Bounty Points (Anniversary Calendar), 24px mostrado em 12px
     "charm-major": ["img/charms/Major_Charm_Points_Icon.png", "px-jogo", "px"],  // Charm Points, 12x12
     "charm-minor": ["img/charms/Minor_Charm_Points_Icon.png", "px-jogo", "px"]   // Minor Charm Echoes, 12x12
   };

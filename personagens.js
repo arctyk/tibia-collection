@@ -9,7 +9,7 @@
 
   var CHAVE = "personagens", PREFIXO = "personagemDados:";
   // chaves que pertencem ao personagem (as demais, como ordem de listas e menus abertos, valem para todos)
-  var DO_PERSONAGEM = /^(bestiarioCompletos|bestiarioKills|bestiarioSoulCores|bestiarioWardens|bosstiaryKills|bosstiaryNiveis|outfitsTenho|outfitGenero|montariasTenho|rotacaoListas|rotacaoLista|rotacaoHistorico|rotacaoCronometro|rotacaoEscolhida|mapaMinhas|calcPersonagem|bountyTalisma|charms|expansoes|personagemFicha|personagemExp|personagemEventos|equipTenho|equipVestido|equipSelecao|equipPrecos|equipTC)$/;
+  var DO_PERSONAGEM = /^(bestiarioCompletos|bestiarioKills|bestiarioSoulCores|bestiarioWardens|bosstiaryKills|bosstiaryNiveis|outfitsTenho|outfitGenero|montariasTenho|rotacaoListas|rotacaoLista|rotacaoHistorico|rotacaoCronometro|rotacaoEscolhida|mapaMinhas|calcPersonagem|bountyTalisma|charms|expansoes|personagemFicha|personagemExp|personagemEventos|equipTenho|equipCopias|equipStash|equipVestido|equipSelecao|equipPrecos|equipTC)$/;
   var API = "https://api.tibiadata.com/v4/character/";
   var VALIDADE = 30 * 60 * 1000;   // busca de novo os dados do personagem depois de 30 minutos
 
